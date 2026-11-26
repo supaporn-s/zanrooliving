@@ -1,7 +1,5 @@
 <!doctype html>
 <html lang="th">
-<head>
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <title>Condo Care Hub</title>
@@ -541,8 +539,6 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .addrow{grid-template-columns:1fr 1fr}
 }
 </style>
-</head>
-<body>
 
 <div class="wrap">
   <header class="top" id="hdr"></header>
@@ -868,6 +864,7 @@ const D={
 'rep.rows':['{n} rows','{n} แถว','{n}行'],'rep.preview':['Preview (first 10 rows)','ตัวอย่างข้อมูล (10 แถวแรก)','プレビュー（先頭10行）'],'rep.csv':['Export CSV','ดึงข้อมูล CSV','CSV出力'],'rep.xlsx':['Export Excel','ดึงข้อมูล Excel','Excel出力'],
 'rep.ready':['Demo: {f} ({n} rows) would download here.','เดโม: ไฟล์ {f} ({n} แถว) จะดาวน์โหลดตรงนี้ในระบบจริง','デモ：実際の運用では {f}（{n}行）がダウンロードされます。'],'rep.none':['No data in this range.','ไม่มีข้อมูลในช่วงนี้','この期間のデータはありません。'],
 'col.id':['Case No.','เลขเคส','案件番号'],'col.date':['Date','วันที่','日付'],'col.ch':['Channel','ช่องทาง','チャネル'],'col.resp':['First reply','ตอบครั้งแรก','初回応答'],
+'ir.viaChat':['Replied in chat','ตอบกลับทางแชท','チャットで回答'],
 'tl.status':['Status → {s}','สถานะ → {s}','ステータス → {s}'],'tl.prog':['Update sent: {x}','ส่งอัปเดต: {x}','送信：{x}'],'tl.tech':['Assigned: {x}','มอบหมาย: {x}','担当：{x}'],
 'apv.p':['Data changes only when you approve. Residents are notified on LINE.','ข้อมูลจริงจะเปลี่ยนเมื่อกดอนุมัติเท่านั้น และระบบแจ้งลูกบ้านทาง LINE','承認したときのみデータが変わり、入居者のLINEに通知されます。'],
 'apv.reg':['New resident registrations','คำขอลงทะเบียนผู้พักใหม่','新規入居者の登録申請'],'apv.ap':['Appliance changes from residents','การลงทะเบียน/แก้ไขเครื่องใช้ไฟฟ้าจากลูกบ้าน','入居者からの家電登録・変更'],
@@ -1237,11 +1234,13 @@ function toLine(pid,msg){if(!S.chats[pid])return;S.chats[pid].push({from:'oa',by
 function fromUser(pid,msg){
   const at=now();
   /* a request sent through the LIFF gets its own ticket; free-typed messages join the open chat ticket */
-  let st=msg.caseId?null:S.seTickets.find(x=>x.persona===pid&&seOpen(x)&&!x.caseId)||S.seTickets.find(x=>x.persona===pid&&seOpen(x));
+  /* a chat already linked to a case only collects replies while that case is waiting for the resident; otherwise a new topic opens a new ticket */
+  let st=msg.caseId?null:S.seTickets.find(x=>x.persona===pid&&seOpen(x)&&!x.caseId)||S.seTickets.find(x=>x.persona===pid&&seOpen(x)&&x.caseId&&TK(x.caseId)&&TK(x.caseId).status==='waiting');
   if(!st){st={no:'SE-'+(++S.seSeq),persona:pid,status:'open',agent:null,created:at,last:at,caseId:msg.caseId||null,seen:true};S.seTickets.push(st)}
   st.last=at;
   if(!msg.caseId)st.seen=false;   /* free-typed message → alert on the admin web */
   S.chats[pid].push({from:'me',at,se:st.no,...msg});
+  if(!msg.sys)S.tickets.filter(x=>(x.att||[]).includes(st.no)).forEach(x=>irFromChat(x,st));
   if(se.conv!==pid)S.seUnread[pid]=(S.seUnread[pid]||0)+1;
 }
 /* short link on a Zanroo domain (bit.ly style) that redirects to the LIFF page */
@@ -1799,6 +1798,10 @@ function viewNewCall(){
     <label>${tx('nc.caller')}<select class="in" id="n-caller">${occ.map(o=>`<option value="${o.persona}" ${o.persona===caller?'selected':''}>${ex(o.data.name)} (${esc(o.data.phone)})</option>`).join('')}<option value="other" ${caller==='other'?'selected':''}>${tx('nc.other')}</option></select></label>
     ${caller==='other'?`<div class="row2"><label>${tx('nc.name')}<input class="in" id="n-cname"></label><label>${tx('nc.phone')}<input class="in" id="n-cphone" inputmode="tel"></label></div>`:''}
     <label>${tx('rq.type')}<select class="in" id="n-type">${RTYPES.map(k=>`<option value="${k}" ${k===type?'selected':''}>${tx('rt.'+k)}</option>`).join('')}</select></label>
+    ${type==='complaint'?`<div class="row2"><label>${tx('r.topic')}<select class="in" id="n-topic">${CTOP.map(c=>`<option value="${c}" ${c===(nc.topic||'noise')?'selected':''}>${tx('ct.'+c)}</option>`).join('')}</select></label>
+      ${(nc.topic||'noise')==='other'?`<label>${tx('ct.otherP')}<input class="in" id="n-topico" value="${esc(nc.topicText||'')}"></label>`:''}</div>
+      <div class="row2"><label>${tx('r.where')}<input class="in" id="n-where" value="${esc(nc.where||'')}" placeholder="${tx('r.whereP')}"></label><label>${tx('r.when')}<input class="in" id="n-when" value="${esc(nc.when||'')}" placeholder="${tx('r.whenP')}"></label></div>
+      <label class="check"><input type="checkbox" id="n-anon" ${nc.anon===false?'':'checked'}> <span>${tx('r.anon')}</span></label>`:''}
     ${type==='app'?`<label>${tx('rq.ap')}<select class="in" id="n-ap">${aps.map(a=>`<option value="${a.id}" ${a.id===apSel?'selected':''}>${ex(apTK(a))} · ${esc(a.brand)} ${esc(a.model)}</option>`).join('')}<option value="other" ${apSel==='other'?'selected':''}>${tx('r.apOther')}</option></select></label>
       ${apSel==='other'?otherApFields('n','nc.oReg'):''}`:''}
     <label>${tx('r.title')}<input class="in" id="n-title" value="${esc(nc.title||'')}"></label>
@@ -1814,7 +1817,7 @@ const fileList=fs=>fs&&fs.length?`<div class="files">${fs.map(f=>f.url&&/^image\
 function infoBox(x,active){
   const irs=x.ir||[];
   const hist=irs.map(r=>`<div class="irq"><div class="ibtn" style="align-items:flex-start" title="${tx('ir.asked')} · ${fmt(r.at)}">${ic('ask')}<span>${ex(r.q)} <small class="muted">${fmt(r.at)}</small></span></div>
-    ${r.ans?`<div class="attc">${r.ans.se?`<span class="mono" style="font-size:11.5px">${r.ans.se}</span>`:''}<div class="sm" style="max-width:100%">${esc(r.ans.text)||'—'}${fileList(r.ans.files)}<small>${fmt(r.ans.at)}</small></div></div>`:`<div class="muted ibtn" style="font-size:11.5px">${ic('clock')}${tx('ir.wait')}</div>`}</div>`).join('');
+    ${r.ans?`<div class="attc">${r.ans.se?`<span class="mono" style="font-size:11.5px">${r.ans.se}${r.ans.via==='chat'?` <span class="muted" style="font-family:var(--f-body)">· ${tx('ir.viaChat')}</span>`:''}</span>`:''}<div class="sm" style="max-width:100%">${esc(r.ans.text)||'—'}${fileList(r.ans.files)}<small>${fmt(r.ans.at)}</small></div></div>`:`<div class="muted ibtn" style="font-size:11.5px">${ic('clock')}${tx('ir.wait')}</div>`}</div>`).join('');
   if(!active&&!irs.length)return '';
   const head=foldH('ir','ask',t('ir.h'),(x.status==='waiting'?chip(t('st.waiting'),'bad'):x.status==='replied'?chip(t('st.replied'),'acc'):'')+(irs.length?`<span class="muted" style="font-size:11px">${irs.length}</span>`:'')+tip(t('ir.p')));
   if(!foldOpen('ir'))return `<div class="box">${head}</div>`;
@@ -1823,16 +1826,25 @@ function infoBox(x,active){
       <textarea class="ta" id="a-ir" placeholder="${tx('ir.qP')}"></textarea><div><button class="btn pri ibtn" data-a="irSend" title="${tx('ir.send')}">${ic('send')}${tx('ir.sendS')}</button></div>`:''}</div>`;
 }
 /* chat tickets from Social Engagement attached to this request */
-function attachBox(x){
+/* resident answered an info request by typing in LINE (SE ticket) instead of the form */
+function irFromChat(x,st){
+  if(!x||!st||!(x.ir||[]).length)return;
+  const msgs=(S.chats[st.persona]||[]).filter(m=>m.se===st.no&&m.from==='me'&&!m.sys);let hit=false;
+  x.ir.forEach(r=>{if(r.ans)return;const after=msgs.filter(m=>m.at>r.at);if(!after.length)return;
+    r.ans={text:after.map(m=>L(m.text)).join('\n'),files:[],at:after[after.length-1].at,se:st.no,via:'chat'};hit=true;
+    x.log.push({k:'irAns',x:r.ans.text,at:r.ans.at})});
+  if(hit){x.unread=true;x.last=Math.max(x.last,S.clock);if(x.status==='waiting'&&x.ir.every(q=>q.ans)){x.status='replied';x.log.push({k:'status',s:'replied',at:S.clock,by:'res'})}}
+}
+function attachBox(x,ro){
   const att=(x.att||[]).map(seOf).filter(Boolean);
   const irSe=(x.ir||[]).map(r=>r.ans&&r.ans.se).filter(Boolean);
   const cand=S.seTickets.filter(s=>!(x.att||[]).includes(s.no)&&!irSe.includes(s.no)&&s.status!=='deleted').sort((a,b)=>(b.persona===x.persona)-(a.persona===x.persona)||b.last-a.last);
   /* only the resident's own messages and the ticket number, no SE status */
   const body=att.map(st=>`<div class="attc"><span class="mono" style="font-size:11.5px">${st.no}</span>
     ${(S.chats[st.persona]||[]).filter(m=>m.se===st.no&&m.from==='me').map(m=>`<div class="sm" style="max-width:100%">${ex(m.text)}<small>${fmt(m.at)}</small></div>`).join('')}</div>`).join('');
-  if(!att.length&&!cand.length)return '';
+  if(!att.length&&(ro||!cand.length))return '';
   return `<div class="box">${h4i('link',t('at.h'))}${body}
-    ${cand.length?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input class="in" id="a-att" type="search" list="a-att-dl" autocomplete="off" placeholder="${tx('at.attP')}" title="${tx('at.pick')}" style="flex:1;min-width:180px"><datalist id="a-att-dl">${cand.map(s=>{const lm=(S.chats[s.persona]||[]).filter(m=>m.se===s.no&&m.from==='me').pop();return `<option value="${s.no}">${P(s.persona)?esc(P(s.persona).line):''}${lm?' · '+esc(L(lm.text).replace(/\n/g,' ').slice(0,40)):''}</option>`}).join('')}</datalist><button class="btn sm pri ibtn" data-a="attachChat">${ic('link')}${tx('at.btnS')}</button></div>${adm.attErr===x.id?`<div class="err">${tx('att.err')}</div>`:''}`:''}</div>`;
+    ${!ro&&cand.length?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input class="in" id="a-att" type="search" list="a-att-dl" autocomplete="off" placeholder="${tx('at.attP')}" title="${tx('at.pick')}" style="flex:1;min-width:180px"><datalist id="a-att-dl">${cand.map(s=>{const lm=(S.chats[s.persona]||[]).filter(m=>m.se===s.no&&m.from==='me').pop();return `<option value="${s.no}">${P(s.persona)?esc(P(s.persona).line):''}${lm?' · '+esc(L(lm.text).replace(/\n/g,' ').slice(0,40)):''}</option>`}).join('')}</datalist><button class="btn sm pri ibtn" data-a="attachChat">${ic('link')}${tx('at.btnS')}</button></div>${adm.attErr===x.id?`<div class="err">${tx('att.err')}</div>`:''}`:''}</div>`;
 }
 /* text a case can be found by: ids, SE tickets, unit, caller, phone, title */
 function caseHay(x){
@@ -1891,7 +1903,7 @@ function viewReq(){
     ${active?`<div class="box">${foldH('prog','send',t('rq.prog'))}${foldOpen('prog')?`<div class="qchips">${[0,1,2,3,4,5].map(i=>{const q=t('q.'+i);return `<button data-a="quick" data-n="${i}" title="${esc(q)}">${esc(q.length>24?q.slice(0,22)+'…':q)}</button>`}).join('')}</div>
       <textarea class="ta" id="a-prog" placeholder="${tx('rq.progP')}"></textarea><div><button class="btn pri ibtn" data-a="sendProg" title="${tx('rq.send')}">${ic('send')}${tx('rq.sendS')}</button></div>`:''}</div>`:''}
     ${infoBox(x,active)}
-    ${role==='tech'?'':attachBox(x)}
+    ${attachBox(x,role==='tech')}
     <div class="box">${h4i('history',t('rq.tl'))}<div class="tl">${x.log.slice().reverse().map(l=>`<div>${logLine(l,x)}<small>${fmt(l.at)}</small></div>`).join('')}</div></div>
   </div></div>`;
 }
@@ -2216,13 +2228,13 @@ const A={
     const x=TK(adm.ticket),no=findNo(val('a-att'),S.seTickets.filter(s=>s.status!=='deleted').map(s=>s.no)),st=no&&seOf(no);
     if(!st){adm.attErr=x.id;return renderAdmin()}adm.attErr=null;
     x.att=x.att||[];if(!x.att.includes(no))x.att.push(no);x.log.push({k:'att',x:no,at:now()});x.last=S.clock;
-    if(!st.caseId)st.caseId=x.id;st.seen=true;render();
+    if(!st.caseId)st.caseId=x.id;st.seen=true;irFromChat(x,st);render();
   },
   chatAttach(d){
     const id=findNo(val('ac-att'),S.tickets.map(x=>x.id)),st=seOf(d.no),x=id&&TK(id);if(!st)return;
     if(!x){adm.attErr=d.no;return renderAdmin()}adm.attErr=null;
     x.att=x.att||[];if(!x.att.includes(st.no))x.att.push(st.no);x.log.push({k:'att',x:st.no,at:now()});x.last=S.clock;
-    st.caseId=x.id;st.seen=true;if(st.status==='open')st.status='follow';render();
+    st.caseId=x.id;st.seen=true;if(st.status==='open')st.status='follow';irFromChat(x,st);render();
   },
   logCallback(){
     const x=TK(adm.ticket);const v=val('a-cb')||K('st.'+x.status);const at=now();x.last=at;x.cb='done';x.log.push({k:'callback',x:v,at});
@@ -2237,7 +2249,8 @@ const A={
     if(!title||!d||(isOther&&!cname)){adm.err=K('nc.err');return renderAdmin()}
     const type=nc.type,pre=PREFIX[type],key=pre.toLowerCase(),id=`${pre}-2611-${String(++S.seq[key]).padStart(3,'0')}`,at=now();
     const x={id,type,ch:nc.se?'chat':'call',seNo:nc.se||null,room:nc.unit,persona:isOther?null:nc.caller,caller:isOther?{name:cname,phone:cphone}:null,title,d,status:'accepted',tech:0,created:at,last:at,unread:false,apUpd:null,cb:nc.se?null:'done',log:[{k:'created',at},{k:'status',s:'accepted',at}]};
-    if(nc.se){const st=seOf(nc.se);if(st){st.caseId=id;st.seen=true;if(st.status==='open')st.status='follow'}}
+    if(type==='complaint'){x.topic=val('n-topic')||'noise';if(x.topic==='other'){x.topicText=val('n-topico');if(!x.topicText){adm.err=K('e.topic');return renderAdmin()}}x.where=val('n-where');x.when=val('n-when');x.anon=document.getElementById('n-anon').checked}
+    if(nc.se){const st=seOf(nc.se);if(st){st.caseId=id;st.seen=true;if(st.status==='open')st.status='follow';x.att=[st.no]}}
     if(type==='app'){
       x.ap=val('n-ap')||null;
       if(x.ap==='other'){
@@ -2326,7 +2339,10 @@ const A={
     const msgs=S.chats[pid].filter(m=>m.se===st.no&&m.from==='me').map(m=>L(m.text));
     const r=S.residents.find(x=>x.persona===pid&&x.status==='active');
     const unit=r?r.room:(c.unit&&R(c.unit)?c.unit:'O-1203');
-    adm.nc={prop:R(unit).prop,unit,caller:r?pid:'other',type:'other',ap:null,se:st.no,title:(msgs[0]||'').split(/[.。!?]/)[0].slice(0,60),d:msgs.join('\n')};
+    const all=msgs.join(' ').toLowerCase(),has=re=>re.test(all);
+    const topic=has(/เสียงดัง|noise|noisy|loud|騒音|うるさ/)?'noise':has(/กลิ่น|ควัน|บุหรี่|smell|smoke|におい|煙|タバコ/)?'smell':has(/หมา|แมว|สัตว์|pet|dog|cat|ペット|犬|猫/)?'pet':has(/จอดรถ|ที่จอด|parking|駐車/)?'parking':has(/ร้องเรียน|complain|苦情/)?'other':null;
+    const type=topic?'complaint':has(/น้ำรั่ว|ท่อ|leak|水漏れ/)?'water':has(/กุญแจ|key|鍵/)?'key':has(/แอร์|ไฟดับ|ปลั๊ก|power|電気/)?'elec':'other';
+    adm.nc={prop:R(unit).prop,unit,caller:r?pid:'other',type,topic:topic||'noise',ap:null,se:st.no,title:(msgs[0]||'').split(/[.。!?]/)[0].slice(0,60),d:msgs.join('\n')};
     adm.tab='req';adm.err=null;renderAdmin();
   },
   schedBook(d){adm.nc={prop:'O',unit:null,caller:null,type:G2TYPE[d.g],ap:null,slot:d.s};adm.tab='req';adm.err=null;renderAdmin()},
@@ -2382,7 +2398,7 @@ document.addEventListener('change',e=>{
   else if(id==='r-ap'){ph.preAp=e.target.value;document.getElementById('r-apbox').innerHTML=apBox(e.target.value);const sb=document.getElementById('r-slotbox');if(sb)sb.innerHTML=slotPick(grpOf('app',e.target.value))}
   else if(id==='se-status'||id==='ac-status'){const st=id==='se-status'?seLatest(se.conv):seOf(adm.chat);if(st){st.status=e.target.value;st.seen=true}render()}
   else if(id==='se-agent'){const st=seLatest(se.conv);if(st)st.agent=e.target.value||null;render()}
-  else if(adm.nc&&['n-prop','n-unit','n-type','n-caller','n-ap'].includes(id)){adm.nc.title=val('n-title');adm.nc.d=val('n-d');adm.nc[id.slice(2)]=e.target.value;if(id==='n-prop')adm.nc.unit=null;if(id==='n-unit')adm.nc.caller=null;renderAdmin()}
+  else if(adm.nc&&['n-prop','n-unit','n-type','n-caller','n-ap','n-topic'].includes(id)){adm.nc.title=val('n-title');adm.nc.d=val('n-d');if(document.getElementById('n-where')){adm.nc.where=val('n-where');adm.nc.when=val('n-when');adm.nc.topicText=val('n-topico');adm.nc.anon=document.getElementById('n-anon').checked}adm.nc[id.slice(2)]=e.target.value;if(id==='n-prop')adm.nc.unit=null;if(id==='n-unit')adm.nc.caller=null;renderAdmin()}
   else if(id==='r-upd'){document.getElementById('r-updf').hidden=!e.target.checked}
   else if(id==='rp-from'||id==='rp-to'){const v=e.target.value;if(v){const [y,m,dd]=v.split('-').map(Number);adm[id==='rp-from'?'rpFrom':'rpTo']=new Date(y,m-1,dd).getTime()}adm.rpMsg=null;renderAdmin()}
   else if(id==='rp-prop'||id==='rp-type'){adm[id==='rp-prop'?'rpProp':'rpType']=e.target.value;adm.rpMsg=null;renderAdmin()}
@@ -2395,5 +2411,4 @@ document.addEventListener('change',e=>{
 resetAll();renderShell();render();
 </script>
 
-</body>
 </html>
