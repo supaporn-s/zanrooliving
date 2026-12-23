@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="th">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="utf-8">
-<title>Condo Care Hub</title>
+<title>Condo Care Hub v2</title>
+<meta name="claude:search" content="Zolves: interactive prototype of a resident-support system for condos and housing villages. A LINE chat phone mock-up sits beside a browser-style window with two tabs, a Social Engagement inbox (tickets, tags, notes, technician calendar, dashboard, reports) and a slim admin web for projects and approvals. Works in Thai, English and Japanese.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -25,7 +27,7 @@
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
 html[lang="th"] body{line-height:1.62}
-.wrap{max-width:1440px;margin:0 auto;overflow-wrap:break-word}
+.wrap{max-width:1720px;margin:0 auto;overflow-wrap:break-word}
 h1,h2,h3,h4{margin:0;line-height:1.3;text-wrap:balance}
 h1{font-size:clamp(20px,2.2vw,25px);font-weight:700}
 h3{font-size:15px;font-weight:700}
@@ -94,8 +96,8 @@ button{cursor:pointer}
 .strip small{font-weight:500;opacity:.7;font-size:11.5px}
 .phone-pane{background:var(--surface-2)}
 .phone-wrap{padding:16px 14px;display:grid;gap:14px;justify-items:center}
-.admin{height:1000px}
-.pane.se{margin-top:16px;height:600px}
+.admin{height:780px;margin-top:16px}
+.pane.se{height:980px}
 
 /* phone */
 .phone{width:min(330px,100%);height:700px;border-radius:34px;border:9px solid var(--strip);background:var(--chat);position:relative;overflow:hidden;display:flex;flex-direction:column}
@@ -538,6 +540,209 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .se-ci,.se-ci2{border-left:0;border-top:1px solid var(--line)}
   .addrow{grid-template-columns:1fr 1fr}
 }
+.s2-body{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;flex:1;min-height:0}
+.s2-body .se-list{overflow-y:auto}
+.s2-head{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:7px;background:var(--surface)}
+.s2-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.s2-ctl label{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:700}
+.s2-ctl select,.ntmeta select{border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:12px;background:var(--surface);color:var(--ink)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:3px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.tag button{border:0;background:none;color:inherit;padding:0 0 0 2px;font-size:13px;line-height:1;cursor:pointer}
+.tagin{width:120px;border:1px dashed var(--faint);border-radius:999px;padding:3px 9px;font-size:11.5px;background:var(--surface)}
+.det{border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:7px 10px;font-size:12px}
+.sev{align-self:center;font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-align:center}
+.snote{align-self:stretch;background:var(--warn-bg);border-radius:9px;padding:7px 10px;font-size:12px;white-space:pre-line;display:grid;gap:2px}
+.snote b{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--warn)}.snote b .ico{width:13px;height:13px}
+.snote small{color:var(--muted);font-size:10.5px}
+.s2-compose{border-top:1px solid var(--line);display:grid;gap:6px;padding:8px 12px;background:var(--surface)}
+.s2-modes{display:flex;gap:4px;align-items:center}
+.s2-modes button{border:0;background:none;font-size:12px;font-weight:700;color:var(--muted);padding:3px 9px;border-radius:6px}
+.s2-modes button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.s2-compose.note textarea{background:var(--warn-bg)}
+.s2-compose textarea{min-height:42px;flex:1}
+.mbg{position:fixed;inset:0;background:rgba(15,25,30,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--surface);border-radius:12px;width:min(780px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
+.modal.sm{width:min(500px,100%)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.mb{padding:16px;display:grid;gap:12px}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.ntmeta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+.ntmeta label{display:flex;gap:6px;align-items:center}
+.custsel{position:relative;max-width:340px}
+.custbtn{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--surface);width:100%;text-align:left;font-size:13px;color:var(--ink)}
+.custdd{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.14);z-index:5;max-height:300px;overflow:auto;display:grid}
+.cust-opt{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:8px 10px;font-size:12.5px;display:grid;color:var(--ink)}
+.cust-opt:hover{background:var(--surface-2)}
+.cust-opt small{color:var(--muted);font-size:11px}
+.cust-new{border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;padding:9px 10px;text-align:left}
+.tagpick{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tagpick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--ink-2)}
+.tagpick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.apedit{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--line);padding-top:6px}
+.apedit .full{grid-column:1/-1}
+.adm-top2 nav button:not([aria-current="true"])>span:not(.badge){display:inline}
+@media (max-width:1250px){.s2-body{grid-template-columns:230px minmax(0,1fr) 260px}}
+@media (max-width:960px){.s2-body{grid-template-columns:1fr}.s2-body .se-list{max-height:260px;border-right:0;border-bottom:1px solid var(--line)}.s2-body .se-ci2{border-left:0;border-top:1px solid var(--line)}.se-msgs{max-height:420px}}
+.railw{display:grid;grid-template-columns:minmax(0,1fr) 44px;padding:0}
+.rail-body{display:flex;flex-direction:column;min-height:0;overflow:hidden;border-right:1px solid var(--line)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;background:var(--surface)}
+.rail button{position:relative;width:36px;height:36px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:8px}
+.rail button .ico{width:20px;height:20px}
+.rail button[aria-current="true"]{color:var(--accent);box-shadow:inset -3px 0 0 var(--accent);border-radius:0}
+.rail .badge{position:absolute;top:0;right:0;transform:scale(.8)}
+.rp-h{padding:12px 14px 6px;font-weight:700;font-size:14px}
+.rp-b{padding:0 12px 12px;display:grid;gap:10px;overflow-y:auto}
+.tagbox{display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:1.5px solid var(--accent);border-radius:9px;padding:6px 8px;min-height:40px;background:var(--surface)}
+.tagbox input{border:0;outline:0;flex:1;min-width:80px;font-size:12.5px;background:none}
+.tgsel{display:inline-flex;gap:4px;align-items:center;border:1px dashed var(--faint);border-radius:5px;padding:2px 7px;font-size:12px;background:var(--surface-2)}
+.tgsel button{border:0;background:none;font-size:14px;line-height:1;color:var(--muted);padding:0}
+.ttree{display:grid;gap:3px;font-size:13px}
+.tg-g{border:0;background:none;text-align:left;padding:3px 0;font-size:13px;color:var(--ink);font-weight:600}
+.tg-l1{display:grid;gap:3px;padding-left:16px}
+.tg-chips{display:grid;gap:4px;padding:2px 0 6px 18px;justify-items:start}
+.tgc{border:1px dashed var(--faint);background:var(--surface-2);border-radius:5px;padding:3px 9px;font-size:12px;color:var(--ink-2)}
+.tgc[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent);font-weight:700}
+.notes{flex:1;overflow-y:auto;padding:4px 12px;display:grid;gap:8px;align-content:start}
+.noempty{display:grid;justify-items:center;gap:6px;color:var(--muted);font-size:12px;padding:70px 0}
+.noempty .ico{width:42px;height:42px}
+.noteit{background:var(--warn-bg);border-radius:9px;padding:8px 10px;display:grid;gap:2px;font-size:12.5px;white-space:pre-line}
+.noteit b{font-size:11.5px}.noteit small{color:var(--muted);font-size:10.5px}
+.mention{color:var(--accent)}
+.noteform{border-top:1px solid var(--line);padding:10px 12px;display:grid;gap:6px}
+.noteform textarea{min-height:64px}
+.lg{flex:1;overflow-y:auto;padding:4px 14px 14px;font-size:12.5px}
+.lgday{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin:10px 0 6px}
+.lgday::before,.lgday::after{content:"";flex:1;border-top:1px solid var(--line)}
+.lgb{position:relative;padding:0 0 10px 16px;border-left:1px solid var(--line);margin-left:4px;display:grid;gap:1px}
+.lgb::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--accent);opacity:.55}
+.lgb b{font-size:12.5px}.lgb span{color:var(--ink-2)}.lgb em{font-style:normal;font-weight:700;color:var(--ink)}.lgb small{color:var(--muted);font-size:11px}
+.th{border-bottom:1px solid var(--line);background:var(--surface)}
+.th1,.th2,.th3{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:12.5px;flex-wrap:wrap}
+.th1,.th2{border-bottom:1px solid var(--line)}
+.th3{color:var(--ink-2);font-size:12px}
+.chn{display:inline-flex;gap:5px;align-items:center;font-weight:600}.chn .ico{width:14px;height:14px;color:var(--muted)}
+.ldot{width:10px;height:10px;border-radius:50%;border:2px solid #06C755;display:inline-block}
+.sep{color:var(--warn)}.vsep{width:1px;align-self:stretch;background:var(--line)}
+.ovlw{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.ovl{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.stp{display:inline-flex;gap:5px;align-items:center;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;background:var(--surface-3);color:var(--ink-2);white-space:nowrap}
+.stp .ico{width:14px;height:14px}
+.stp.st-open{background:var(--info-bg);color:var(--info)}.stp.st-follow,.stp.st-pending{background:var(--warn-bg);color:var(--warn)}
+.stp.st-solved,.stp.st-done{background:var(--ok-bg);color:var(--ok)}.stp.st-spam{background:var(--bad-bg);color:var(--bad)}
+.emo{font-size:16px}
+.prio{font-size:12px;color:var(--ink-2)}.prio.p-low{color:var(--muted)}.prio.p-med{color:var(--info)}.prio.p-high{color:var(--bad)}
+.asg{display:inline-flex;gap:5px;align-items:center;color:var(--ink-2)}.asg .ico{width:18px;height:18px;color:var(--faint)}
+.qa{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:3px 14px;font-size:12px}
+.qa.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}.qa.on.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.det{margin:0 14px 8px}
+.cvtop{display:grid;gap:8px;justify-items:start}
+.lnkbtn{border:0;background:none;display:inline-flex;gap:5px;align-items:center;font-size:11.5px;color:var(--ink-2);padding:0}
+.lnkbtn .ico{width:14px;height:14px}
+.loadmore{justify-self:center;border-radius:999px}
+.cm{display:grid;gap:3px;max-width:80%}
+.cm.in{justify-self:start;align-self:flex-start}.cm.out{align-self:flex-end;justify-items:end}
+.cm .sm{max-width:100%;align-self:auto}
+.cm small{font-size:10.5px;color:var(--muted)}
+.se-msgs{background:var(--surface)}
+.cm.in .sm{background:var(--surface-3);border:0}
+.cmp{border-top:1px solid var(--line);padding:8px 12px;display:grid;gap:6px;background:var(--surface)}
+.cmp-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.cmp-box{display:flex;align-items:flex-end;gap:6px;background:var(--surface-3);border-radius:12px;padding:6px 8px}
+.cmp-box textarea{flex:1;border:0;background:none;resize:none;min-height:38px;font-size:13px;outline:0}
+.nttags{display:grid;gap:6px}
+.ntgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ntgroups b{font-size:11.5px;color:var(--muted)}
+.ntmeta .stw .stp{margin-left:4px}
+.tl-who{display:block;font-size:10.5px;font-weight:700;color:var(--accent);margin-top:2px}
+.bub-who{display:block;font-size:10.5px;font-weight:700;color:var(--accent);margin-bottom:2px}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pvbar select,.pvbar input{width:auto;min-width:140px}
+.pvform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pvform input{max-width:240px}.pvform select{max-width:200px}
+.pvsec{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;background:var(--surface)}
+.pvh{display:flex;gap:10px;align-items:center}
+.pvh .ic{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:17px}
+.pvh b{display:block;font-size:13.5px}.pvh small{color:var(--muted);font-size:11.5px}
+.pvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.ucard{border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:8px 10px;text-align:left;display:grid;gap:3px}
+.ucard:hover{border-color:var(--accent)}
+.ucard b{font-size:12.5px}.ucard small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucard.occ{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
+.ufoot{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted)}.ufoot .ico{width:12px;height:12px}
+.adm-main .steps{display:none}
+.apsrc{display:inline-flex;gap:4px;align-items:center;color:var(--accent)!important;font-weight:700}.apsrc .ico{width:12px;height:12px}
+.atbox{border-color:var(--bad);background:var(--bad-bg)}
+.atbox h4 .ico{color:var(--bad)}
+.atrow{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;border-top:1px solid rgba(0,0,0,.06);padding-top:5px}
+.atrow small{margin-left:auto;color:var(--muted)}
+.aright{display:flex;gap:8px;align-items:center;margin-left:auto}
+.alog{display:grid;gap:2px}
+.alrow{display:flex;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:12.5px}
+.alrow small{display:block;color:var(--muted);font-size:11px}
+.aldot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:5px;flex:none}
+.alrow.warn .aldot{background:var(--bad)}.alrow.warn{background:var(--bad-bg)}
+.tagbox{height:auto;align-content:flex-start;flex-wrap:wrap}
+.tgsel{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.rp-b{display:flex!important;flex-direction:column}
+.rp-b>*{flex:none}
+.tagbox{width:100%;box-sizing:border-box;min-width:0}
+.nttags{display:flex!important;flex-direction:column}
+.uwait{font-weight:700}.uwait.pending{color:var(--warn)!important}.uwait.sso{color:var(--info)!important}
+.row .r3{flex-wrap:wrap}
+.ntslot{display:grid;gap:6px}
+.ntslot .eyebrow{display:inline-flex;gap:5px;align-items:center}.ntslot .eyebrow .ico{width:14px;height:14px}
+.slotchip{display:inline-flex;gap:3px;align-items:center;font-size:11px;font-weight:700;color:var(--ink-2);background:var(--surface-3);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.slotchip .ico{width:12px;height:12px}
+.caselnk.done{background:var(--ok-bg);color:var(--ok);text-decoration:line-through}
+.accbar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--warn-bg);font-size:12.5px;border-top:1px solid var(--line)}
+.accbar .ico{width:16px;height:16px;color:var(--warn)}.accbar span{flex:1}
+.bkbanner{display:flex;gap:8px;align-items:center;margin:12px 16px 0;padding:8px 12px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700}
+.bkbanner span{flex:1}.bkbanner .ico{width:16px;height:16px}
+.bkinfo{display:flex;gap:6px;align-items:center;font-size:13px}.bkinfo .ico{width:16px;height:16px;color:var(--accent)}
+.bklist{display:grid;gap:4px;max-height:300px;overflow-y:auto}
+.bkrow{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:8px 10px;font-size:12.5px;color:var(--ink)}
+.bkrow>span{display:grid;gap:2px;min-width:0}.bkrow small{color:var(--muted);font-size:11px}
+.bkrow[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-soft)}
+.bkwarn{color:var(--warn)!important;font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;justify-self:start}
+.seg button{border:0;background:var(--surface);padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.bknew{display:grid;gap:8px}.bknew label{display:grid;gap:4px;font-size:12px;font-weight:700}
+.mc .caselnk{font-size:9.5px}
+.combo{display:flex;align-items:center;gap:6px;max-width:460px}
+.combo>.ico{width:18px;height:18px;color:var(--muted);flex:none}
+.combo .custdd{top:calc(100% + 4px)}
+.tk-opt{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:8px 10px;font-size:12.5px;display:grid;color:var(--ink)}
+.tk-opt:hover,.cust-opt:hover{background:var(--surface-2)}.tk-opt small{color:var(--muted);font-size:11px}
+.nttk{display:grid;gap:6px;padding:10px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft)}
+.nttk .eyebrow{display:inline-flex;gap:5px;align-items:center}.nttk .eyebrow .ico{width:14px;height:14px}
+.tkpick{display:flex;gap:8px;align-items:center;background:var(--surface);border-radius:8px;padding:6px 8px;font-size:12.5px}
+.tkpick>span{flex:1;display:grid;min-width:0}.tkpick small{color:var(--muted);font-size:11px}
+.bwin{display:flex;flex-direction:column;min-width:0}
+.btabs{background:var(--strip);border-radius:12px 12px 0 0;padding:6px 8px 0;display:grid}
+.btabrow{display:flex;align-items:flex-end;gap:2px}
+.btab{display:flex;gap:8px;align-items:center;border:0;background:transparent;color:var(--on-strip);opacity:.75;padding:8px 12px;border-radius:9px 9px 0 0;min-width:0;width:220px;font-size:12.5px;font-weight:600;text-align:left}
+.btab span:not(.badge){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btab .ico{width:15px;height:15px;flex:none}.btab .bx{font-style:normal;opacity:.6}
+.btab:hover{opacity:1;background:rgba(255,255,255,.08)}
+.btab[aria-selected="true"]{background:var(--surface);color:var(--ink);opacity:1}
+.bplus{color:var(--on-strip);opacity:.7;font-size:18px;padding:0 10px 6px}
+.burl{display:flex;gap:6px;align-items:center;background:var(--surface);padding:6px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.burl span{background:var(--surface-2);border-radius:999px;padding:4px 12px;flex:1;max-width:520px}.burl .ico{width:13px;height:13px}
+.bview{display:flex;flex-direction:column;min-width:0}
+.bview>[hidden]{display:none!important}
+.bview .pane{height:980px;margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+@media (max-width:960px){.bview .pane{height:auto}.btab{width:auto}}
+.top{flex-wrap:nowrap;align-items:flex-start}
+.brand{display:grid;gap:4px;min-width:0}
+.zolves{font-size:28px;line-height:1.05;font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.ztag{font-size:13px;color:var(--ink-2)}
+.top .lang{flex:none}
+.resetrow{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.crow .lang{flex:none}
+.tryrow .rbtns{display:flex;gap:8px;flex:none}
+.cmp .cnt{justify-self:end;font-size:10.5px;color:var(--muted)}
 </style>
 
 <div class="wrap">
@@ -545,9 +750,8 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="ctrl" id="ctrl"></div>
   <div class="stage">
     <section class="pane phone-pane"><div class="strip" id="strip-line"></div><div class="phone-wrap"><div class="phone" id="phone"></div><div class="sticker" id="sticker"></div></div></section>
-    <section class="pane admin" id="admin"></section>
+    <section class="bwin"><div class="btabs" id="btabs"></div><div class="bview"><section class="pane se" id="se"></section><section class="pane admin" id="admin" hidden></section></div></section>
   </div>
-  <section class="pane se" id="se"></section>
 </div>
 
 <script>
@@ -970,10 +1174,10 @@ const BUILTIN=['AC','WH','IH','TO','HD','IC'];   /* built-in equipment covered b
 const HANDOVER={T:2019,O:2022,N:2017};
 const HAND_M={T:4,O:3,N:2};   /* handover month: the 10-year warranty ends the day before */
 const LOCS=['bed','liv','kit','bath','bal'];
-const STEPS=['new','accepted','in_progress','done'];
-const ADM_ST=['new','accepted','waiting','replied','in_progress','done'];
-const STK={new:'info',accepted:'info',waiting:'bad',replied:'acc',in_progress:'warn',done:'ok'};
-const stepIdx=s=>s==='waiting'||s==='replied'?1:STEPS.indexOf(s);
+const STEPS=['accepted','in_progress','done'];
+const ADM_ST=['open','in_progress','waiting','replied','pending','done','spam'];
+const STK={open:'info',pending:'warn',spam:'bad',new:'info',accepted:'info',waiting:'bad',replied:'acc',in_progress:'warn',done:'ok'};
+const stepIdx=s=>['done','solved'].includes(s)?2:['open','spam','deleted','new','accepted'].includes(s)?0:1;
 const RSK={active:'ok',pending:'warn',sso:'info',removed:'bad',rejected:''};
 const RTYPES=['water','key','glass','elec','gas','app','complaint','common','other'];
 const DISP={water:'24',key:'24',glass:'24',elec:'day',gas:'day',app:'day'};
@@ -1265,14 +1469,15 @@ function renderCtrl(){
       ${ph.perr?`<div class="err">${ex(ph.perr)}</div>`:''}
       ${ph.pdel?`<div class="confirm">${tx('pe.delQ',{n:pname(ep.id)})}<button class="btn sm" data-a="pDelNo">${tx('btn.cancel')}</button><button class="btn sm danger solid" data-a="pDelYes">${tx('pe.del')}</button></div>`
         :`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" data-a="pSave">${tx('se.save')}</button><button class="btn sm" data-a="pCancel">${tx('btn.cancel')}</button><span class="grow"></span><button class="btn sm danger" data-a="pDel" ${users.length<2?'disabled title="'+tx('pe.last')+'"':''}>${tx('pe.del')}</button></div>`}</div>`:'';
-  const need={1:['p1'],2:['p5'],3:['p3'],4:['p2'],5:['p1'],6:['p1']};
+  const need={1:['p3'],2:['p2'],3:['p6'],4:['p1'],5:['p1'],6:['p5']};
   preserve(document.getElementById('ctrl'),`<div class="crow"><span class="lbl">${tx('c.user')}</span>
     ${users.map(p=>`<span class="pchip"><button class="persona" data-a="persona" data-id="${p.id}" aria-pressed="${ph.persona===p.id}"><span class="av ${avc(p.id)}">${esc(pfirst(p.id)[0]||'?')}</span><span><b>${esc(pfirst(p.id))}</b><small>${esc(ptag(p.id))}</small></span>${S.lineUnread[p.id]?'<span class="dot"></span>':''}</button><button class="pedit-btn" data-a="pEdit" data-id="${p.id}" aria-label="${tx('c.edit',{n:pfirst(p.id)})}" title="${tx('c.edit',{n:pfirst(p.id)})}">✎</button></span>`).join('')}
     <button class="sc" data-a="pAdd">${tx('c.add')}</button>
-    <span class="grow"></span><button class="btn sm" data-a="reset">${tx('reset')}</button><button class="btn sm danger" data-a="resetAll">${tx('reset.all')}</button></div>
+    <span class="grow"></span><div class="lang" role="group" aria-label="${tx('lang')}">${['th','en','ja'].map(l=>`<button data-a="lang" data-l="${l}" aria-pressed="${LANG===l}" lang="${l}">${{th:'ไทย',en:'EN',ja:'日本語'}[l]}</button>`).join('')}</div>
+    </div>
     ${editor}
-    ${S.mode==='demo'?`<div class="tryrow"><span class="lbl">${tx('c.try')}</span>${[1,2,3,4,5,6].map(n=>`<button class="sc" data-a="scen" data-n="${n}" ${need[n].every(id=>P(id))?'':'disabled'}><i>${n}</i>${tx('sc.'+n)}</button>`).join('')}</div>`
-      :`<div class="note">${tx('clean.note')}</div>`}`);
+    ${S.mode==='demo'?`<div class="tryrow"><span class="lbl">${tx('c.try')}</span>${[1,2,3,4,5,6].map(n=>`<button class="sc" data-a="scen" data-n="${n}" ${need[n].every(id=>P(id))?'':'disabled'}><i>${n}</i>${tx('sc.'+n)}</button>`).join('')}<span class="grow"></span><span class="rbtns"><button class="btn sm" data-a="reset">${tx('reset')}</button><button class="btn sm danger" data-a="resetAll">${tx('reset.all')}</button></span></div>`
+      :`<div class="note">${tx('clean.note')}</div>`}${S.mode==='demo'?'':`<div class="resetrow"><button class="btn sm" data-a="reset">${tx('reset')}</button><button class="btn sm danger" data-a="resetAll">${tx('reset.all')}</button></div>`}`);
 }
 const SCEN={
   1:()=>{setPersona('p1');ph.rtype='app';openPage('repair','ap1');adm.tab='req'},
@@ -1407,7 +1612,7 @@ const PAGES={
   removed(){return `<div class="state-hero"><div class="state-ic bad">!</div><h3>${tx('rm.h')}</h3><p class="muted" style="font-size:12.5px">${tx('rm.p')}</p></div><button class="btn" data-a="reRegister">${tx('rm.btn')}</button>`},
   home(){
     const room=ph.room,aps=S.appliances.filter(a=>a.room===room);
-    const mine=S.tickets.filter(x=>x.persona===ph.persona&&x.room===room).sort((a,b)=>b.last-a.last);
+    const mine=S.tickets.filter(x=>x.persona===ph.persona&&x.room===room&&liffVis(x)).sort((a,b)=>b.last-a.last);
     const open=mine.filter(x=>x.status!=='done').length,latest=mine[0];
     return `<p style="font-size:13px">${tx('home.hi',{n:pfirst(ph.persona)})}</p>${roomHero(room)}${callBar()}
     <div class="tiles">
@@ -1486,19 +1691,19 @@ const PAGES={
       ${errBox(ph.err)}<button class="btn pri" data-a="irSubmit">${tx('irf.send')}</button></div>`;
   },
   tickets(){
-    const ts=S.tickets.filter(x=>x.persona===ph.persona&&x.room===ph.room).sort((a,b)=>b.last-a.last);
+    const ts=S.tickets.filter(x=>x.persona===ph.persona&&x.room===ph.room&&liffVis(x)).sort((a,b)=>b.last-a.last);
     return `<h3>${tx('rich.tickets')}</h3>${ts.length?ts.map(x=>`<button class="l-card" style="text-align:left;display:grid;gap:4px" data-a="openTicket" data-id="${x.id}"><div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:13px">${ex(x.title)}</b>${stChip(x.status)}</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${typeChip(x)}<small class="mono muted">${x.id} · ${tx('tk.updated',{t:fmt(x.last)})}</small></div></button>`).join(''):`<p class="muted">${tx('tk.none')}</p>`}
     <button class="btn pri" data-a="liffTab" data-p="repair">${tx('tk.new')}</button>`;
   },
   ticket(){
     const x=TK(ph.ticket);if(!x)return '';const idx=stepIdx(x.status);
-    const ups=x.log.filter(l=>l.k==='status'||l.k==='prog'||l.k==='cc').slice().reverse();
+    const ups=x.log.filter(l=>l.k==='status'||l.k==='prog'||l.k==='cc'||(l.k==='tech'&&l.x)||l.k==='slot'||l.k==='accept').slice().reverse();
     const a=AP(x.ap);
     return `<div><span class="mono muted" style="font-size:11.5px">${x.id}</span> ${typeChip(x)}<h3 style="margin-top:4px">${ex(x.title)}</h3></div>
     <div class="stepper">${STEPS.map((s,i)=>`<div class="${i<=idx?'on':''}">${tx('st.'+s)}</div>`).join('')}</div>
     ${ticketExtra(x)?`<div class="l-card" style="font-size:12.5px;font-weight:600">${ex(ticketExtra(x))}${a?`<div style="margin-top:6px">${warChip(a)}</div>`:''}</div>`:''}
     <div class="l-card" style="font-size:12.5px">${ex(x.d)}</div>
-    <div><span class="eyebrow">${tx('tk.progress')}</span><div class="tl" style="margin-top:8px">${ups.map(l=>`<div>${l.k==='status'?stLine(l,1):ex(l.x)}<small>${fmt(l.at)}</small></div>`).join('')}<div>${tx(x.ch==='call'?'tl.createdCall':'tl.created')}<small>${fmt(x.created)}</small></div></div></div>`;
+    <div><span class="eyebrow">${tx('tk.progress')}</span><div class="tl" style="margin-top:8px">${ups.map(l=>`<div>${l.k==='status'?stLine(l,1):(()=>{const b=l.by&&l.by!=='res'?whoL(l):'',m=l.k==='tech'?t('tl.asgU',{x:t('tech.'+l.x)}):l.k==='slot'?t('lg.slot')+' '+slotLabel(l.x):l.k==='accept'?t('lg.accept'):L(l.x);return b?tx('tl.msgBy',{x:m,b}):esc(m)})()}<small>${fmt(l.at)}</small></div>`).join('')}<div>${tx(x.ch==='call'?'tl.createdCall':'tl.created')}<small>${fmt(x.created)}</small></div></div></div>`;
   }
 };
 function tipsFor(k,apId){
@@ -1724,19 +1929,20 @@ function viewSched(){
 }
 /* month overview, like a calendar app */
 function viewSchedMonth(isTech,myG){
+  const fg=isTech?'all':(adm.calG||'all');
   const base=new Date(S.clock);base.setHours(0,0,0,0);base.setDate(1);base.setMonth(base.getMonth()+(adm.schedMon||0));
   const loc=LANG==='th'?'th-TH':LANG==='ja'?'ja-JP':'en-US',title=base.toLocaleDateString(loc,{month:'long',year:'numeric'});
-  const per={};Object.entries(S.book).forEach(([k,n])=>{const [g,sl]=k.split('|');if(!n||!isTimed(sl)||(isTech&&g!==myG))return;const ts=sod(slotTs(sl)),o=per[ts]||(per[ts]={rep:0,ins:0});o[g==='ins'?'ins':'rep']+=n});
+  const per={};Object.entries(S.book).forEach(([k,n])=>{const [g,sl]=k.split('|');if(!n||!isTimed(sl)||(isTech&&g!==myG)||(fg!=='all'&&g!==fg))return;const ts=sod(slotTs(sl)),o=per[ts]||(per[ts]={rep:0,ins:0});o[g==='ins'?'ins':'rep']+=n});
   const insSet=INS_DAYS.map(sod),today=sod(S.clock),showIns=!isTech||myG==='ins';
   const WD={en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],th:['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'],ja:['月','火','水','木','金','土','日']}[LANG];
   const lead=(base.getDay()+6)%7,dim=new Date(base.getFullYear(),base.getMonth()+1,0).getDate(),weeks=Math.ceil((lead+dim)/7);
   let cells='';
   for(let i=0;i<weeks*7;i++){const d=new Date(base.getFullYear(),base.getMonth(),1-lead+i),ts=d.getTime(),o=per[ts]||{rep:0,ins:0},off=Math.round((ts-today)/864e5);
-    const isIns=showIns&&insSet.includes(ts),go=(DAYS.includes(off)&&!isTech)||(DAYS.includes(off)&&isTech&&myG!=='ins')||isIns;
-    const ids=S.tickets.filter(x=>x.status!=='done'&&isTimed(x.slot)&&(!isTech||x.grp===myG)&&sod(slotTs(x.slot))===ts).sort((a,b)=>slotTs(a.slot)-slotTs(b.slot)).map(x=>x.id);
-    cells+=`<div class="mc ${d.getMonth()===base.getMonth()?'':'out'} ${ts===today?'today':''} ${go?'go':''}" ${go?`data-a="schedDate" data-ts="${ts}" role="button" tabindex="0"`:''}><span class="mc-d">${d.getDate()===1?esc(fmtShort(ts)):d.getDate()}</span>${o.rep?`<span class="mpill rep">${tx('sch.repN',{n:o.rep})}</span>`:''}${isIns&&o.ins?`<span class="mpill ins">${tx('sch.insN',{n:o.ins})}</span>`:''}${ids.slice(0,3).map(id=>`<button class="caselnk" data-a="gotoCase" data-id="${id}">${id}</button>`).join('')}${ids.length>3?`<small class="muted">+${ids.length-3}</small>`:''}</div>`}
+    const isIns=showIns&&(fg==='all'||fg==='ins')&&insSet.includes(ts),go=(DAYS.includes(off)&&!isTech)||(DAYS.includes(off)&&isTech&&myG!=='ins')||isIns;
+    const ids=S.tickets.filter(x=>!['spam','deleted'].includes(x.status)&&isTimed(x.slot)&&(!isTech||x.grp===myG)&&(fg==='all'||x.grp===fg)&&sod(slotTs(x.slot))===ts).sort((a,b)=>slotTs(a.slot)-slotTs(b.slot)).map(x=>x.id);
+    cells+=`<div class="mc ${d.getMonth()===base.getMonth()?'':'out'} ${ts===today?'today':''} ${go?'go':''}" ${go?`data-a="schedDate" data-ts="${ts}" role="button" tabindex="0"`:''}><span class="mc-d">${d.getDate()===1?esc(fmtShort(ts)):d.getDate()}</span>${o.rep?`<span class="mpill rep">${tx('sch.repN',{n:o.rep})}</span>`:''}${isIns&&o.ins?`<span class="mpill ins">${tx('sch.insN',{n:o.ins})}</span>`:''}${ids.map(id=>`${caseLnk(id)}`).join('')}</div>`}
   return `<div class="pad"><h3 class="h4i">${ic('calendar')}${tx('sch.h')}${tip(t('sch.pick'))}</h3>${schedModes()}
-    <div class="mbar"><button class="btn sm" data-a="schedMon" data-n="0">${tx('sch.today')}</button><button class="btn sm icon" data-a="schedMon" data-n="-1" aria-label="prev">${ic('chevL')}</button><button class="btn sm icon" data-a="schedMon" data-n="1" aria-label="next">${ic('chevR')}</button><b>${esc(title)}</b></div>
+    <div class="mbar">${isTech?'':`<select class="in" id="cal-g" aria-label="${tx('sch.tech')}" style="width:auto">${['all',...SCH_G,'ins'].map(g=>`<option value="${g}" ${g===fg?'selected':''}>${g==='all'?tx('cal.all'):tx('tech.'+GRP_TECH[g])}</option>`).join('')}</select>`}<button class="btn sm" data-a="schedMon" data-n="0">${tx('sch.today')}</button><button class="btn sm icon" data-a="schedMon" data-n="-1" aria-label="prev">${ic('chevL')}</button><button class="btn sm icon" data-a="schedMon" data-n="1" aria-label="next">${ic('chevR')}</button><b>${esc(title)}</b></div>
     <div class="mcal"><div class="mhead">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="mgrid">${cells}</div></div></div>`;
 }
 /* hourly view laid out top-to-bottom for phones (no sideways scrolling) */
@@ -1744,7 +1950,7 @@ function viewSchedAgenda(isTech,myG){
   const day=adm.schedDay||0,groups=isTech?SCH_G.filter(g=>g===myG):SCH_G,showIns=!isTech||myG==='ins';
   const insDay=INS_DAYS.includes(adm.insDay)?adm.insDay:INS_DAYS[0];
   const chipC=(g,s)=>{const cap=capOf(g),n=booked(g,s),ids=S.tickets.filter(x=>x.grp===g&&x.slot===s).map(x=>x.id),cls=n>=cap?'full':n>0?'part':'free';
-    return `<span class="agc sc-${cls}" title="${tx('tech.'+GRP_TECH[g])}">${g==='ins'?ic('clipboard'):ic({ac:'plug',plumb:'droplet',lock:'key',glass:'window',elec:'zap',gas:'flame'}[g])}<b>${n}/${cap}</b>${ids.length?ids.map(id=>`<button class="caselnk" data-a="gotoCase" data-id="${id}">${id}</button>`).join(''):''}${n<cap&&!isTech&&g!=='ins'?`<button class="iconbtn" data-a="schedBook" data-g="${g}" data-s="${s}" aria-label="${tx('sch.book')}">+</button>`:''}</span>`};
+    return `<span class="agc sc-${cls}" title="${tx('tech.'+GRP_TECH[g])}">${g==='ins'?ic('clipboard'):ic({ac:'plug',plumb:'droplet',lock:'key',glass:'window',elec:'zap',gas:'flame'}[g])}<b>${n}/${cap}</b>${ids.length?ids.map(id=>`${caseLnk(id)}`).join(''):''}${n<cap&&!isTech?`<button class="iconbtn" data-a="schedBook" data-g="${g}" data-s="${s}" aria-label="${tx('sch.book')}">+</button>`:''}</span>`};
   return `<div class="pad"><h3 class="h4i">${ic('calendar')}${tx('sch.h')}${tip(t(isTech?'sch.pTech':'sch.p')+' '+t('sch.legend',{c:CAP}))}</h3>${schedModes()}
     ${groups.length?`<div class="daytabs">${DAYS.map(d=>`<button data-a="schedDay" data-n="${d}" aria-pressed="${day===d}">${esc(dayLabel(d))}</button>`).join('')}</div>
     ${isTech?'':`<div class="aglegend">${groups.map(g=>`<span>${ic({ac:'plug',plumb:'droplet',lock:'key',glass:'window',elec:'zap',gas:'flame'}[g])}${tx('tech.'+GRP_TECH[g])}</span>`).join('')}</div>`}
@@ -1756,8 +1962,8 @@ function viewSchedHour(){
   const day=adm.schedDay||0;
   const isTech=adm.role==='tech',myG=isTech?techGroup(adm.techId):null;
   const cell=(g,s)=>{const cap=capOf(g),n=booked(g,s),ids=S.tickets.filter(x=>x.grp===g&&x.slot===s).map(x=>x.id),others=Math.max(0,n-ids.length),cls=n>=cap?'full':n>0?'part':'free';
-    return `<td class="sc-${cls}"><div class="scell"><b>${n}/${cap}</b>${n>=cap?'':(isTech||g==='ins'?'':`<button class="btn sm icon" data-a="schedBook" data-g="${g}" data-s="${s}" title="${tx('sch.book')}" aria-label="${tx('sch.book')}">${ic('plus')}</button>`)}</div>
-      ${ids.length?`<div class="cases">${ids.map(id=>`<button class="caselnk" data-a="gotoCase" data-id="${id}">${id}</button>`).join('')}</div>`:''}${others?`<div class="muted" style="font-size:10px" title="${tx('sch.others',{n:others})}">+${others}</div>`:''}</td>`};
+    return `<td class="sc-${cls}"><div class="scell"><b>${n}/${cap}</b>${n>=cap?'':(isTech?'':`<button class="btn sm icon" data-a="schedBook" data-g="${g}" data-s="${s}" title="${tx('sch.book')}" aria-label="${tx('sch.book')}">${ic('plus')}</button>`)}</div>
+      ${ids.length?`<div class="cases">${ids.map(id=>`${caseLnk(id)}`).join('')}</div>`:''}${others?`<div class="muted" style="font-size:10px" title="${tx('sch.others',{n:others})}">+${others}</div>`:''}</td>`};
   const groups=isTech?SCH_G.filter(g=>g===myG):SCH_G;
   const showIns=!isTech||myG==='ins';
   const insDay=INS_DAYS.includes(adm.insDay)?adm.insDay:INS_DAYS[0];
@@ -2196,7 +2402,7 @@ const A={
     if(x.persona&&P(x.persona).line&&isActive(x.persona,x.room))toLine(x.persona,{text:d.s==='done'?K('m.done',{id:x.id,title:x.title}):K('m.status',{id:x.id,s:stK(d.s,1),title:x.title}),link:{page:'ticket',arg:x.id}});
     render();
   },
-  quick(d){const e=document.getElementById('a-prog');e.value=t('q.'+d.n);e.focus()},
+  quick(d){const e=document.getElementById('a-prog');e.value=t('q.'+d.n);e.focus({preventScroll:true})},
   sendProg(){
     const v=val('a-prog');if(!v)return;const x=TK(adm.ticket);const at=now();x.last=at;x.log.push({k:'prog',x:v,at});
     if(x.status==='new'){x.status='accepted';x.log.push({k:'status',s:'accepted',at,...byMe()})}
@@ -2204,7 +2410,7 @@ const A={
     document.getElementById('a-prog').value='';render();
   },
   /* technician needs more info: ask the resident through a LIFF form */
-  irTpl(d){const e=document.getElementById('a-ir');e.value=t('ir.t'+d.n);e.focus()},
+  irTpl(d){const e=document.getElementById('a-ir');e.value=t('ir.t'+d.n);e.focus({preventScroll:true})},
   irSend(){
     const q=val('a-ir');if(!q)return;const x=TK(adm.ticket);const at=now();
     x.ir=x.ir||[];x.ir.push({q,at,ans:null,prev:x.status==='waiting'?(x.ir.length?x.ir[x.ir.length-1].prev:'accepted'):x.status==='new'?'accepted':x.status});
@@ -2299,7 +2505,7 @@ const A={
     if(data.type==='OT'){data.other=val('n-oth');if(!data.other){adm.err=K('e.other');return renderAdmin()}}
     if(!data.brand||!data.model||!data.year){adm.err=K('e.req');return renderAdmin()}
     if(data.year<1990||data.year>CUR_YEAR){adm.err=K('e.year',{y:CUR_YEAR});return renderAdmin()}
-    S.appliances.push({id:'ap'+(++S.seq.ap),room:adm.room,...data});adm.err=null;
+    S.appliances.push({id:'ap'+(++S.seq.ap),room:adm.room,...data,src:'admin',addedAt:S.clock});adm.err=null;
     ['n-brand','n-model','n-year','n-oth'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});render();
   },
   delAp(d){adm.delAp=d.id;renderAdmin()},
@@ -2361,7 +2567,7 @@ const A={
     if(q){const hit=S.seTickets.find(s=>s.no.toLowerCase()===q||(s.caseId||'').toLowerCase()===q);if(hit)se.conv=hit.persona}renderSE()},
   seSearchClear(){se.q='';renderSE()},
   /* editable quick replies */
-  qrUse(d){const e=document.getElementById('se-in');e.value=L(S.qr[+d.n]);e.focus()},
+  qrUse(d){const e=document.getElementById('se-in');e.value=L(S.qr[+d.n]);e.focus({preventScroll:true})},
   qrEdit(){se.qrEdit=!se.qrEdit;if(!se.qrEdit)saveQr();renderSE()},
   qrToggle(){if(se.qrEdit){saveQr();se.qrEdit=false}se.qrOpen=se.qrOpen===false;renderSE()},
   qrDel(d){saveQr();S.qr.splice(+d.n,1);renderSE()},
@@ -2407,6 +2613,1200 @@ document.addEventListener('change',e=>{
   else if(id==='n-type'&&!adm.nc){adm.newType=e.target.value;renderAdmin()}
   else if(id==='a-tech'){const x=TK(adm.ticket);x.tech=+e.target.value;const at=now();x.last=at;x.log.push({k:'tech',x:x.tech,at});renderAdmin()}
 });
+
+/* =====================================================================
+   v2 — Social Engagement is the main web. Every LINE chat, LIFF report and
+   phone call is one SE ticket (= case). The admin web keeps Projects and
+   Approvals only. Later declarations below replace the v1 ones.
+   ===================================================================== */
+Object.assign(D,{
+'pane.se':['Social Engagement','Social Engagement','ソーシャルエンゲージメント'],
+'pane.admin':['Admin Web · Projects & Approvals','Admin Web · โครงการและการอนุมัติ','管理Web · 物件・承認'],
+'h.title':['Social Engagement (main) × Resident LINE × Admin web','Social Engagement (หลัก) × LINE ลูกบ้าน × เว็บแอดมิน','ソーシャルエンゲージメント（メイン）× 入居者LINE × 管理Web'],
+'s2.inbox':['Inbox','กล่องข้อความ','受信箱'],'s2.cal':['Calendar','ปฏิทินช่าง','カレンダー'],'s2.war':['Warranty','ประกันใกล้หมด','保証期限'],'s2.dash':['Dashboard','แดชบอร์ด','ダッシュボード'],'s2.rep':['Reports','รายงาน','レポート'],
+'s2.create':['Create Ticket','สร้าง Ticket','チケット作成'],'s2.role':['View as','มุมมอง','表示'],'r2.mgr':['Manager','Manager','マネージャー'],'r2.adm':['Admin','Admin','管理者'],'r2.tech':['Technician team','ทีมช่าง','技術者チーム'],
+'s2.q':['Search ticket, name, room, phone, tag','ค้นหา ticket ชื่อ ห้อง เบอร์ แท็ก','チケット・氏名・部屋・電話・タグで検索'],'s2.allTags':['All tags','ทุกแท็ก','すべてのタグ'],'s2.none':['No tickets here.','ไม่มี ticket','チケットはありません。'],
+'s2.status':['Status','สถานะ','ステータス'],'s2.prio':['Priority','ความสำคัญ','優先度'],'s2.sent':['Sentiment','ความรู้สึก','感情'],'s2.assign':['Assign to','มอบหมาย','担当'],'s2.tagP':['+ tag','+ แท็ก','+ タグ'],
+'pr.low':['Low','ความสำคัญต่ำ','低'],'pr.med':['Medium','ปานกลาง','中'],'pr.high':['High','สูง','高'],'pr.urgent':['Urgent','ด่วนมาก','緊急'],
+'sn.pos':['Positive','พอใจ','ポジティブ'],'sn.neu':['Neutral','ปกติ','ニュートラル'],'sn.neg':['Negative','ไม่พอใจ','ネガティブ'],
+'st.open':['Open','เปิด','オープン'],'st.pending':['Pending','รอดำเนินการ','保留'],'st.spam':['Spam','สแปม','スパム'],
+'s2.details':['Case details','รายละเอียดเคส','案件の詳細'],'s2.mReply':['Reply','ตอบกลับ','返信'],'s2.mAsk':['Ask for info','ขอข้อมูลเพิ่ม','情報を依頼'],'s2.mNote':['Internal note','โน้ตภายใน','社内メモ'],
+'s2.replyP':['Reply to the resident on LINE…','พิมพ์ตอบลูกบ้านทาง LINE…','LINEで入居者に返信…'],'s2.askP':['What do you need? The resident gets a form link on LINE.','ต้องการข้อมูลอะไร ลูกบ้านจะได้ลิงก์ฟอร์มทาง LINE','必要な情報を入力（入居者にLINEでフォームが届きます）'],
+'s2.noteP':['Note for the team (not sent to the resident)…','โน้ตสำหรับทีม (ไม่ส่งถึงลูกบ้าน)…','チーム用メモ（入居者には送信されません）…'],'s2.noLine':['Not on LINE: log calls as notes.','ลูกค้าไม่มี LINE บันทึกการโทรเป็นโน้ต','LINE未登録：通話はメモに記録'],
+'s2.alerted':['Status sent to the resident on LINE','แจ้งสถานะให้ลูกบ้านทาง LINE แล้ว','ステータスをLINEで通知しました'],
+'tl.note':['Note','โน้ต','メモ'],'tl.prio':['Priority → {x}','ความสำคัญ → {x}','優先度 → {x}'],'tl.createdSe':['Ticket created in Social Engagement','สร้าง ticket ใน Social Engagement','SEでチケット作成'],'tl.createdChatT':['Opened from a LINE chat','เปิดจากแชท LINE','LINEチャットから作成'],
+'nt.cust':['Select Customer','เลือกลูกค้า','顧客を選択'],'nt.custQ':['Search name, room, phone…','ค้นหาชื่อ ห้อง เบอร์โทร…','氏名・部屋・電話で検索…'],'nt.newCust':['+ Create new customer','+ สร้างลูกค้าใหม่','+ 新規顧客を作成'],
+'nt.eng':['Select engagement…','เลือกช่องทาง…','チャネルを選択…'],'eng.call':['Phone call','โทรศัพท์','電話'],'eng.line':['LINE','LINE','LINE'],'eng.walkin':['Walk-in','มาติดต่อที่สำนักงาน','来訪'],'eng.email':['Email','อีเมล','メール'],
+'nt.title':['Title','หัวข้อ','件名'],'nt.desc':['Enter description','รายละเอียด','内容を入力'],'nt.slot':['Visit time','นัดเวลาเข้า','訪問時間'],'nt.tags':['Tags','แท็ก','タグ'],
+'nt.err':['Select a customer and enter a title.','กรุณาเลือกลูกค้าและใส่หัวข้อ','顧客を選び、件名を入力してください。'],'nt.unassigned':['Unassigned','ยังไม่ได้มอบหมาย','未割り当て'],
+'nc2.h':['Create Customer','สร้างลูกค้า','顧客を作成'],'nc2.id':['Customer ID','Customer ID','顧客ID'],'nc2.name':['Name (required)','ชื่อ (จำเป็น)','氏名（必須）'],'nc2.email':['Email','Email','メール'],'nc2.phone':['Phone number','เบอร์โทร','電話番号'],
+'nc2.line':['LINE name','ชื่อ LINE','LINE名'],'nc2.reg':['Resident of (room)','ผู้พักอาศัยห้อง','入居住戸'],'nc2.create':['Create','สร้าง','作成'],'nc2.err':['Name and unit are required.','กรุณาใส่ชื่อและเลือกห้อง','氏名と住戸は必須です。'],'nc2.pick':['Select unit','เลือกห้อง','住戸を選択'],
+'ci2.unit':['Address (unit)','ที่อยู่ (ห้อง/บ้าน)','住所（住戸）'],'ci2.apAdd':['+ Add appliance','+ เพิ่มเครื่องใช้ไฟฟ้า','+ 家電を追加'],'ci2.noUnit':['Set the unit first to manage appliances.','ระบุห้องก่อนเพื่อจัดการเครื่องใช้ไฟฟ้า','家電を管理するには先に住戸を設定してください。'],
+'ci2.delQ':['Delete?','ลบเครื่องนี้?','削除しますか？'],'ci2.noLine':['Not on LINE','ไม่มี LINE','LINE未登録'],
+'otp.send':['Send OTP','ขอรหัส OTP','OTPを送信'],'otp.sent':['Code sent by SMS to {p} (demo code: {c})','ส่งรหัสทาง SMS ไปที่ {p} แล้ว (รหัสเดโม: {c})','{p} にSMSで送信しました（デモ用コード：{c}）'],'otp.code':['OTP code','รหัส OTP','OTPコード'],
+'otp.verify':['Verify','ยืนยัน','確認'],'otp.ok':['Phone verified','ยืนยันเบอร์แล้ว','電話番号を確認済み'],'otp.bad':['Wrong code. Try again.','รหัสไม่ถูกต้อง ลองอีกครั้ง','コードが違います。'],'otp.need':['Verify your phone with OTP first.','กรุณายืนยันเบอร์ด้วย OTP ก่อน','先にOTPで電話番号を確認してください。'],
+'tag.ac':['AC','แอร์','エアコン'],'tag.water':['Leak','น้ำรั่ว','水漏れ'],'tag.key':['Key','กุญแจ','鍵'],'tag.glass':['Glass','กระจก','ガラス'],'tag.elec':['Electrical','ไฟฟ้า','電気'],'tag.gas':['Gas / Heater','แก๊ส/น้ำอุ่น','ガス・給湯'],
+'tag.app':['Appliance','เครื่องใช้ไฟฟ้า','家電'],'tag.complaint':['Complaint','ร้องเรียน','苦情'],'tag.noise':['Noise','เสียงดัง','騒音'],'tag.smell':['Smell','กลิ่น/ควัน','におい'],'tag.pet':['Pet','สัตว์เลี้ยง','ペット'],'tag.parking':['Parking','ที่จอดรถ','駐車'],
+'tag.common':['Common area','ส่วนกลาง','共用部'],'tag.inspection':['Inspection','ตรวจประจำปี','点検'],'tag.warranty':['Warranty','ในประกัน','保証'],'tag.urgent':['Urgent','ด่วน','緊急'],'tag.inquiry':['Inquiry','สอบถาม','問い合わせ'],'tag.phone':['Phone-in','โทรเข้า','電話受付'],
+'dash.byTag':['By tag','แยกตามแท็ก','タグ別'],'dash.unasg':['Unassigned','ยังไม่มอบหมาย','未割り当て'],'rep.tags':['Tags','แท็ก','タグ'],
+'chat.p1t':['Intercom does not ring','อินเตอร์คอมในห้องไม่ดัง','インターホンが鳴らない'],
+'sc.2':['Phone call → Create Ticket','ลูกบ้านโทรมา → สร้าง Ticket','電話 → チケット作成'],'sc.6':['Typed chat → SE ticket','แชทพิมพ์เอง → ticket ใน SE','チャット → SEチケット']
+});
+const ST2=['open','in_progress','waiting','replied','pending','done','spam'];
+const PRIO=['low','med','high','urgent'],PRK={low:'',med:'info',high:'warn',urgent:'bad'};
+const SENT={pos:'😊',neu:'😐',neg:'☹️'};
+const ENG=['call','line','walkin','email'];
+const TAGS=['ac','water','key','glass','elec','gas','app','complaint','noise','smell','pet','parking','common','inspection','warranty','urgent','inquiry','phone'];
+const tagL=k=>D['tag.'+k]?t('tag.'+k):k;
+const tagChip=(k,rm)=>`<span class="tag">#${esc(tagL(k))}${rm?`<button data-a="s2TagDel" data-k="${esc(k)}" aria-label="×">×</button>`:''}</span>`;
+const TYPE_TAGS={water:['water'],key:['key'],glass:['glass'],elec:['elec'],gas:['gas'],app:['app'],complaint:['complaint'],common:['common'],other:['inquiry'],inspection:['inspection']};
+function autoTags(x){
+  const g=[...(TYPE_TAGS[x.type]||[])];
+  if(x.type==='app'){const a=AP(x.ap);if(a&&a.type==='AC')g.push('ac');if(a&&warOk(a))g.push('warranty')}
+  if(x.type==='complaint'&&x.topic&&x.topic!=='other')g.push(x.topic);
+  if(DISP[x.type]==='24')g.push('urgent');if(x.ch==='call')g.push('phone');
+  return [...new Set(g)];
+}
+function tagType(tags){const m={water:'water',key:'key',glass:'glass',elec:'elec',gas:'gas',app:'app',ac:'app',complaint:'complaint',noise:'complaint',smell:'complaint',pet:'complaint',parking:'complaint',common:'common',inspection:'inspection'};for(const k of tags)if(m[k])return m[k];return 'other'}
+const byMe2=()=>se.role==='tech'?{by:'tech',tech:+se.techId}:{by:'adm'};
+const seeT=x=>se.role!=='tech'||x.tech===+se.techId;
+const ci=pid=>S.ci[pid]||(S.ci[pid]=blankCi());
+const custName=pid=>L(ci(pid).name)||pname(pid);
+const custPhone=pid=>ci(pid).phone||(P(pid)||{}).phone||'';
+const custUnit=pid=>{const c=ci(pid);return c.unit&&R(c.unit)?c.unit:(activeRoom(pid)||(P(pid)||{}).home||'')};
+const onLine=x=>!!(x.persona&&P(x.persona)&&P(x.persona).line&&isActive(x.persona,x.room));
+const tkMsgs=x=>(S.chats[x.persona]||[]).filter(m=>m.tk===x.id||(m.link&&String(m.link.arg||'').split('|')[0]===x.id));
+const yymm=()=>{const d=new Date(S.clock);return String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)};
+function nextId(type){const pre=PREFIX[type]||'GN',key=pre.toLowerCase();S.seq[key]=(S.seq[key]||0)+1;return `${pre}-${yymm()}-${String(S.seq[key]).padStart(3,'0')}`}
+const whoL=w=>w?L(byK(w))||'':'';
+
+/* every LINE message lands on the resident's current ticket; a new topic opens a new ticket */
+function fromUser(pid,msg){
+  const at=now(),tid=msg.tk||msg.caseId;
+  let x=tid?TK(tid):null;
+  if(!x)x=S.tickets.filter(t=>t.persona===pid&&!['done','spam'].includes(t.status)).sort((a,b)=>b.last-a.last)[0];
+  if(!x){const txt=L(msg.text);x={id:nextId('other'),type:'other',ch:'line',room:activeRoom(pid)||(P(pid)||{}).home,persona:pid,title:txt.split(/\n/)[0].slice(0,60),d:txt,status:'open',prio:'med',sent:'neu',tags:[],tech:0,created:at,last:at,unread:true,fromChat:true,log:[{k:'created',at}]};S.tickets.push(x)}
+  x.last=at;if(!msg.sys)x.unread=true;
+  const m={from:'me',at,...msg,tk:x.id};delete m.caseId;S.chats[pid].push(m);
+  /* a typed reply while the ticket waits for the resident counts as the answer */
+  if(!msg.sys&&x.status==='waiting'){const r=(x.ir||[]).find(q=>!q.ans);if(r){r.ans={text:L(msg.text),files:[],at,via:'chat'};x.log.push({k:'irAns',x:L(msg.text),at})}
+    if((x.ir||[]).every(q=>q.ans)){x.status='replied';x.log.push({k:'status',s:'replied',at,by:'res'})}}
+}
+function newTicket(type,extra){
+  const at=now(),r=resOf(ph.persona,ph.room);
+  return Object.assign({id:nextId(type),type,ch:'line',lang:(r&&r.data.lang)||'en',room:ph.room,persona:ph.persona,status:'open',prio:'med',sent:'neu',tags:[],tech:0,created:at,last:at,unread:true,apUpd:null,log:[{k:'created',at}]},extra);
+}
+function submitTicket(x,note){
+  x.tags=autoTags(x);if(x.tags.includes('urgent'))x.prio='high';
+  S.tickets.push(x);
+  fromUser(ph.persona,{text:tmsgFor(x,note),tk:x.id,sys:true});
+  toLine(ph.persona,{text:K('m.ack',{id:x.id}),tk:x.id});
+  ph.page='ticket';ph.ticket=x.id;se.view='inbox';se.tk=x.id;se.ltab='act';render();
+}
+function setSt(x,s){
+  if(x.status===s)return;x.status=s;const at=now();x.last=at;x.log.push({k:'status',s,at,...byMe2()});
+  if(s!=='spam'&&onLine(x)){toLine(x.persona,{text:s==='done'?K('m.done',{id:x.id,title:x.title}):K('m.status',{id:x.id,s:stK(s,1),title:x.title}),link:{page:'ticket',arg:x.id},tk:x.id});x.alerted=at}
+}
+function logLine2(l,x){
+  if(l.k==='created')return tx(x.ch==='call'?'tl.createdCall':x.fromSe?'tl.createdSe':x.fromChat?'tl.createdChatT':'tl.created');
+  if(l.k==='status')return stLine(l);
+  if(l.k==='tech')return tx('tl.tech',{x:K('tech.'+l.x)});
+  if(l.k==='prio')return tx('tl.prio',{x:K('pr.'+l.x)});
+  return ex(l.x);
+}
+
+/* ---------------- Social Engagement ---------------- */
+function inAdm(fn){const r=adm.role,ti=adm.techId,v=adm.view;adm.role=se.role==='tech'?'tech':'mgr';adm.techId=+se.techId||6;adm.view='pc';try{return fn()}finally{adm.role=r;adm.techId=ti;adm.view=v}}
+function tkHay(x){return [x.id,L(x.title),custName(x.persona),(P(x.persona)||{}).line,custPhone(x.persona),x.room&&R(x.room)?L(roomK(x.room)):'',...(x.tags||[]).map(tagL)].filter(Boolean).join(' ').toLowerCase()}
+function renderSE(){
+  const role=se.role||'mgr',view=se.view||'inbox';
+  const VIEWS=role==='tech'?['inbox','cal']:['inbox','cal','dash','rep'];
+  if(!VIEWS.includes(view))se.view='inbox';
+  const NV={inbox:['inbox','s2.inbox'],cal:['calendar','s2.cal'],war:['shield','s2.war'],dash:['chart','s2.dash'],rep:['report','s2.rep']};
+  const unread=S.tickets.filter(x=>x.unread&&seeT(x)).length;
+  const roleBar=`<span class="se-role" title="${tx('s2.role')}">${ic('users')}<select id="s2-role">${['adm','tech'].map(r=>`<option value="${r}" ${r===role?'selected':''}>${tx('r2.'+r)}</option>`).join('')}</select>
+    ${role==='tech'?`<select id="s2-techid">${[1,2,3,4,5,6,7,8].map(i=>`<option value="${i}" ${i===+se.techId?'selected':''}>${tx('tech.'+i)}</option>`).join('')}</select>`:''}</span>`;
+  const top=`<div class="adm-top"><nav>${VIEWS.map(v=>`<button data-a="s2View" data-v="${v}" aria-current="${se.view===v}" title="${tx(NV[v][1])}">${ic(NV[v][0])}<span>${tx(NV[v][1])}</span>${v==='inbox'&&unread?`<span class="badge">${unread}</span>`:''}</button>`).join('')}</nav>
+    <div class="asearch" role="search">${role==='tech'?inAdm(bellBtn):''}<input id="se-q" type="search" placeholder="${tx('s2.q')}" title="${tx('s2.q')}" value="${esc(se.q||'')}" autocomplete="off"><button class="btn sm icon" data-a="seSearch" aria-label="${tx('srch.btn')}">${ic('search')}</button>${se.q?`<button class="btn sm icon" data-a="seSearchClear" aria-label="${tx('srch.clear')}">${ic('x')}</button>`:''}
+    ${role!=='tech'?`<button class="btn pri sm ibtn" data-a="s2New">${ic('plus')}${tx('s2.create')}</button>`:''}</div></div>`;
+  let body;
+  if(se.view==='cal')body=`<div class="adm-main">${inAdm(viewSched)}</div>`;
+  else if(se.view==='war')body=`<div class="adm-main">${viewWar()}</div>`;
+  else if(se.view==='dash')body=`<div class="adm-main">${viewDash()}</div>`;
+  else if(se.view==='rep')body=`<div class="adm-main">${viewRep()}</div>`;
+  else body=inboxView();
+  const html=`<div class="strip"><span>${tx('pane.se')}</span>${roleBar}</div>${top}${role==='tech'?inAdm(techBell):''}${body}${se.modal==='ticket'?ntModal():se.modal==='cust'?custModal():''}`;
+  const el=document.getElementById('se'),sy=window.scrollY,sx=window.scrollX;preserve(el,html);
+  const m=document.getElementById('se-msgs');if(m)m.scrollTop=m.scrollHeight;
+  if(window.scrollY!==sy||window.scrollX!==sx)window.scrollTo(sx,sy);
+}
+function inboxView(){
+  const q=(se.q||'').trim().toLowerCase(),isD=x=>['done','spam'].includes(x.status);
+  let all=S.tickets.filter(seeT);if(q)all=all.filter(x=>tkHay(x).includes(q));
+  const cur=se.tk&&all.find(x=>x.id===se.tk);
+  if(cur){se.ltab=isD(cur)?'done':'act';if(!isD(cur)&&se.f&&se.f!=='all'&&se.f!==cur.status)se.f='all';if(se.tagf&&se.tagf!=='all'&&!(cur.tags||[]).includes(se.tagf))se.tagf='all'}
+  const tab=se.ltab||'act',f=se.f||'all',tf=se.tagf||'all',nA=all.filter(x=>!isD(x)).length,nD=all.length-nA;
+  const usedTags=[...new Set(S.tickets.flatMap(x=>x.tags||[]))];
+  const list=all.filter(x=>(tab==='done'?isD(x):!isD(x)&&(f==='all'||x.status===f))&&(tf==='all'||(x.tags||[]).includes(tf))).sort((a,b)=>b.last-a.last);
+  if(!se.tk||!list.some(x=>x.id===se.tk))se.tk=list[0]&&list[0].id;
+  const x=se.tk?TK(se.tk):null;if(x)x.unread=false;
+  const ltabs=`<div class="ltabs"><div class="daytabs"><button data-a="s2Ltab" data-t="act" aria-pressed="${tab==='act'}">${tx('lt.active')}<span class="cnt">${nA}</span></button><button data-a="s2Ltab" data-t="done" aria-pressed="${tab==='done'}">${tx('lt.done')}<span class="cnt">${nD}</span></button></div>
+    <div style="display:flex;gap:6px">${tab==='act'?`<select class="in" id="s2-f" aria-label="${tx('lt.filter')}"><option value="all">${tx('lt.all')}</option>${ST2.filter(s=>!['done','spam'].includes(s)).map(s=>`<option value="${s}" ${s===f?'selected':''}>${tx('st.'+s)}</option>`).join('')}</select>`:''}
+    <select class="in" id="s2-tagf" aria-label="${tx('s2.allTags')}"><option value="all">${tx('s2.allTags')}</option>${usedTags.map(k=>`<option value="${esc(k)}" ${k===tf?'selected':''}>#${esc(tagL(k))}</option>`).join('')}</select></div></div>`;
+  const rows=list.map(r=>`<button class="row" data-a="s2Sel" data-id="${r.id}" aria-current="${r.id===se.tk}">${r.unread?'<span class="udot"></span>':''}<span class="r1"><span class="mono">${r.id}</span><span>${fmt(r.last)}</span></span><b>${ex(r.title)}</b>
+    <span class="r3">${chIc(r)}<span>${esc(custName(r.persona))}${r.room&&R(r.room)?' · '+ex(unitK(r.room)):''}</span></span>
+    <span class="r3">${stChip(r.status)}${r.prio==='high'||r.prio==='urgent'?chip(t('pr.'+r.prio),PRK[r.prio]):''}${(r.tags||[]).slice(0,2).map(k=>tagChip(k)).join('')}</span></button>`).join('')||`<p class="muted" style="padding:12px;font-size:12px">${tx('s2.none')}</p>`;
+  const listCol=`<div class="se-list">${q?`<div class="srchres">${tx('srch.res',{n:all.length,q:se.q.trim()})}</div>`:''}${ltabs}${rows}</div>`;
+  if(!x)return `<div class="s2-body">${listCol}<div class="se-thread"><div class="pad muted">${tx('s2.none')}</div></div><aside class="se-ci2"></aside></div>`;
+  return `<div class="s2-body">${listCol}${threadView(x)}<aside class="se-ci2" aria-label="${tx('se.ci')}">${custPanel(x)}</aside></div>`;
+}
+function threadView(x){
+  const a=AP(x.ap),line=onLine(x);
+  const sel=(id,opts,cur,lab)=>`<label>${tx(lab)}<select id="${id}">${opts}</select></label>`;
+  const ctl=`<div class="s2-ctl">${sel('s2-status',ST2.map(s=>`<option value="${s}" ${s===x.status?'selected':''}>${tx('st.'+s)}</option>`).join(''),x.status,'s2.status')}
+    ${sel('s2-prio',PRIO.map(s=>`<option value="${s}" ${s===(x.prio||'med')?'selected':''}>${tx('pr.'+s)}</option>`).join(''),x.prio,'s2.prio')}
+    ${sel('s2-sent',Object.keys(SENT).map(s=>`<option value="${s}" ${s===(x.sent||'neu')?'selected':''}>${SENT[s]} ${tx('sn.'+s)}</option>`).join(''),x.sent,'s2.sent')}
+    ${sel('s2-team',[0,1,2,3,4,5,6,7,8].map(i=>`<option value="${i}" ${i===(x.tech||0)?'selected':''}>${i?tx('tech.'+i):tx('nt.unassigned')}</option>`).join(''),x.tech,'s2.assign')}</div>`;
+  const tagsRow=`<div class="tags">${(x.tags||[]).map(k=>tagChip(k,true)).join('')}<input class="tagin" id="s2-tagin" list="s2-taglist" placeholder="${tx('s2.tagP')}" autocomplete="off"><datalist id="s2-taglist">${TAGS.filter(k=>!(x.tags||[]).includes(k)).map(k=>`<option value="${esc(tagL(k))}">`).join('')}</datalist><button class="btn sm" data-a="s2TagAdd">+</button></div>`;
+  let det=kvi(TYPEIC[x.type]||'help',t('rq.type'),`${esc(t('rt.'+x.type))}`)+kvi('pin',t('ri.unit'),x.room&&R(x.room)?ex(roomK(x.room)):'—');
+  if(a)det+=kvi('plug',t('rq.ap'),`${ex(apTK(a))} · <span class="mono">${esc(a.brand)} ${esc(a.model)} ${a.year}</span> ${warOk(a)?chip(t('war.chip',{y:warOk(a)}),'ok'):''}`);else if(x.apText)det+=kvi('plug',t('rq.ap'),ex(x.apText));
+  if(x.type==='complaint')det+=kvi('megaphone',t('rq.topic'),ex(ctK(x)))+(x.where?kvi('pin',t('rq.where'),R(x.where)?ex(roomK(x.where)):esc(x.where)):'')+(x.when?kvi('clock',t('rq.when'),ex(x.when)):'')+(x.anon?kvi('eye',t('r.anon'),'✓'):'');
+  if(x.slot!=null)det+=kvi('calendar',t('rq.slot'),esc(slotLabel(x.slot)));
+  if(x.d)det+=kvi('file',t('rq.detail'),`<span style="font-weight:400">${ex(x.d)}</span>`);
+  const open=se.det!==false;
+  const head=`<div class="s2-head"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="mono muted" style="font-size:11.5px">${x.id}</span>${chIc(x)}<b style="font-size:14px">${ex(x.title)}</b>${x.alerted&&S.clock-x.alerted<6e4?`<span class="chip ok">${tx('s2.alerted')}</span>`:''}</div>
+    ${ctl}${tagsRow}
+    <div class="det"><button class="foldh" data-a="s2Det" aria-expanded="${open}">${ic('file')}<span>${tx('s2.details')}</span><span class="chev">${open?'▾':'▸'}</span></button>${open?`<dl class="kv icons" style="margin-top:6px">${det}</dl>`:''}</div></div>`;
+  const items=[...tkMsgs(x).map(m=>({at:m.at,m})),...x.log.filter(l=>['created','status','tech','prio','note','cc','callback'].includes(l.k)).map(l=>({at:l.at,l}))].sort((p,q)=>p.at-q.at);
+  const msgs=items.map(({m,l})=>{
+    if(l){if(['note','cc','callback'].includes(l.k))return `<div class="snote"><b>${ic('file')} ${tx('tl.note')}${l.by?' · '+esc(whoL(l)):''}</b>${ex(l.x)}<small>${fmt(l.at)}</small></div>`;
+      return `<div class="sev">${logLine2(l,x)}${l.by&&l.k!=='status'?' · '+esc(whoL(l)):''} · ${fmt(l.at)}</div>`}
+    if(m.from==='me')return `<div class="sm">${ex(m.text)}${fileList(m.files)}<small>${esc(custName(x.persona))} · ${fmt(m.at)}</small></div>`;
+    const body=m.card?`<b>${ex(m.card.title)}</b>\n${ex(m.card.sub)}`:ex(m.text)+(m.link?`\n${tx('lnk')}: ${shortUrl(m.link.arg)}`:'');
+    return `<div class="sm ${m.by==='agent'?'out':'bot'}">${body}<small>${m.by==='agent'?esc(whoL(m.who)||t('se.agent')):tx('se.bot')} · ${fmt(m.at)}</small></div>`;
+  }).join('');
+  const mode=line?(se.mode||'reply'):'note';
+  const qr=`<div class="qrbar" style="padding:0;border:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><button class="qrtog" data-a="qrToggle" aria-expanded="${se.qrOpen!==false}"><span class="eyebrow">${tx('qr.h')}</span><span class="chev">${se.qrOpen!==false?'▾':'▸'}</span></button>${se.qrOpen!==false?`<button class="btn sm" data-a="qrEdit">${tx(se.qrEdit?'qr.done':'qr.edit')}</button>`:''}</div>
+    ${se.qrOpen===false?'':se.qrEdit?`<div class="qredit">${S.qr.map((q,i)=>`<div><input value="${esc(L(q))}" placeholder="${tx('qr.newP')}"><button class="iconbtn" data-a="qrDel" data-n="${i}" aria-label="${tx('pr.del')}">×</button></div>`).join('')}<button class="btn sm" data-a="qrAdd" style="justify-self:start">${tx('qr.add')}</button></div>`
+      :`<div class="qchips">${S.qr.map((q,i)=>`<button data-a="qrUse" data-n="${i}" title="${esc(L(q))}">${esc(L(q).length>34?L(q).slice(0,32)+'…':L(q))}</button>`).join('')}</div>`}</div>`;
+  const compose=`<div class="s2-compose ${mode}"><div class="s2-modes">${line?['reply','ask','note'].map(k=>`<button data-a="s2Mode" data-m="${k}" aria-pressed="${mode===k}">${tx({reply:'s2.mReply',ask:'s2.mAsk',note:'s2.mNote'}[k])}</button>`).join(''):`<span class="muted" style="font-size:11.5px">${ic('phone')} ${tx('s2.noLine')}</span>`}</div>
+    ${mode==='reply'?qr:''}
+    <div style="display:flex;gap:6px;align-items:flex-end"><textarea class="ta" id="se-in" placeholder="${tx({reply:'s2.replyP',ask:'s2.askP',note:'s2.noteP'}[mode])}"></textarea><button class="btn pri sm ibtn" data-a="seSend">${ic('send')}${tx('send')}</button></div></div>`;
+  return `<div class="se-thread">${head}<div class="se-msgs" id="se-msgs">${msgs}</div>${compose}</div>`;
+}
+function custPanel(x){
+  const pid=x.persona,p=P(pid)||{},c=ci(pid),unit=custUnit(pid);
+  const fieldVal=k=>k==='linename'?(c.linename!=null?c.linename:(p.line||'')):k==='unit'?(unit?L(roomK(unit)):''):k==='name'?custName(pid):k==='phone'?custPhone(pid):L(c[k]);
+  const unitSel=sel=>S.props.map(pp=>`<optgroup label="${tx('prop.'+pp)}">${Object.values(S.rooms).filter(r=>r.prop===pp).map(r=>`<option value="${r.id}" ${r.id===sel?'selected':''}>${ex(unitK(r.id))}</option>`).join('')}</optgroup>`).join('');
+  const F=[['name','ci.realname'],['linename','ci.linename'],['phone','ci.phone'],['email','ci.email'],['unit','ci2.unit']];
+  const fcard=([k,l])=>se.field===k
+    ?`<div class="fcard"><span class="lb">${tx(l)}</span>${k==='unit'?`<select class="in" id="ci-f">${unitSel(unit)}</select>`:`<input id="ci-f" value="${esc(fieldVal(k))}">`}<span style="display:flex;gap:6px"><button class="btn pri sm" data-a="s2FieldSave" data-k="${k}">${tx('se.save')}</button><button class="btn sm" data-a="s2FieldCancel">${tx('btn.cancel')}</button></span></div>`
+    :`<button class="fcard" data-a="s2FieldEdit" data-k="${k}"><span class="lb">${tx(l)}</span><span class="v ${fieldVal(k)?'':'empty'}">${fieldVal(k)?esc(fieldVal(k)):tx('ci.add')}</span></button>`;
+  const aps=unit?S.appliances.filter(a=>a.room===unit):[];
+  const apForm=a=>{const v=a||{type:se.apType||'AC',brand:'',model:'',year:'',loc:'liv'},ty=se.apType||v.type;
+    return `<div class="apedit"><select class="in full" id="apf-type">${APPL.map(c=>`<option value="${c}" ${c===ty?'selected':''}>${tx('ap.'+c)}</option>`).join('')}</select>
+      ${ty==='OT'?`<input class="in full" id="apf-oth" placeholder="${tx('ap.otherP')}" value="${esc(v.other||'')}">`:''}
+      <input class="in" id="apf-brand" placeholder="${tx('f.brand')}" value="${esc(v.brand)}"><input class="in" id="apf-year" type="number" placeholder="${CUR_YEAR}" value="${esc(v.year)}">
+      <input class="in mono full" id="apf-model" placeholder="${tx('f.model')}" value="${esc(v.model)}">
+      <select class="in full" id="apf-loc">${LOCS.map(l=>`<option value="${l}" ${l===v.loc?'selected':''}>${tx('loc.'+l)}</option>`).join('')}</select>
+      ${se.apErr?`<div class="err full">${ex(se.apErr)}</div>`:''}
+      <span class="full" style="display:flex;gap:6px"><button class="btn pri sm" data-a="s2ApSave">${tx('se.save')}</button><button class="btn sm" data-a="s2ApCancel">${tx('btn.cancel')}</button></span></div>`};
+  const apCard=`<div class="fcard" style="gap:7px"><span class="lb">${tx('ci.aps')}</span>${!unit?`<span class="v empty">${tx('ci2.noUnit')}</span>`:
+    aps.map(a=>se.apEdit===a.id?apForm(a):`<div class="apchk"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><b>${ex(apTK(a))}</b><span style="display:flex;gap:2px">${se.apDel===a.id?`<button class="btn sm danger solid" data-a="s2ApDelYes" data-id="${a.id}">${tx('pr.del')}</button><button class="btn sm" data-a="s2ApCancel">${tx('btn.cancel')}</button>`:`<button class="iconbtn" data-a="s2ApEdit" data-id="${a.id}" aria-label="edit">✎</button><button class="iconbtn" data-a="s2ApDel" data-id="${a.id}" aria-label="${tx('pr.del')}">×</button>`}</span></div><span class="mono">${esc(a.brand)} ${esc(a.model)} ${a.year}</span>${a.src==='admin'?`<small class="apsrc">${ic('building')}${tx('ap.fromAdm')}</small>`:''}${warOk(a)?`<small>${tx('war.chip',{y:warOk(a)})}</small>`:''}</div>`).join('')
+    +(se.apEdit==='new'?apForm(null):`<button class="btn sm" data-a="s2ApNew" style="justify-self:start">${tx('ci2.apAdd')}</button>`)}</div>`;
+  const mine=S.tickets.filter(t2=>t2.persona===pid).sort((a,b)=>b.last-a.last);
+  let bodyH;
+  if(se.tab==='comments')bodyH=`${c.comments.length?c.comments.map(m=>`<div class="fcard"><span class="lb">${esc(m.by)} · ${fmt(m.at)}</span><span class="v" style="padding-left:0">${esc(m.text)}</span></div>`).join(''):`<p class="muted">${tx('ci.noCmt')}</p>`}
+    <textarea class="ta" id="ci-cmt" placeholder="${tx('ci.cmtP')}"></textarea><button class="btn pri sm" data-a="s2Cmt" style="justify-self:start">${tx('ci.cmtAdd')}</button>`;
+  else if(se.tab==='tickets')bodyH=mine.map(h=>`<button class="fcard" data-a="s2Sel" data-id="${h.id}"><span class="lb" style="display:flex;justify-content:space-between;gap:6px"><span class="mono">${h.id}</span>${stChip(h.status)}</span><span class="v" style="padding-left:0">${ex(h.title)}<br><small class="muted">${fmtD(h.created)}</small></span></button>`).join('');
+  else bodyH=F.map(fcard).join('')+apCard;
+  return `<div class="ci-head"><div class="ci-id"><span class="av ${avc(pid)}">${esc((custName(pid)||'?')[0])}</span><div><b>${esc(custName(pid))}</b><small>${p.line?`<span class="lineic">L</span> ${esc(p.line)} · ${esc(p.uid||'')}`:tx('ci2.noLine')}</small></div></div></div>
+    <div class="ci-tabs">${[['info','ci.info'],['comments','ci.comments'],['tickets','ci.tickets']].map(([k,l])=>`<button data-a="s2Tab" data-t="${k}" aria-current="${(se.tab||'info')===k}">${tx(l)}${k==='tickets'?` (${mine.length})`:''}</button>`).join('')}</div>
+    <div class="ci-body">${bodyH}</div>`;
+}
+/* Create Ticket (phone-in, walk-in…) */
+const ntBlank=o=>Object.assign({prio:'low',sent:'neu',tech:0,cust:null,eng:'',tags:[],slot:'asap',open:false,err:null},o||{});
+function ntModal(){
+  const n=se.nt||(se.nt=ntBlank()),g=n.tech?techGroup(n.tech):null;
+  const custs=Object.values(S.personas).map(p=>({id:p.id,name:custName(p.id),unit:custUnit(p.id),phone:custPhone(p.id),line:p.line}));
+  const cur=n.cust&&P(n.cust)?custs.find(c=>c.id===n.cust):null;
+  return `<div class="mbg"><div class="modal" role="dialog" aria-label="${tx('s2.create')}"><div class="mh"><span>Create Ticket</span><button class="iconbtn" data-a="s2Modal" aria-label="${tx('btn.cancel')}">×</button></div>
+    <div class="mb"><div class="ntmeta"><label>${tx('s2.prio')}<select id="nt-prio">${PRIO.map(s=>`<option value="${s}" ${s===n.prio?'selected':''}>${tx('pr.'+s)}</option>`).join('')}</select></label>
+      <label>${tx('s2.status')} ${stChip('open')}</label>
+      <label>${tx('s2.sent')}<select id="nt-sent">${Object.keys(SENT).map(s=>`<option value="${s}" ${s===n.sent?'selected':''}>${SENT[s]}</option>`).join('')}</select></label>
+      <label>${tx('s2.assign')}<select id="nt-tech">${[0,1,2,3,4,5,6,7,8].map(i=>`<option value="${i}" ${i===n.tech?'selected':''}>${i?tx('tech.'+i):tx('nt.unassigned')}</option>`).join('')}</select></label></div>
+      <div class="custsel"><button class="custbtn" data-a="s2CustOpen">${ic('user')}<span>${cur?`<b>${esc(cur.name)}</b> <small class="muted">${cur.unit?ex(unitK(cur.unit)):''} · ${esc(cur.phone)}</small>`:tx('nt.cust')}</span><span class="grow"></span>▿</button>
+        ${n.open?`<div class="custdd"><input class="in" id="nt-cq" placeholder="${tx('nt.custQ')}" autocomplete="off" style="border:0;border-bottom:1px solid var(--line);border-radius:0">
+          ${custs.map(c=>`<button class="cust-opt" data-a="s2CustPick" data-id="${c.id}" data-hay="${esc([c.name,c.unit?L(roomK(c.unit)):'',c.phone,c.line].join(' ').toLowerCase())}"><b>${esc(c.name)}${c.line?' <span class="lineic">L</span>':''}</b><small>${c.unit?ex(roomK(c.unit)):''} · ${esc(c.phone||'—')}</small></button>`).join('')}
+          <button class="cust-new" data-a="s2CustNew">${tx('nt.newCust')}</button></div>`:''}</div>
+      <select class="in" id="nt-eng" style="max-width:320px"><option value="">${tx('nt.eng')}</option>${ENG.map(e=>`<option value="${e}" ${e===n.eng?'selected':''}>${tx('eng.'+e)}</option>`).join('')}</select>
+      <input class="in" id="nt-title" placeholder="${tx('nt.title')}">
+      <textarea class="ta" id="nt-desc" placeholder="${tx('nt.desc')}" style="min-height:110px"></textarea>
+      <div><span class="eyebrow">${tx('nt.tags')}</span><div class="tagpick">${TAGS.map(k=>`<button data-a="s2NtTag" data-k="${k}" aria-pressed="${n.tags.includes(k)}">#${esc(tagL(k))}</button>`).join('')}</div></div>
+      ${g?`<label style="display:grid;gap:4px;font-size:12px;font-weight:700;max-width:360px">${tx('nt.slot')}<select class="in" id="nt-slot">${slotOptions(g,n.slot||'asap')}</select></label>`:''}
+      ${n.err?`<div class="err">${ex(n.err)}</div>`:''}</div>
+    <div class="mf"><button class="btn" data-a="s2Modal">${tx('btn.cancel')}</button><button class="btn pri" data-a="s2NtSave">Create Ticket</button></div></div></div>`;
+}
+function custModal(){
+  const c=se.nc2||(se.nc2={prop:'O'}),rooms=Object.values(S.rooms).filter(r=>r.prop===c.prop);
+  return `<div class="mbg"><div class="modal sm" role="dialog" aria-label="${tx('nc2.h')}"><div class="mh"><span>${tx('nc2.h')}</span><button class="iconbtn" data-a="s2CustBack" aria-label="${tx('btn.cancel')}">×</button></div>
+    <div class="mb"><input class="in" id="nc2-id" placeholder="${tx('nc2.id')}" value="C-${String(1000+Object.keys(S.personas).length+1)}">
+      <input class="in" id="nc2-name" placeholder="${tx('nc2.name')}">
+      <div class="row2"><input class="in" id="nc2-email" placeholder="${tx('nc2.email')}"><input class="in" id="nc2-phone" placeholder="${tx('nc2.phone')}" inputmode="tel"></div>
+      <input class="in" id="nc2-line" placeholder="${tx('nc2.line')}">
+      <div class="row2"><label style="display:grid;gap:4px;font-size:12px;font-weight:700">${tx('nc.prop')}<select class="in" id="nc2-prop">${S.props.map(p=>`<option value="${p}" ${p===c.prop?'selected':''}>${tx('prop.'+p)}</option>`).join('')}</select></label>
+        <label style="display:grid;gap:4px;font-size:12px;font-weight:700">${tx('nc2.reg')}<select class="in" id="nc2-unit"><option value="">${tx('nc2.pick')}</option>${rooms.map(r=>`<option value="${r.id}" ${r.id===c.unit?'selected':''}>${ex(unitK(r.id))}</option>`).join('')}</select></label></div>
+      ${c.err?`<div class="err">${ex(c.err)}</div>`:''}</div>
+    <div class="mf"><button class="btn" data-a="s2CustBack">${tx('btn.cancel')}</button><button class="btn pri" data-a="s2CustSave">${tx('nc2.create')}</button></div></div></div>`;
+}
+
+/* ---------------- admin web: Projects + Approvals only ---------------- */
+function renderAdminWeb(){
+  const pend=S.requests.filter(r=>r.status==='pending').length+S.residents.filter(r=>r.status==='pending').length;
+  if(!['appr','props'].includes(adm.tab))adm.tab='appr';
+  adm.role='mgr';
+  const nav=(k,icon,l,b)=>`<button data-a="admTab" data-t="${k}" aria-current="${adm.tab===k}" title="${tx(l)}">${ic(icon)}<span>${tx(l)}</span>${b||''}</button>`;
+  const html=`<div class="strip"><span>${tx('pane.admin')}</span></div>
+    <div class="adm-top adm-top2"><nav>${nav('appr','approve','nav.appr',pend?`<span class="badge soft">${pend}</span>`:'')}${nav('props','building','nav.props','')}</nav></div>
+    <div class="adm-main">${adm.tab==='appr'?viewAppr():viewProps()}</div>`;
+  preserve(document.getElementById('admin'),html);
+  if(adm.tab==='props'&&adm.room)drawQR('qr-box',qrUrl(R(adm.room)),132);
+}
+function renderAdmin(){renderAdminWeb();renderSE()}
+function render(){renderCtrl();renderPhone();renderAdminWeb();renderSE()}
+
+/* ---------------- dashboard + reports by tag ---------------- */
+const recTags=r=>r.tags&&r.tags.length?r.tags:(TYPE_TAGS[r.type]||['inquiry']);
+function liveRecs(){return S.tickets.map(x=>{const f=x.log.find(l=>l.k!=='created'&&l.at>x.created),dn=x.status==='done'?x.log.filter(l=>l.k==='status'&&l.s==='done').pop():null;
+  return {id:x.id,created:x.created,type:x.type,tags:x.tags||[],room:x.room,ch:x.ch==='call'?'call':x.ch==='line'?'line':'chat',status:x.status,resp:f?Math.max(1,Math.round((f.at-x.created)/6e4)):null,solveH:dn?Math.max(1,Math.round((dn.at-x.created)/36e5)):null,tech:x.tech}})}
+function viewDash(){
+  const win=adm.dashWin||'30',T=sod(S.clock),from=win==='m'?(()=>{const b=new Date(T);b.setDate(1);return b.getTime()})():T-(+win-1)*864e5;
+  const rs=recsIn(from,T),done=rs.filter(r=>r.status==='done'),open=rs.length-done.length;
+  const resp=avg(rs.map(r=>r.resp).filter(Boolean)),solve=avg(done.map(r=>r.solveH).filter(Boolean)),lineP=rs.length?Math.round(rs.filter(r=>r.ch==='line').length/rs.length*100):0;
+  const kpi=(icon,label,val,cls='')=>`<div class="kpi ${cls}"><span class="kpi-l">${ic(icon)}${esc(label)}</span><b>${val}</b></div>`;
+  const tagN={};rs.forEach(r=>recTags(r).forEach(k=>tagN[k]=(tagN[k]||0)+1));
+  const tags=Object.entries(tagN).map(([k,n])=>({label:'#'+tagL(k),n})).sort((a,b)=>b.n-a.n).slice(0,12);
+  const props=S.props.map(p=>({label:t('prop.'+p),icon:'building',n:rs.filter(r=>R(r.room)&&R(r.room).prop===p).length}));
+  const chs=['line','call','chat'].map(c=>({label:t('ch.'+c),icon:c==='call'?'phone':'chat',n:rs.filter(r=>r.ch===c).length}));
+  const days=Math.round((T-from)/864e5)+1,cnt=[];for(let i=0;i<days;i++){const d=from+i*864e5;cnt.push({d,n:rs.filter(r=>r.created>=d&&r.created<d+864e5).length})}
+  const mx=Math.max(1,...cnt.map(c=>c.n));
+  const now2=[kpi('approve',t('dash.pendAppr'),S.residents.filter(r=>r.status==='pending').length+S.requests.filter(r=>r.status==='pending').length,'soft'),kpi('users',t('dash.unasg'),S.tickets.filter(x=>!x.tech&&!['done','spam'].includes(x.status)).length,'soft'),kpi('ask',t('dash.waitRes'),S.tickets.filter(x=>x.status==='waiting').length,'soft'),kpi('shield',t('nav.war'),warRows(180).length,'soft')].join('');
+  return `<div class="pad"><h3 class="h4i">${ic('chart')}${tx('nav.dash')}${tip(t('dash.note'))}</h3>
+    <div class="daytabs">${['7','30','m'].map(n=>`<button data-a="dashWin" data-n="${n}" aria-pressed="${win===n}">${n==='m'?tx('sch.monthV'):tx('war.win',{n})}</button>`).join('')}</div>
+    <div class="kpis">${kpi('inbox',t('dash.total'),rs.length)}${kpi('activity',t('dash.open'),open)}${kpi('approve',t('dash.done'),done.length)}${kpi('clock',t('dash.resp'),tx('dash.min',{n:resp}))}${kpi('wrench',t('dash.solve'),tx('dash.hr',{n:solve}))}${kpi('chat',t('dash.line'),lineP+'%')}</div>
+    <div class="box">${h4i('chart',t('dash.trend'))}<div class="trend">${cnt.map(c=>`<span title="${esc(fmtShort(c.d))}: ${c.n}"><i style="height:${Math.round(c.n/mx*100)}%"></i></span>`).join('')}</div><div class="trend-x"><span>${esc(fmtShort(from))}</span><span>${esc(fmtShort(T))}</span></div></div>
+    <div class="dgrid"><div class="box">${h4i('help',t('dash.byTag'))}${barList(tags)}</div><div class="box">${h4i('building',t('dash.byProp'))}${barList(props)}<h4 class="h4i" style="margin-top:6px">${ic('chat')}<span>${tx('dash.byCh')}</span></h4>${barList(chs)}</div></div>
+    <div class="box">${h4i('activity',t('dash.now'))}<div class="kpis">${now2}</div></div></div>`;
+}
+function repRows(){
+  const T=sod(S.clock);if(adm.rpFrom==null)adm.rpFrom=T-29*864e5;if(adm.rpTo==null)adm.rpTo=T;
+  return recsIn(Math.min(adm.rpFrom,adm.rpTo),Math.max(adm.rpFrom,adm.rpTo)).filter(r=>(!adm.rpProp||adm.rpProp==='all'||(R(r.room)&&R(r.room).prop===adm.rpProp))&&(!adm.rpType||adm.rpType==='all'||recTags(r).includes(adm.rpType)));
+}
+function viewRep(){
+  const rows=repRows(),tags=[...new Set(hist().flatMap(recTags).concat(S.tickets.flatMap(x=>x.tags||[])))];
+  const cols=[t('col.id'),t('col.date'),t('rep.tags'),t('ri.unit'),t('col.ch'),t('th.status'),t('col.resp'),t('sch.tech')];
+  return `<div class="pad"><h3 class="h4i">${ic('report')}${tx('rep.h')}${tip(t('rep.p'))}</h3>
+    <div class="box"><div class="daytabs">${['7','30','m'].map(n=>`<button data-a="repQuick" data-n="${n}">${n==='m'?tx('sch.monthV'):tx('war.win',{n})}</button>`).join('')}</div>
+      <div class="repf"><label>${tx('rep.from')}<input class="in" type="date" id="rp-from" value="${ymd(adm.rpFrom)}"></label><label>${tx('rep.to')}<input class="in" type="date" id="rp-to" value="${ymd(adm.rpTo)}"></label>
+      <label>${tx('nc.prop')}<select class="in" id="rp-prop"><option value="all">${tx('rep.all')}</option>${S.props.map(p=>`<option value="${p}" ${adm.rpProp===p?'selected':''}>${tx('prop.'+p)}</option>`).join('')}</select></label>
+      <label>${tx('rep.tags')}<select class="in" id="rp-type"><option value="all">${tx('rep.all')}</option>${tags.map(k=>`<option value="${esc(k)}" ${adm.rpType===k?'selected':''}>#${esc(tagL(k))}</option>`).join('')}</select></label></div>
+      <div class="repx"><b>${tx('rep.rows',{n:rows.length})}</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri ibtn" data-a="repExport" data-f="csv" ${rows.length?'':'disabled'}>${ic('download')}${tx('rep.csv')}</button><button class="btn sm ibtn" data-a="repExport" data-f="xlsx" ${rows.length?'':'disabled'}>${ic('download')}${tx('rep.xlsx')}</button></span></div>
+      ${adm.rpMsg?`<div class="hint-box">${esc(adm.rpMsg)}</div>`:''}</div>
+    <div class="box">${h4i('file',t('rep.preview'))}${rows.length?`<div class="tbl-wrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>
+      ${rows.slice(0,10).map(r=>`<tr><td class="mono">${r.id}</td><td class="num">${esc(fmt(r.created))}</td><td>${recTags(r).map(k=>tagChip(k)).join(' ')}</td><td>${R(r.room)?ex(unitK(r.room)):''}<br><small class="muted">${R(r.room)?tx('prop.'+R(r.room).prop):''}</small></td><td>${tx('ch.'+r.ch)}</td><td>${stChip(r.status)}</td><td class="num">${r.resp?tx('dash.min',{n:r.resp}):'—'}</td><td>${r.tech?tx('tech.'+r.tech):'—'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${tx('rep.none')}</p>`}</div></div>`;
+}
+
+/* ---------------- LINE registration with phone OTP ---------------- */
+PAGES.register=function(){
+  const p=P(ph.persona);
+  const prop=ph.regProp||(ph.room&&R(ph.room)&&R(ph.room).prop)||S.props[0];
+  const rooms=Object.values(S.rooms).filter(r=>r.prop===prop);
+  const unit=ph.regUnit&&R(ph.regUnit)&&R(ph.regUnit).prop===prop?ph.regUnit:(ph.regUnit===''?'':(ph.room&&R(ph.room)&&R(ph.room).prop===prop?ph.room:''));
+  const prev=unit&&S.residents.some(r=>r.persona===ph.persona&&r.room===unit&&r.status==='removed');
+  const o=ph.otp||{};
+  return `<div><h3>${tx('reg.h')}</h3><p class="muted" style="font-size:12px">${tx('reg.signed',{l:p.line})}</p></div>
+  ${prev?`<div class="hint-box">${tx('reg.prev')}</div>`:''}
+  <div class="form">
+    <label>${tx('nc.prop')}<select id="g-prop">${S.props.map(x=>`<option value="${x}" ${x===prop?'selected':''}>${tx('prop.'+x)}</option>`).join('')}</select></label>
+    <label>${tx('ri.unit')}<select id="g-unit"><option value="">${tx('reg.pickUnit')}</option>${rooms.map(r=>`<option value="${r.id}" ${r.id===unit?'selected':''}>${ex(unitK(r.id))}</option>`).join('')}</select></label>
+    <label>${tx('reg.name')}<input id="g-name" value="${esc(pname(ph.persona)==='—'?'':pname(ph.persona))}" autocomplete="name"></label>
+    <label>${tx('reg.phone')}<span style="display:flex;gap:6px"><input id="g-phone" inputmode="tel" value="${esc(p.phone)}" style="flex:1;min-width:0"><button class="btn sm" data-a="otpSend" style="flex:none">${tx('otp.send')}</button></span></label>
+    ${o.ok?`<div class="chip ok" style="justify-self:start">✓ ${tx('otp.ok')}</div>`:o.code?`<div class="note">${tx('otp.sent',{p:o.phone,c:o.code})}</div>
+      <label>${tx('otp.code')}<span style="display:flex;gap:6px"><input id="g-otp" inputmode="numeric" maxlength="4" style="flex:1;min-width:0"><button class="btn sm pri" data-a="otpVerify" style="flex:none">${tx('otp.verify')}</button></span></label>`:''}
+    <label>${tx('reg.role')}<select id="g-role">${ROLES.map(r=>`<option value="${r}">${tx('role.'+r)}</option>`).join('')}</select></label>
+    ${errBox(ph.err)}
+    <button class="btn pri" data-a="regSubmit" ${o.ok?'':'disabled'}>${tx('reg.submit')}</button>
+    <div class="note">${tx('reg.note')}</div></div>`;
+};
+
+/* ---------------- seed for v2 ---------------- */
+function v2Seed(){
+  S.seTickets=[];S.seq.gn=Math.max(S.seq.gn||0,2);
+  const [t14,t15,c03]=S.tickets;
+  if(t14)Object.assign(t14,{prio:'med',sent:'neg',tags:['ac','app','warranty'],grp:'ac'});
+  if(t15)Object.assign(t15,{prio:'high',sent:'neu',tags:['water','phone','urgent']});
+  if(c03)Object.assign(c03,{status:'open',prio:'med',sent:'neg',tags:['complaint','pet']});
+  S.tickets.forEach(x=>x.log.forEach(l=>{if(l.k==='status'&&(l.s==='accepted'||l.s==='new'))l.s='open'}));
+  S.tickets.push({id:'GN-2611-002',type:'other',ch:'line',lang:'en',room:'O-1203',persona:'p1',title:K('chat.p1t'),d:K('chat.p1q'),status:'open',prio:'med',sent:'neu',tags:['inquiry'],tech:0,created:TS(2026,11,11,8,58),last:TS(2026,11,11,8,58),unread:true,fromChat:true,log:[{k:'created',at:TS(2026,11,11,8,58)}]});
+  Object.values(S.chats).forEach(arr=>arr.forEach(m=>{if(m.se){m.tk={'SE-10228':'RP-2611-014','SE-10230':'CP-2611-003','SE-10232':'GN-2611-002'}[m.se]||null;delete m.se}}));
+  const p1=S.chats.p1||[];p1.forEach(m=>{if(m.from==='oa'&&!m.tk&&m.at<TS(2026,11,11))m.tk='RP-2611-014'});
+  (S.chats.p4||[]).forEach(m=>{if(m.from==='oa'&&!m.tk)m.tk='CP-2611-003'});
+  S.personas.p5&&(S.ci.p5={name:K('name.p5'),phone:'080-7731-0042',email:'',unit:'T-101',comments:[]});S.chats.p5=S.chats.p5||[];
+  (t15?t15.log:[]).forEach(l=>{if(l.k==='cc'||l.k==='callback')l.by='adm'});
+}
+const _resetAll=resetAll,_resetClean=resetClean;
+resetAll=function(){_resetAll();v2Seed();ph.otp=null;adm.tab='appr';se={view:'inbox',tk:'GN-2611-002',role:'mgr',techId:6,ltab:'act',mode:'reply'}};
+resetClean=function(){_resetClean();S.seTickets=[];ph.otp=null;adm.tab='appr';se={view:'inbox',tk:null,role:'mgr',techId:6,ltab:'act',mode:'reply'}};
+Object.assign(SCEN,{
+  1:()=>{setPersona('p1');ph.rtype='app';openPage('repair','ap1');se.view='inbox'},
+  2:()=>{se.view='inbox';se.modal='ticket';se.nt=ntBlank({cust:'p5',eng:'call',tags:['water','phone','urgent'],prio:'high'})},
+  3:()=>{setPersona('p3');doScan(P('p3').home);adm.tab='appr'},
+  4:()=>{setPersona('p2');doScan(P('p2').home);adm.tab='appr'},
+  5:()=>{setPersona('p1');adm.tab='props';adm.prop='O';adm.room='O-1203'},
+  6:()=>{setPersona('p1');se.view='inbox';se.q='';se.tk='GN-2611-002'}
+});
+
+/* ---------------- actions ---------------- */
+const tkCur=()=>TK(se.tk);
+Object.assign(A,{
+  s2View(d){se.view=d.v;se.modal=null;render()},
+  s2Sel(d){se.tk=d.id;se.field=null;se.apEdit=null;se.apDel=null;se.view='inbox';renderSE()},
+  s2Ltab(d){se.ltab=d.t;se.tk=null;renderSE()},
+  s2Det(){se.det=se.det===false;renderSE()},
+  s2Mode(d){se.mode=d.m;renderSE()},
+  s2Tab(d){se.tab=d.t;renderSE()},
+  seSearch(){se.q=val('se-q');se.tk=null;se.view='inbox';renderSE()},
+  seSearchClear(){se.q='';se.tk=null;renderSE()},
+  seSend(){
+    const x=tkCur();if(!x)return;const v=val('se-in');if(!v)return;const line=onLine(x),mode=line?(se.mode||'reply'):'note',at=now(),w=byMe2();
+    if(mode==='note')x.log.push({k:'note',x:v,at,...w});
+    else if(mode==='ask'){x.ir=x.ir||[];x.ir.push({q:v,at,ans:null});x.log.push({k:'ir',x:v,at,...w});
+      if(x.status!=='waiting'){x.status='waiting';x.log.push({k:'status',s:'waiting',at,...w})}
+      toLine(x.persona,{text:K('m.ir',{id:x.id,q:v}),link:{page:'irForm',arg:x.id+'|'+(x.ir.length-1)},tk:x.id,by:'agent',who:w})}
+    else{x.log.push({k:'prog',x:v,at,...w});toLine(x.persona,{text:K('m.prog',{id:x.id,x:v}),tk:x.id,by:'agent',who:w})}
+    x.last=at;document.getElementById('se-in').value='';if(mode==='ask')se.mode='reply';render();
+  },
+  qrUse(d){const e=document.getElementById('se-in');if(e){e.value=L(S.qr[+d.n]);e.focus({preventScroll:true})}},
+  s2TagAdd(){const x=tkCur(),v=val('s2-tagin');if(!x||!v)return;const k=TAGS.find(k=>tagL(k).toLowerCase()===v.toLowerCase()||k===v.toLowerCase())||v.replace(/^#/,'');x.tags=[...new Set([...(x.tags||[]),k])];renderSE()},
+  s2TagDel(d){const x=tkCur();x.tags=(x.tags||[]).filter(k=>k!==d.k);renderSE()},
+  s2FieldEdit(d){se.field=d.k;renderSE()},
+  s2FieldCancel(){se.field=null;renderSE()},
+  s2FieldSave(d){const x=tkCur(),pid=x.persona,c=ci(pid),v=val('ci-f');
+    if(d.k==='unit'){c.unit=v;if(!['done','spam'].includes(x.status))x.room=v}else c[d.k]=v;
+    if(d.k==='phone'&&P(pid)&&!P(pid).line)P(pid).phone=v;se.field=null;render()},
+  s2Cmt(){const x=tkCur(),v=val('ci-cmt');if(!v)return;ci(x.persona).comments.push({by:L(byK(byMe2())),text:v,at:now()});document.getElementById('ci-cmt').value='';renderSE()},
+  s2ApNew(){se.apEdit='new';se.apType=null;se.apErr=null;renderSE()},
+  s2ApEdit(d){se.apEdit=d.id;se.apType=null;se.apErr=null;renderSE()},
+  s2ApCancel(){se.apEdit=null;se.apDel=null;se.apErr=null;renderSE()},
+  s2ApDel(d){se.apDel=d.id;renderSE()},
+  s2ApDelYes(d){S.appliances=S.appliances.filter(a=>a.id!==d.id);se.apDel=null;render()},
+  s2ApSave(){
+    const x=tkCur(),unit=custUnit(x.persona),data={type:val('apf-type'),brand:val('apf-brand'),model:val('apf-model'),year:parseInt(val('apf-year'),10),loc:val('apf-loc')};
+    if(data.type==='OT'){data.other=val('apf-oth');if(!data.other){se.apErr=K('e.other');return renderSE()}}
+    if(!data.brand||!data.model||!data.year){se.apErr=K('e.req');return renderSE()}
+    if(data.year<1990||data.year>CUR_YEAR){se.apErr=K('e.year',{y:CUR_YEAR});return renderSE()}
+    if(se.apEdit==='new')S.appliances.push({id:'ap'+(++S.seq.ap),room:unit,...data});else Object.assign(AP(se.apEdit),data);
+    se.apEdit=null;se.apErr=null;render();
+  },
+  s2New(){se.modal='ticket';se.nt=ntBlank();renderSE()},
+  s2Modal(){se.modal=null;renderSE()},
+  s2CustOpen(){se.nt.open=!se.nt.open;renderSE();const q=document.getElementById('nt-cq');if(q)q.focus({preventScroll:true})},
+  s2CustPick(d){se.nt.cust=d.id;se.nt.open=false;renderSE()},
+  s2CustNew(){se.nt.open=false;se.modal='cust';se.nc2={prop:'O'};renderSE()},
+  s2CustBack(){se.modal='ticket';renderSE()},
+  s2CustSave(){
+    const name=val('nc2-name'),unit=val('nc2-unit');if(!name||!unit){se.nc2.err=K('nc2.err');return renderSE()}
+    const id='c'+(++S.pSeq),phone=val('nc2-phone');
+    S.personas[id]={id,name,cls:'p'+(1+(S.pSeq%5)),line:null,uid:null,phone,home:unit,first:S.clock,cid:val('nc2-id')};
+    S.ci[id]={name,phone,email:val('nc2-email'),unit,linename:val('nc2-line'),comments:[]};S.chats[id]=[];
+    se.nt.cust=id;se.modal='ticket';renderSE();
+  },
+  s2NtTag(d){const n=se.nt;n.tags=n.tags.includes(d.k)?n.tags.filter(k=>k!==d.k):[...n.tags,d.k];renderSE()},
+  s2NtSave(){
+    const n=se.nt,title=val('nt-title'),desc=val('nt-desc');
+    if(!n.cust||!title){n.err=K('nt.err');return renderSE()}
+    const eng=n.eng||'call',tags=[...new Set([...n.tags,...(eng==='call'?['phone']:[])])],type=tagType(tags),at=now(),pid=n.cust,room=custUnit(pid);
+    const x={id:nextId(type),type,ch:eng,room,persona:pid,title,d:desc,status:'open',prio:n.prio,sent:n.sent,tags,tech:+n.tech||0,created:at,last:at,unread:false,fromSe:true,log:[{k:'created',at,...byMe2()}]};
+    if(x.tech){x.log.push({k:'tech',x:x.tech,at});const g=techGroup(x.tech);if(g){x.grp=g;x.slot=val('nt-slot')||'asap';if(isFull(g,x.slot)){n.err=K('cap.full');return renderSE()}bookSlot(g,x.slot)}}
+    S.tickets.push(x);
+    if(onLine(x))toLine(pid,{text:K('m.ack',{id:x.id}),link:{page:'ticket',arg:x.id},tk:x.id});
+    se.modal=null;se.nt=null;se.tk=x.id;se.view='inbox';se.q='';render();
+  },
+  gotoCase(d){se.view='inbox';se.q='';se.tk=d.id;render()},
+  bellToggle(){inAdm(()=>{adm.bell=!adm.bell;if(adm.bell){const me=+adm.techId,n=techNotes();adm.bellNew=n.asg.map(x=>x.id);adm.seen[me]=[...(adm.seen[me]||[]),...n.asg.map(x=>'a:'+x.id),...n.soon.map(o=>'u:'+o.x.id)]}});renderSE()},
+  bellGo(d){adm.bell=false;se.view='inbox';se.q='';se.tk=d.id;render()},
+  schedBook(d){se.modal='ticket';se.nt=ntBlank({tech:GRP_TECH[d.g],slot:d.s,eng:'call'});render()},
+  otpSend(){const ph2=val('g-phone');if(!digits(ph2)){ph.err=K('e.phone');return renderPhone()}ph.otp={phone:ph2,code:String(1000+Math.floor(Math.random()*9000)),ok:false};ph.err=null;renderPhone()},
+  otpVerify(){const o=ph.otp;if(!o)return;if(val('g-otp')===o.code){o.ok=true;ph.err=null}else ph.err=K('otp.bad');renderPhone()},
+  regSubmit(){
+    const name=val('g-name'),phone=val('g-phone'),role=val('g-role'),room=val('g-unit'),o=ph.otp;
+    if(!room){ph.err=K('e.unit');return renderPhone()}
+    if(!name){ph.err=K('e.name');return renderPhone()}
+    if(!digits(phone)){ph.err=K('e.phone');return renderPhone()}
+    if(!o||!o.ok||digits(o.phone)!==digits(phone)){ph.err=K('otp.need');if(o&&digits(o.phone)!==digits(phone))ph.otp=null;return renderPhone()}
+    ph.room=room;ph.regProp=null;ph.regUnit=null;ph.otp=null;
+    S.residents.push({id:'r'+(++S.seq.r),persona:ph.persona,room,role,status:'pending',since:null,until:null,reqAt:now(),data:{name,phone,otp:true}});
+    toLine(ph.persona,{text:K('m.regSent',{n:name,r:roomK(room)})});
+    ph.page='pending';ph.err=null;adm.tab='appr';render();
+  },
+  irSubmit(){
+    const [id,i]=String(ph.irArg).split('|'),x=TK(id),r=x.ir[+i];
+    const text=val('irf-a'),files=(ph.irFiles||[]).slice();
+    if(!text&&!files.length){ph.err=K('irf.err');return renderPhone()}
+    fromUser(ph.persona,{text:K('m.irAns',{id:x.id,x:text||K('files',{n:files.length})}),tk:x.id,sys:true,files});
+    const at=S.clock;r.ans={text,files,at};x.unread=true;x.last=at;x.log.push({k:'irAns',x:text,at});
+    if(x.status==='waiting'&&x.ir.every(q=>q.ans)){x.status='replied';x.log.push({k:'status',s:'replied',at,by:'res'})}
+    toLine(ph.persona,{text:K('m.irThanks',{id:x.id}),tk:x.id});
+    ph.irFiles=[];ph.page='ticket';ph.ticket=x.id;se.view='inbox';se.tk=x.id;render();
+  }
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id,v=e.target.value,x=se&&se.tk?TK(se.tk):null;
+  if(id==='s2-role'){se.role=v;se.tk=null;se.view='inbox';adm.bell=false;render()}
+  else if(id==='s2-techid'){se.techId=+v;se.tk=null;adm.bell=false;render()}
+  else if(id==='s2-status'&&x){setSt(x,v);render()}
+  else if(id==='s2-prio'&&x){x.prio=v;x.log.push({k:'prio',x:v,at:now(),...byMe2()});renderSE()}
+  else if(id==='s2-sent'&&x){x.sent=v;renderSE()}
+  else if(id==='s2-team'&&x){const old=x.tech;x.tech=+v;const at=now();x.last=at;x.log.push({k:'tech',x:x.tech,from:old,at,...byMe2()});x.acc=x.acc||{};x.acc[x.tech]=at;
+    const g=techGroup(x.tech);
+    if(isTimed(x.slot)&&x.grp&&x.grp!==g){if(!x.slotFreed)S.book[x.grp+'|'+x.slot]=Math.max(0,booked(x.grp,x.slot)-1);x.log.push({k:'slotCancel',x:x.slot,at,...byMe2()});x.slot=null;x.slotFreed=false;x.grp=g||null}
+    else if(g&&!x.grp)x.grp=g;
+    if(se.role==='tech'&&x.tech!==+se.techId)se.tk=null;render()}
+  else if(id==='s2-f'){se.f=v;se.tk=null;renderSE()}
+  else if(id==='s2-tagf'){se.tagf=v;se.tk=null;renderSE()}
+  else if(id==='nt-prio'||id==='nt-sent'||id==='nt-eng'||id==='nt-slot'){se.nt[id.slice(3)]=v}
+  else if(id==='nt-tech'){se.nt.tech=+v;se.nt.slot='asap';renderSE()}
+  else if(id==='nc2-prop'){se.nc2.prop=v;se.nc2.unit='';renderSE()}
+  else if(id==='nc2-unit'){se.nc2.unit=v}
+  else if(id==='apf-type'){se.apType=v;renderSE()}
+});
+document.addEventListener('input',e=>{if(e.target.id!=='nt-cq')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.cust-opt').forEach(b=>{b.hidden=!!q&&!b.dataset.hay.includes(q)})});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='s2-tagin'){e.preventDefault();A.s2TagAdd()}});
+
+/* =====================================================================
+   v2.1 — SE screens follow the real Zanroo Social Engagement:
+   status set, chat header, tag tree, internal notes and activity log
+   in a right-hand rail. Later declarations replace the v2 ones.
+   ===================================================================== */
+Object.assign(D,{
+'st.open':['Open','เปิด','オープン'],'st.follow':['Following up','กำลังติดตาม','フォロー中'],'st.pending':['Awaiting reply','รอตอบกลับ','返信待ち'],'st.solved':['Solved','แก้ไขแล้ว','解決済み'],'st.done':['Completed','เสร็จสิ้น','完了'],'st.spam':['Spam','สแปม','スパム'],'st.deleted':['Deleted','ลบแล้ว','削除済み'],
+'pr.low':['Low','ต่ำ','低'],'pr.med':['Medium','ปานกลาง','中'],'pr.high':['High','สูง','高'],'pr.hd':['{x} priority','ความสำคัญ{x}','優先度：{x}'],
+'nt.h':['Create Ticket','สร้าง Ticket','チケット作成'],'ci.tickets':['Related tickets','Ticket เกี่ยวข้อง','関連チケット'],'ci3.h':['Customer info','ข้อมูลลูกค้า','顧客情報'],
+'rail.info':['Customer info','ข้อมูลลูกค้า','顧客情報'],'rail.tag':['Tags','แท็ก','タグ'],'rail.note':['Internal notes','โน้ตภายใน','社内メモ'],'rail.log':['Activity log','ประวัติการทำงาน','操作履歴'],
+'tg.h':['Tags','แท็ก','タグ'],'tg.ph':['Search or add a tag','ค้นหาหรือเพิ่มแท็ก','タグを検索・追加'],'tg.root':['Zanroo Living','Zanroo Living','Zanroo Living'],
+'tg.g.fix':['Repair','ซ่อมบำรุง','修理'],'tg.g.cmp':['Complaint','ร้องเรียน','苦情'],'tg.g.svc':['Service','บริการ','サービス'],'tg.g.flag':['Flags','สถานะพิเศษ','フラグ'],'tg.g.custom':['Added by team','แท็กที่เพิ่มเอง','チーム追加'],
+'no.none':['No notes yet','ยังไม่มีโน้ต','メモはまだありません'],'no.ph':['Note something or type @ to mention an agent','จดโน้ต หรือพิมพ์ @ เพื่อแท็กเจ้าหน้าที่','メモを入力、@でメンション'],'no.add':['Add','เพิ่ม','追加'],
+'lg.sys':['System','System','システム'],'lg.today':['Today','วันนี้','今日'],'lg.yest':['Yesterday','เมื่อวาน','昨日'],
+'lg.created':['Created ticket','สร้าง ticket','チケットを作成'],'lg.msg':['Added message','เพิ่มข้อความ','メッセージを追加'],'lg.reply':['Replied on LINE','ตอบกลับทาง LINE','LINEで返信'],'lg.status':['Changed status','เปลี่ยนสถานะ','ステータスを変更'],'lg.fromTo':['from {a} to {b}','จาก {a} ถึง {b}','{a} → {b}'],
+'lg.tagAdd':['Added tag(s)','เพิ่มแท็ก','タグを追加'],'lg.tagDel':['Removed tag(s)','ลบแท็ก','タグを削除'],'lg.assign':['Assigned','มอบหมายงาน','担当を設定'],'lg.prio':['Changed priority','เปลี่ยนความสำคัญ','優先度を変更'],'lg.note':['Added a note','เพิ่มโน้ต','メモを追加'],
+'lg.qa':['Quality check','ตรวจสอบคุณภาพ','品質チェック'],'lg.watch':['Added observer','เพิ่มผู้สังเกตการณ์','ウォッチャーを追加'],'lg.alert':['Notified the resident on LINE','แจ้งลูกบ้านทาง LINE','LINEで入居者に通知'],'lg.sent':['Changed sentiment','เปลี่ยนความรู้สึก','感情を変更'],
+'hd.when':['{d}, at {t}','{d}, เมื่อ {t}','{d} {t}'],'qa.h':['Quality check','ทำการตรวจสอบคุณภาพ','品質チェック'],'qa.pass':['Pass','ผ่าน','合格'],'qa.fail':['Fail','ไม่ผ่าน','不合格'],'obs.add':['Observer','ผู้สังเกตการณ์','ウォッチャー'],
+'cv.all':['View whole conversation','ดูการสนทนาทั้งหมด','会話をすべて表示'],'cv.ticket':['This ticket only','เฉพาะ ticket นี้','このチケットのみ'],'cv.more':['Load previous message','Load previous message','以前のメッセージ'],'cv.reply':['Reply','Reply','返信'],
+'tl.asgU':['Assigned to {x}','มอบหมายให้ {x} ดูแล','{x} が担当します'],'cmp.noLine':['Not on LINE — write in Internal notes','ลูกค้าไม่มี LINE — บันทึกในโน้ตภายใน','LINE未登録 — 社内メモに記録'],
+'ch.phone':['Phone','โทรศัพท์','電話']
+});
+Object.assign(ICONS,{
+  ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',dots:'<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
+  smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',clip:'<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
+  at:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',note:'<path d="M4 5h16v11H8l-4 4z"/>',ucirc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18a6.5 6.5 0 0 1 11 0"/>',
+  chevU:'<path d="M6 15l6-6 6 6"/>',folder:'<path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6l2 2"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>'
+});
+Object.assign(STK,{follow:'warn',solved:'ok',deleted:''});
+const ST3=['open','follow','pending','solved','done','spam','deleted'];
+const STI={open:'inbox',follow:'clock',pending:'clock',solved:'approve',done:'approve',spam:'ban',deleted:'trash'};
+const PRIO3=['low','med','high'],ENG3=['call','line'];
+const CLOSED=['done','spam','deleted'];
+const TAG_TREE=[['fix',['ac','water','elec','gas','key','glass','app']],['cmp',['complaint','noise','smell','pet','parking']],['svc',['inspection','common','inquiry']],['flag',['urgent','warranty','phone']]];
+const stPill=s=>`<span class="stp st-${s}">${ic(STI[s]||'inbox')}${tx('st.'+s)}</span>`;
+const dayWord=ts=>{const d=sod(ts),T=sod(S.clock);return d===T?t('lg.today'):d===T-864e5?t('lg.yest'):fmtD(ts)};
+const roleName=()=>se.role==='tech'?t('tech.'+se.techId):t('r2.'+(se.role||'mgr'));
+
+/* status changes keep the previous value for the log */
+function setSt(x,s){
+  if(x.status===s)return;const from=x.status;x.status=s;const at=now();x.last=at;x.log.push({k:'status',s,from,at,...byMe2()});
+  if(!['spam','deleted'].includes(s)&&onLine(x)){toLine(x.persona,{text:s==='done'?K('m.done',{id:x.id,title:x.title}):K('m.status',{id:x.id,s:K('st.'+s),title:x.title}),link:{page:'ticket',arg:x.id},tk:x.id});x.alerted=at}
+}
+function fromUser(pid,msg){
+  const at=now(),tid=msg.tk||msg.caseId;
+  let x=tid?TK(tid):null;
+  if(!x)x=S.tickets.filter(t2=>t2.persona===pid&&!CLOSED.includes(t2.status)).sort((a,b)=>b.last-a.last)[0];
+  if(!x){const txt=L(msg.text);x={id:nextId('other'),type:'other',ch:'line',room:activeRoom(pid)||(P(pid)||{}).home,persona:pid,title:txt.split(/\n/)[0].slice(0,60),d:txt,status:'open',prio:'low',sent:'neu',tags:[],tech:0,created:at,last:at,unread:true,fromChat:true,notes:[],log:[{k:'created',at}]};S.tickets.push(x)}
+  x.last=at;if(!msg.sys)x.unread=true;
+  const m={from:'me',at,...msg,tk:x.id};delete m.caseId;S.chats[pid].push(m);
+  /* the resident answered while we were waiting → back to following up */
+  if(!msg.sys&&x.status==='pending'){x.status='follow';x.log.push({k:'status',s:'follow',from:'pending',at,by:'res'})}
+}
+function inboxView(){
+  const q=(se.q||'').trim().toLowerCase(),isD=x=>CLOSED.includes(x.status);
+  let all=S.tickets.filter(seeT);if(q)all=all.filter(x=>tkHay(x).includes(q));
+  const cur=se.tk&&all.find(x=>x.id===se.tk);
+  if(cur){se.ltab=isD(cur)?'done':'act';if(!isD(cur)&&se.f&&se.f!=='all'&&se.f!==cur.status)se.f='all';if(se.tagf&&se.tagf!=='all'&&!(cur.tags||[]).includes(se.tagf))se.tagf='all'}
+  const tab=se.ltab||'act',f=se.f||'all',tf=se.tagf||'all',nA=all.filter(x=>!isD(x)).length,nD=all.length-nA;
+  const usedTags=[...new Set(S.tickets.flatMap(x=>x.tags||[]))];
+  const list=all.filter(x=>(tab==='done'?isD(x):!isD(x)&&(f==='all'||x.status===f))&&(tf==='all'||(x.tags||[]).includes(tf))).sort((a,b)=>b.last-a.last);
+  if(!se.tk||!list.some(x=>x.id===se.tk))se.tk=list[0]&&list[0].id;
+  const x=se.tk?TK(se.tk):null;if(x)x.unread=false;
+  const ltabs=`<div class="ltabs"><div class="daytabs"><button data-a="s2Ltab" data-t="act" aria-pressed="${tab==='act'}">${tx('lt.active')}<span class="cnt">${nA}</span></button><button data-a="s2Ltab" data-t="done" aria-pressed="${tab==='done'}">${tx('lt.done')}<span class="cnt">${nD}</span></button></div>
+    <div style="display:flex;gap:6px">${tab==='act'?`<select class="in" id="s2-f" aria-label="${tx('lt.filter')}"><option value="all">${tx('lt.all')}</option>${ST3.filter(s=>!CLOSED.includes(s)).map(s=>`<option value="${s}" ${s===f?'selected':''}>${tx('st.'+s)}</option>`).join('')}</select>`:''}
+    <select class="in" id="s2-tagf" aria-label="${tx('s2.allTags')}"><option value="all">${tx('s2.allTags')}</option>${usedTags.map(k=>`<option value="${esc(k)}" ${k===tf?'selected':''}>#${esc(tagL(k))}</option>`).join('')}</select></div></div>`;
+  const rows=list.map(r=>`<button class="row" data-a="s2Sel" data-id="${r.id}" aria-current="${r.id===se.tk}">${r.unread?'<span class="udot"></span>':''}<span class="r1"><span class="mono">${r.id}</span><span>${fmt(r.last)}</span></span><b>${ex(r.title)}</b>
+    <span class="r3"><span>${esc(custName(r.persona))}${r.room&&R(r.room)?' · '+ex(unitK(r.room)):''}</span></span>
+    <span class="r3">${stPill(r.status)}${isTimed(r.slot)&&!CLOSED.includes(r.status)?`<span class="slotchip" title="${esc(slotLabel(r.slot))}">${ic('calendar')}${esc(shortSlot(r.slot))}</span>`:''}${r.prio==='high'?chip(t('pr.high'),'warn'):''}${tagChip(r.ch==='call'?'phone':'line')}${(r.tags||[]).filter(k=>k!=='phone'&&k!=='line').slice(0,2).map(k=>tagChip(k)).join('')}</span></button>`).join('')||`<p class="muted" style="padding:12px;font-size:12px">${tx('s2.none')}</p>`;
+  const listCol=`<div class="se-list">${q?`<div class="srchres">${tx('srch.res',{n:all.length,q:se.q.trim()})}</div>`:''}${ltabs}${rows}</div>`;
+  if(!x)return `<div class="s2-body">${listCol}<div class="se-thread"><div class="pad muted">${tx('s2.none')}</div></div><aside class="se-ci2"></aside></div>`;
+  return `<div class="s2-body">${listCol}${threadView(x)}${railView(x)}</div>`;
+}
+/* overlay a native select on a pill so it looks like the SE dropdowns */
+const ovl=(id,opts,label,cls='')=>`<label class="ovlw ${cls}">${label}<select id="${id}" class="ovl">${opts}</select></label>`;
+function threadView(x){
+  const a=AP(x.ap),line=onLine(x);
+  const when=tx('hd.when',{d:dayWord(x.created),t:hm(x.created)});
+  const chan=x.ch==='call'?`<span class="chn">${ic('phone')}${tx('ch.phone')}</span>`:`<span class="chn"><i class="ldot"></i>Line ${ic('chat')}</span>`;
+  const r1=`<div class="th1">${chan}<span class="sep">|</span><span>${when}</span><span class="sep">|</span><span class="mono">${x.id}</span><span class="grow"></span>
+    ${ovl('s2-status',ST3.map(s=>`<option value="${s}" ${s===x.status?'selected':''}>${tx('st.'+s)}</option>`).join(''),stPill(x.status),'stw')}
+    <button class="iconbtn" data-a="s2Det" aria-label="${tx('s2.details')}" title="${tx('s2.details')}">${ic('dots')}</button></div>`;
+  const tm=x.tech?t('tech.'+x.tech):t('nt.unassigned');
+  const r2=`<div class="th2">${ovl('s2-sent',Object.keys(SENT).map(s=>`<option value="${s}" ${s===(x.sent||'neu')?'selected':''}>${SENT[s]} ${tx('sn.'+s)}</option>`).join(''),`<span class="emo">${SENT[x.sent||'neu']}</span>`)}<span class="vsep"></span>
+    ${ovl('s2-prio',PRIO3.map(s=>`<option value="${s}" ${s===(x.prio||'low')?'selected':''}>${tx('pr.'+s)}</option>`).join(''),`<span class="prio p-${x.prio||'low'}">■ ${tx('pr.hd',{x:t('pr.'+(x.prio||'low'))})}</span>`)}
+    <span class="grow"></span>
+    ${ovl('s2-team',[0,1,2,3,4,5,6,7,8].map(i=>`<option value="${i}" ${i===(x.tech||0)?'selected':''}>${i?tx('tech.'+i):tx('nt.unassigned')}</option>`).join(''),`<span class="asg">${ic('ucirc')}${esc(tm)}</span>`)}<span class="sep">|</span>
+    ${(x.watch||[]).map(w=>`<span class="tag" title="${tx('obs.add')}">${esc(t('tech.'+w))}</span>`).join('')}
+    ${ovl('s2-watch',`<option value="">${tx('obs.add')}</option>`+[1,2,3,4,5,6,7,8].filter(i=>!(x.watch||[]).includes(i)&&i!==x.tech).map(i=>`<option value="${i}">${tx('tech.'+i)}</option>`).join(''),`<span class="asg">${ic('plus')}${tx('obs.add')}</span>`)}</div>`;
+  const r3=`<div class="th3">${tx('qa.h')}<button class="qa ${x.qa==='pass'?'on':''}" data-a="s2Qa" data-v="pass">${tx('qa.pass')}</button><button class="qa ${x.qa==='fail'?'on bad':''}" data-a="s2Qa" data-v="fail">${tx('qa.fail')}</button></div>`;
+  let det=kvi(TYPEIC[x.type]||'help',t('rq.type'),`${esc(t('rt.'+x.type))}`)+kvi('pin',t('ri.unit'),x.room&&R(x.room)?ex(roomK(x.room)):'—')+kvi('phone',t('nc.phone'),esc(x.callPhone||custPhone(x.persona))||'—');
+  if(a)det+=kvi('plug',t('rq.ap'),`${ex(apTK(a))} · <span class="mono">${esc(a.brand)} ${esc(a.model)} ${a.year}</span> ${warOk(a)?chip(t('war.chip',{y:warOk(a)}),'ok'):''}`);else if(x.apText)det+=kvi('plug',t('rq.ap'),ex(x.apText));
+  if(x.type==='complaint')det+=kvi('megaphone',t('rq.topic'),ex(ctK(x)))+(x.where?kvi('pin',t('rq.where'),R(x.where)?ex(roomK(x.where)):esc(x.where)):'')+(x.when?kvi('clock',t('rq.when'),ex(x.when)):'');
+  if(x.slot!=null)det+=kvi('calendar',t('rq.slot'),esc(slotLabel(x.slot)));
+  if(x.d)det+=kvi('file',t('rq.detail'),`<span style="font-weight:400">${ex(x.d)}</span>`);
+  const pool=se.cvAll?(S.chats[x.persona]||[]):tkMsgs(x),N=se.cvN||8,shown=pool.slice(-N);
+  const msgs=shown.map(m=>{
+    if(m.from==='me')return `<div class="cm in"><div class="sm">${ex(m.text)}${fileList(m.files)}</div><small>${esc(dayWord(m.at))}, ${hm(m.at)} | ${tx('cv.reply')}</small></div>`;
+    const body=m.card?`<b>${ex(m.card.title)}</b>\n${ex(m.card.sub)}`:ex(m.text)+(m.link?`\n${tx('lnk')}: ${shortUrl(m.link.arg)}`:'');
+    return `<div class="cm out"><div class="sm ${m.by==='agent'?'out':'bot'}">${body}</div><small>${m.by==='agent'?esc(whoL(m.who)||t('se.agent')):tx('se.bot')} · ${esc(dayWord(m.at))}, ${hm(m.at)}</small></div>`;
+  }).join('');
+  const top=`<div class="cvtop"><button class="lnkbtn" data-a="s2CvAll">${ic('expand')}${tx(se.cvAll?'cv.ticket':'cv.all')}</button>${pool.length>N?`<button class="btn pri sm loadmore" data-a="s2More">${tx('cv.more')}</button>`:''}</div>`;
+  const qr=se.qrOpen?`<div class="qrbar" style="padding:0 0 4px;border:0">${se.qrEdit?`<div class="qredit">${S.qr.map((q,i)=>`<div><input value="${esc(L(q))}" placeholder="${tx('qr.newP')}"><button class="iconbtn" data-a="qrDel" data-n="${i}" aria-label="${tx('pr.del')}">×</button></div>`).join('')}<button class="btn sm" data-a="qrAdd" style="justify-self:start">${tx('qr.add')}</button></div>`
+      :`<div class="qchips">${S.qr.map((q,i)=>`<button data-a="qrUse" data-n="${i}" title="${esc(L(q))}">${esc(L(q).length>34?L(q).slice(0,32)+'…':L(q))}</button>`).join('')}</div>`}<button class="lnkbtn" data-a="qrEdit" style="justify-self:start">${tx(se.qrEdit?'qr.done':'qr.edit')}</button></div>`:'';
+  const compose=`<div class="cmp"><div class="cmp-h"><span class="av ${avc('p1')}" style="width:24px;height:24px;font-size:11px">${esc(roleName()[0])}</span><span>${esc(roleName())}</span><span class="grow"></span>
+      <button class="iconbtn" data-a="qrToggle2" aria-label="${tx('qr.h')}" title="${tx('qr.h')}" aria-expanded="${!!se.qrOpen}">${ic(se.qrOpen?'chevU':'doc')}</button><button class="iconbtn" data-a="s2Emoji" aria-label="emoji">${ic('smile')}</button></div>
+    ${line?qr:''}
+    <div class="cmp-box"><textarea id="se-in" maxlength="5000" ${line?'':'disabled'} placeholder="${line?tx('s2.replyP'):tx('cmp.noLine')}"></textarea><button class="iconbtn" data-a="seSend" aria-label="${tx('send')}" ${line?'':'disabled'}>${ic('send')}</button></div><small class="cnt" id="se-cnt">0/5000</small></div>`;
+  return `<div class="se-thread"><div class="th">${r1}${r2}${r3}${se.det?`<div class="det"><dl class="kv icons">${det}</dl></div>`:''}</div><div class="se-msgs" id="se-msgs">${top}${msgs}</div>${compose}</div>`;
+}
+/* right rail: customer info · tags · internal notes · activity log */
+function railView(x){
+  const pane=se.rail||'info';
+  const B=[['info','ucirc','rail.info'],['tag','tag','rail.tag'],['note','note','rail.note'],['log','history','rail.log']];
+  let body;
+  if(pane==='tag')body=tagPanel(x);else if(pane==='note')body=notePanel(x);else if(pane==='log')body=logPanel(x);
+  else body=`<div class="rp-h">${tx('ci3.h')}</div>${custPanel(x)}`;
+  return `<aside class="se-ci2 railw" aria-label="${tx('se.ci')}"><div class="rail-body">${body}</div><nav class="rail">${B.map(([k,i,l])=>`<button data-a="s2Rail" data-r="${k}" aria-current="${pane===k}" title="${tx(l)}" aria-label="${tx(l)}">${ic(i)}${k==='note'&&(x.notes||[]).length?`<span class="badge">${x.notes.length}</span>`:''}</button>`).join('')}</nav></aside>`;
+}
+function tagPanel(x){
+  const sel=x.tags||[],open=k=>!(se.tgc||{})[k];
+  const custom=[...new Set(S.tickets.flatMap(t2=>t2.tags||[]))].filter(k=>!TAGS.includes(k));
+  const groups=[...TAG_TREE,...(custom.length?[['custom',custom]]:[])];
+  const chips=ks=>`<div class="tg-chips">${ks.map(k=>`<button class="tgc" data-a="s2TagTog" data-k="${esc(k)}" aria-pressed="${sel.includes(k)}" data-l="${esc(tagL(k).toLowerCase()+' '+k)}">${esc(tagL(k))}</button>`).join('')}</div>`;
+  return `<div class="rp-h">${tx('tg.h')}</div><div class="rp-b">
+    <div class="tagbox">${sel.map(k=>`<span class="tgsel">${esc(tagL(k))}<button data-a="s2TagDel" data-k="${esc(k)}" aria-label="×">×</button></span>`).join('')}<input id="s2-tagin" placeholder="${sel.length?'':tx('tg.ph')}" autocomplete="off"></div>
+    <div class="ttree"><button class="tg-g" data-a="s2Tg" data-g="root">${open('root')?'▾':'▸'} ${tx('tg.root')}</button>
+    ${open('root')?`<div class="tg-l1">${groups.map(([g,ks])=>`<button class="tg-g" data-a="s2Tg" data-g="${g}">${open(g)?'▾':'▸'} ${tx('tg.g.'+g)}</button>${open(g)?chips(ks):''}`).join('')}</div>`:''}</div></div>`;
+}
+function notePanel(x){
+  const ns=x.notes||[];
+  const fmtN=s=>esc(s).replace(/@([^\s@]+)/g,'<b class="mention">@$1</b>');
+  return `<div class="rp-h">${tx('rail.note')}</div><div class="notes">${ns.length?ns.map(n=>`<div class="noteit"><b>${esc(n.by)}</b><span>${fmtN(n.text)}</span><small>${esc(dayWord(n.at))}, ${hm(n.at)}</small></div>`).join(''):`<div class="noempty">${ic('folder')}<span>${tx('no.none')}</span></div>`}</div>
+    <div class="noteform"><textarea class="ta" id="no-in" placeholder="${tx('no.ph')}"></textarea><div style="display:flex;gap:4px;align-items:center"><button class="iconbtn" aria-label="attach">${ic('clip')}</button><button class="iconbtn" data-a="s2Rail" data-r="tag" aria-label="${tx('rail.tag')}">${ic('tag')}</button><button class="iconbtn" data-a="s2At" aria-label="@">${ic('at')}</button><span class="grow"></span><button class="btn pri sm" data-a="s2NoteAdd">${tx('no.add')}</button></div></div>`;
+}
+function logPanel(x){
+  const ev=[];
+  const actor=l=>l.by==='res'?custName(x.persona):l.by?(whoL(l)||t('lg.sys')):t('lg.sys');
+  x.log.forEach(l=>{
+    if(l.k==='created')ev.push({at:l.at,who:l.by?actor(l):t('lg.sys'),a:t('lg.created')});
+    else if(l.k==='status')ev.push({at:l.at,who:actor(l),a:t('lg.status'),d:l.from?t('lg.fromTo',{a:t('st.'+l.from),b:t('st.'+l.s)}):t('st.'+l.s)});
+    else if(l.k==='slotCancel')ev.push({at:l.at,who:actor(l),a:t('lg.slotCancel'),d:slotLabel(l.x)});
+    else if(l.k==='tech')ev.push({at:l.at,who:actor(l),a:t(l.by==='tech'&&l.from?'lg.fwd':'lg.assign'),d:l.x?t('tech.'+l.x):t('nt.unassigned')});
+    else if(l.k==='prio')ev.push({at:l.at,who:actor(l),a:t('lg.prio'),d:t('pr.'+l.x)});
+    else if(l.k==='sent')ev.push({at:l.at,who:actor(l),a:t('lg.sent'),d:SENT[l.x]+' '+t('sn.'+l.x)});
+    else if(l.k==='tag')ev.push({at:l.at,who:actor(l),a:t(l.del?'lg.tagDel':'lg.tagAdd'),d:(l.add||l.del||[]).map(tagL).join(', ')});
+    else if(l.k==='note'||l.k==='cc'||l.k==='callback')ev.push({at:l.at,who:actor(l),a:t('lg.note')});
+    else if(l.k==='qa')ev.push({at:l.at,who:actor(l),a:t('lg.qa'),d:t('qa.'+l.x)});
+    else if(l.k==='watch')ev.push({at:l.at,who:actor(l),a:t('lg.watch'),d:t('tech.'+l.x)});
+    else if(l.k==='accept')ev.push({at:l.at,who:actor(l),a:t('lg.accept')});
+    else if(l.k==='slotFree')ev.push({at:l.at,who:actor(l),a:t('lg.slotFree'),d:slotLabel(l.x)});
+    else if(l.k==='slot')ev.push({at:l.at,who:actor(l),a:t('lg.slot'),d:(l.from&&isTimed(l.from)?t('lg.fromTo',{a:slotLabel(l.from),b:slotLabel(l.x)}):slotLabel(l.x))+(l.tech?' · '+t('tech.'+l.tech):'')});
+  });
+  tkMsgs(x).forEach(m=>{if(m.from==='me')ev.push({at:m.at,who:custName(x.persona),a:t('lg.msg')});else if(m.by==='agent')ev.push({at:m.at,who:whoL(m.who)||t('se.agent'),a:t('lg.reply')});else ev.push({at:m.at,who:t('lg.sys'),a:t('lg.alert')})});
+  ev.sort((p,q)=>p.at-q.at);
+  let html='',day=null,blk=null;
+  const flush=()=>{if(blk){html+=`<div class="lgb"><b>${esc(blk.who)}</b>${blk.items.map(i=>`<span>${esc(i.a)}</span>${i.d?`<em>${esc(i.d)}</em>`:''}`).join('')}<small>${hm(blk.last)}</small></div>`;blk=null}};
+  ev.forEach(e=>{const d=dayWord(e.at);if(d!==day){flush();html+=`<div class="lgday"><span>${esc(d)}</span></div>`;day=d}
+    if(!blk||blk.who!==e.who||e.at-blk.last>30*6e4){flush();blk={who:e.who,items:[],last:e.at}}blk.items.push(e);blk.last=e.at});
+  flush();
+  return `<div class="rp-h">${tx('rail.log')}</div><div class="lg">${html}</div>`;
+}
+function ntModal(){
+  const n=se.nt||(se.nt=ntBlank()),g=n.tech?techGroup(n.tech):null;
+  if(!PRIO3.includes(n.prio))n.prio='low';
+  const custs=Object.values(S.personas).map(p=>({id:p.id,name:custName(p.id),unit:custUnit(p.id),phone:custPhone(p.id),line:p.line}));
+  const cur=n.cust&&P(n.cust)?custs.find(c=>c.id===n.cust):null,xt=n.tk&&TK(n.tk);
+  const opens=S.tickets.filter(x=>!['done','solved','spam','deleted'].includes(x.status)&&seeT(x)).sort((a,b)=>b.last-a.last);
+  const tkBlock=n.fromCal?`<div class="nttk"><span class="eyebrow">${ic('inbox')} ${tx('nt.tkno')}</span>
+    ${xt?`<div class="tkpick"><b class="mono">${xt.id}</b><span>${ex(xt.title)}<small>${esc(custName(xt.persona))}${xt.room&&R(xt.room)?' · '+ex(unitK(xt.room)):''}</small></span>${stPill(xt.status)}<button class="iconbtn" data-a="ntTkClear" aria-label="×">×</button></div>
+      ${isTimed(xt.slot)&&!xt.slotFreed?`<small class="bkwarn">${tx('bk.has',{s:slotLabel(xt.slot)})}</small>`:''}`
+    :`<div class="custsel combo"><input class="in" id="nt-tkq" placeholder="${tx('nt.tkq')}" autocomplete="off"><div class="custdd" hidden>${opens.map(x=>`<button class="tk-opt" data-a="ntTkPick" data-id="${x.id}" data-hay="${esc([x.id,L(x.title),custName(x.persona),x.room&&R(x.room)?L(roomK(x.room)):''].join(' ').toLowerCase())}"><b class="mono">${x.id}</b> ${ex(x.title)}<small>${esc(custName(x.persona))}${x.room&&R(x.room)?' · '+ex(unitK(x.room)):''}</small></button>`).join('')}</div></div><small class="muted">${tx('nt.tkHint')}</small>`}</div>`:'';
+  return `<div class="mbg"><div class="modal" role="dialog" aria-label="${tx('nt.h')}"><div class="mh"><span>${tx('nt.h')}</span><button class="iconbtn" data-a="s2Modal" aria-label="${tx('btn.cancel')}">×</button></div>
+    <div class="mb">${tkBlock}<div class="ntmeta"><label>${tx('s2.prio')}:<select id="nt-prio">${PRIO3.map(s=>`<option value="${s}" ${s===n.prio?'selected':''}>${tx('pr.'+s)}</option>`).join('')}</select></label>
+      <label>${tx('s2.status')}:${ovl('nt-status',ST3.map(s=>`<option value="${s}" ${s===(n.status||'open')?'selected':''}>${tx('st.'+s)}</option>`).join(''),stPill(n.status||'open'),'stw')}</label>
+      <label>${tx('s2.sent')}:<select id="nt-sent">${Object.keys(SENT).map(s=>`<option value="${s}" ${s===n.sent?'selected':''}>${SENT[s]} ${tx('sn.'+s)}</option>`).join('')}</select></label>
+      <label>${tx('s2.assign')}:<select id="nt-tech">${[0,1,2,3,4,5,6,7,8].map(i=>`<option value="${i}" ${i===n.tech?'selected':''}>${i?tx('tech.'+i):tx('nt.unassigned')}</option>`).join('')}</select></label></div>
+      ${xt?'':`<div class="custsel combo">${ic('user')}<input class="in" id="nt-cq" placeholder="${tx('nt.custQ')}" autocomplete="off" value="${cur?esc(cur.name+(cur.unit?' · '+L(unitK(cur.unit)):'')+(cur.phone?' · '+cur.phone:'')):''}">
+        <div class="custdd" hidden>${custs.map(c=>`<button class="cust-opt" data-a="s2CustPick" data-id="${c.id}" data-hay="${esc([c.name,c.unit?L(roomK(c.unit)):'',c.phone,c.line].join(' ').toLowerCase())}"><b>${esc(c.name)}${c.line?' <span class="lineic">L</span>':''}</b><small>${c.unit?ex(roomK(c.unit)):''} · ${esc(c.phone||'—')}</small></button>`).join('')}
+          <button class="cust-new" data-a="s2CustNew">${tx('nt.newCust')}</button></div></div>`}
+      ${xt?'':`
+      <div class="row2" style="max-width:660px"><select class="in" id="nt-eng"><option value="">${tx('nt.eng')}</option>${ENG3.map(e=>`<option value="${e}" ${e===n.eng?'selected':''}>${tx('eng.'+e)}</option>`).join('')}</select>
+        ${n.eng==='call'?`<input class="in" id="nt-phone" inputmode="tel" placeholder="${tx('nt.phoneP')}" value="${esc(n.phone!=null?n.phone:(cur?cur.phone:''))}">`:''}</div>
+      <input class="in" id="nt-title" placeholder="${tx('nt.title')}">
+      <textarea class="ta" id="nt-desc" placeholder="${tx('nt.desc')}" style="min-height:110px"></textarea>
+      <div class="nttags"><span class="eyebrow">${tx('nt.tags')}</span>
+        <div class="tagbox">${n.tags.map(k=>`<span class="tgsel">${esc(tagL(k))}<button data-a="s2NtTag" data-k="${esc(k)}" aria-label="×">×</button></span>`).join('')}<input id="nt-tagin" placeholder="${n.tags.length?'':tx('tg.ph')}" autocomplete="off"></div>
+        <div class="ntgroups">${TAG_TREE.map(([gk,ks])=>`<div><b>${tx('tg.g.'+gk)}</b><div class="tagpick">${ks.map(k=>`<button data-a="s2NtTag" data-k="${k}" aria-pressed="${n.tags.includes(k)}" data-l="${esc(tagL(k).toLowerCase()+' '+k)}">${esc(tagL(k))}</button>`).join('')}</div></div>`).join('')}</div></div>
+      `}
+      <div class="ntslot"><span class="eyebrow">${ic('calendar')} ${tx('nt.slot')}</span>
+        <select class="in" id="nt-slot" style="max-width:360px" ${g?'':'disabled'}>${g?slotOptions(g,n.slot||'asap'):`<option>${tx('nt.teamFirst')}</option>`}</select></div>
+      ${n.err?`<div class="err">${ex(n.err)}</div>`:''}</div>
+    <div class="mf"><button class="btn" data-a="s2Modal">${tx('btn.cancel')}</button>${xt?`<button class="btn pri" data-a="ntBookExisting">${tx('bk.save')}</button>`:`<button class="btn pri" data-a="s2NtSave">${tx('nt.h')}</button>`}</div></div></div>`;
+}
+const addLog=(x,e)=>{const at=now();x.log.push({at,...byMe2(),...e});x.last=at};
+function v21Fix(){
+  const map={in_progress:'follow',waiting:'pending',replied:'follow',accepted:'open',new:'open'};
+  S.tickets.forEach(x=>{x.status=map[x.status]||x.status;if(x.prio==='med'||x.prio==='urgent')x.prio=x.prio==='urgent'?'high':'low';x.notes=x.notes||[];x.watch=x.watch||[];
+    let prev=null;x.log.forEach(l=>{if(l.k==='status'){l.s=map[l.s]||l.s;if(prev&&!l.from)l.from=prev;prev=l.s}else if(l.k==='created')prev='open'});
+    x.log=x.log.filter(l=>!(l.k==='status'&&l.from===l.s));
+    x.log.forEach(l=>{if(l.k==='prog'&&!l.by&&x.tech){l.by='tech';l.tech=x.tech}});
+    if(x.tags&&x.tags.length&&!x.log.some(l=>l.k==='tag'))x.log.splice(1,0,{k:'tag',add:[...x.tags],at:x.created+1000})});
+  const t15=TK('RP-2611-015');if(t15){t15.notes=[{by:t('r2.adm'),text:L(K('tk.015.cc')),at:t15.created+8*6e4}]}
+  se.rail='info';se.cvN=8;
+}
+const _r21=resetAll,_c21=resetClean;
+resetAll=function(){_r21();v21Fix()};resetClean=function(){_c21();v21Fix()};
+Object.assign(A,{
+  s2Rail(d){se.rail=d.r;renderSE();if(d.r==='note'){const e=document.getElementById('no-in');if(e)e.focus({preventScroll:true})}},
+  s2Det(){se.det=!se.det;renderSE()},
+  s2CvAll(){se.cvAll=!se.cvAll;se.cvN=8;renderSE()},
+  s2More(){se.cvN=(se.cvN||8)+8;const m=document.getElementById('se-msgs'),h=m?m.scrollHeight:0;renderSE();const m2=document.getElementById('se-msgs');if(m2)m2.scrollTop=m2.scrollHeight-h},
+  s2Sel(d){se.tk=d.id;se.field=null;se.apEdit=null;se.apDel=null;se.view='inbox';se.cvN=8;se.cvAll=false;renderSE()},
+  s2Qa(d){const x=tkCur();x.qa=x.qa===d.v?null:d.v;if(x.qa)addLog(x,{k:'qa',x:x.qa});renderSE()},
+  s2Emoji(){const e=document.getElementById('se-in');if(e&&!e.disabled){e.value+='🙂';e.focus({preventScroll:true})}},
+  qrToggle2(){se.qrOpen=!se.qrOpen;renderSE()},
+  seSend(){const x=tkCur();if(!x||!onLine(x))return;const v=val('se-in');if(!v)return;const w=byMe2();addLog(x,{k:'prog',x:v});
+    toLine(x.persona,{text:v,tk:x.id,by:'agent',who:w});document.getElementById('se-in').value='';render()},
+  s2TagTog(d){const x=tkCur(),has=(x.tags||[]).includes(d.k);x.tags=has?x.tags.filter(k=>k!==d.k):[...(x.tags||[]),d.k];addLog(x,has?{k:'tag',del:[d.k]}:{k:'tag',add:[d.k]});renderSE()},
+  s2TagDel(d){const x=tkCur();x.tags=(x.tags||[]).filter(k=>k!==d.k);addLog(x,{k:'tag',del:[d.k]});renderSE()},
+  s2TagAdd(){const x=tkCur(),v=val('s2-tagin');if(!x||!v)return;const k=TAGS.find(k=>tagL(k).toLowerCase()===v.toLowerCase()||k===v.toLowerCase())||v.replace(/^#/,'');if((x.tags||[]).includes(k))return;x.tags=[...(x.tags||[]),k];addLog(x,{k:'tag',add:[k]});document.getElementById('s2-tagin').value='';renderSE()},
+  s2Tg(d){se.tgc=se.tgc||{};se.tgc[d.g]=!se.tgc[d.g];renderSE()},
+  s2At(){const e=document.getElementById('no-in');if(e){e.value+=(e.value&&!/\s$/.test(e.value)?' ':'')+'@';e.focus({preventScroll:true})}},
+  s2NoteAdd(){const x=tkCur(),v=val('no-in');if(!x||!v)return;x.notes=x.notes||[];const at=now();x.notes.push({by:roleName(),text:v,at});x.log.push({k:'note',x:v,at,...byMe2()});document.getElementById('no-in').value='';renderSE()},
+  s2NtSave(){
+    const n=se.nt,title=val('nt-title'),desc=val('nt-desc');
+    if(!n.cust||!title){n.err=K('nt.err');return renderSE()}
+    const eng=n.eng||'call',callPh=eng==='call'?val('nt-phone'):'';if(eng==='call'&&!digits(callPh)){n.err=K('nt.phoneErr');n.eng='call';return renderSE()}
+    const tags=[...new Set([...n.tags,...(eng==='call'?['phone']:[])])],type=tagType(tags),at=now(),pid=n.cust,room=custUnit(pid);
+    const x={id:nextId(type),type,ch:eng,callPhone:callPh||null,room,persona:pid,title,d:desc,status:n.status||'open',prio:n.prio,sent:n.sent,tags,tech:+n.tech||0,created:at,last:at,unread:false,fromSe:true,notes:[],watch:[],log:[{k:'created',at,...byMe2()}]};
+    if((n.status||'open')!=='open')x.log.push({k:'status',s:n.status,from:'open',at,...byMe2()});
+    if(tags.length)x.log.push({k:'tag',add:[...tags],at,...byMe2()});
+    if(x.tech){x.log.push({k:'tech',x:x.tech,at,...byMe2()});const g=techGroup(x.tech);if(g){x.grp=g;x.slot=val('nt-slot')||'asap';if(isFull(g,x.slot)){n.err=K('cap.full');return renderSE()}bookSlot(g,x.slot);if(isTimed(x.slot))x.log.push({k:'slot',x:x.slot,tech:x.tech,at,...byMe2()})}}
+    S.tickets.push(x);
+    if(onLine(x))toLine(pid,{text:K('m.ack',{id:x.id}),link:{page:'ticket',arg:x.id},tk:x.id});
+    se.modal=null;se.nt=null;se.tk=x.id;se.view='inbox';se.q='';se.rail='log';render();
+  }
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id,x=se&&se.tk?TK(se.tk):null;if(!x)return;
+  if(id==='s2-watch'&&e.target.value){const w=+e.target.value;x.watch=[...(x.watch||[]),w];addLog(x,{k:'watch',x:w});renderSE()}
+  else if(id==='s2-sent'){x.log.push({k:'sent',x:e.target.value,at:now(),...byMe2()});renderSE()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='se-in'){const c=document.getElementById('se-cnt');if(c)c.textContent=e.target.value.length+'/5000'}
+  if(e.target.id==='s2-tagin'){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tgc').forEach(b=>{b.hidden=!!q&&!b.dataset.l.includes(q)})}
+});
+
+Object.assign(D,{'tl.msgBy':['{x} · by {b}','{x} · โดย {b}','{x}（{b}）'],'nt.tags':['Tags (what is the request about?)','แท็ก (ลูกบ้านแจ้งเรื่องอะไร)','タグ（問い合わせ内容）'],'nt.phoneP':['Caller phone number','เบอร์โทรที่โทรเข้ามา','発信者の電話番号'],'nt.phoneErr':['Enter the caller phone number.','กรุณากรอกเบอร์โทรที่โทรเข้ามา','発信者の電話番号を入力してください。']});
+function bubble(m){
+  if(m.from==='me')return `<div class="msg me"><div class="bub">${ex(m.text)}</div><time>${hm(m.at)}</time></div>`;
+  let body;
+  if(m.card)body=`<div class="card-msg"><div class="cm-top"><b>${ex(m.card.title)}</b><p>${ex(m.card.sub)}</p></div><button data-a="card" data-p="${m.card.page}" data-arg="${esc(m.card.arg||'')}">${tx(m.card.btn)}</button></div>`;
+  else body=`<div class="bub">${ex(m.text)}${m.link?`\n${tx('lnk')}: <button class="lnk" data-a="card" data-p="${m.link.page}" data-arg="${esc(m.link.arg||'')}">${shortUrl(m.link.arg)}</button>`:''}</div>`;
+  return `<div class="msg"><span class="oa-av">${tx('oa.av')}</span>${body}<time>${hm(m.at)}</time></div>`;
+}
+document.addEventListener('change',e=>{const id=e.target.id;if(!se.nt)return;
+  if(id==='nt-status'){se.nt.status=e.target.value;renderSE()}
+  else if(id==='nt-eng'){se.nt.eng=e.target.value;renderSE()}
+  else if(id==='nt-phone'){se.nt.phone=e.target.value}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.id!=='nt-tagin'||!se.nt)return;e.preventDefault();const v=e.target.value.trim();if(!v)return;
+  const k=TAGS.find(k=>tagL(k).toLowerCase()===v.toLowerCase()||k===v.toLowerCase())||v.replace(/^#/,'');if(!se.nt.tags.includes(k))se.nt.tags.push(k);e.target.value='';renderSE();const i=document.getElementById('nt-tagin');if(i)i.focus({preventScroll:true})});
+document.addEventListener('input',e=>{if(e.target.id!=='nt-tagin')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.ntgroups .tagpick button').forEach(b=>{b.hidden=!!q&&!b.dataset.l.includes(q)})});
+
+/* ===== v2.3: admin role only in SE, channel as a tag, projects overview ===== */
+Object.assign(D,{
+'chat.p1q':['Hi, the living-room AC is running but not cooling at all, only air comes out.','สวัสดีค่ะ แอร์ห้องนั่งเล่นเปิดแล้วไม่เย็นเลยค่ะ มีแต่ลมออก','こんにちは。リビングのエアコンが動いているのに全く冷えず、風だけ出ます。'],
+'chat.p1t':['Living-room AC not cooling','แอร์ห้องนั่งเล่นไม่เย็น','リビングのエアコンが冷えない'],
+'tag.phone':['Phone','โทรศัพท์','電話'],'tag.line':['LINE','LINE','LINE'],
+'pv.all':['All projects','ทุกโครงการ','すべての物件'],'pv.occAll':['All units','ทุกห้อง','すべての住戸'],'pv.occ':['Occupied','มีผู้พัก','入居中'],'pv.vac':['Vacant','ว่าง','空室'],
+'pv.q':['Search unit no.','ค้นหาเลขห้อง/บ้าน','住戸番号で検索'],'pv.addProp':['+ Add project','+ เพิ่มโครงการ','+ 物件を追加'],'pv.addRoom':['+ Add unit','+ เพิ่มห้อง/บ้าน','+ 住戸を追加'],
+'pv.name':['Project name','ชื่อโครงการ','物件名'],'pv.type':['Type','ประเภท','種別'],'pv.t.condo':['Condominium','คอนโดมิเนียม','分譲マンション'],'pv.t.apt':['Rental residence','เรสซิเดนซ์ให้เช่า','賃貸レジデンス'],'pv.t.house':['Housing village','หมู่บ้าน','戸建て住宅地'],
+'pv.no':['Unit no., e.g. 1601','เลขห้อง/บ้าน เช่น 1601','住戸番号 例：1601'],'pv.dup':['This unit already exists.','มีห้อง/บ้านนี้อยู่แล้ว','この住戸は既に存在します。'],'pv.need':['Enter the project name.','กรุณาใส่ชื่อโครงการ','物件名を入力してください。'],
+'pv.units':['{n} units','{n} ห้อง/หลัง','{n}戸'],'pv.none':['No units match the filter.','ไม่พบห้องที่ตรงกับตัวกรอง','該当する住戸はありません。'],'pv.aps':['{n} appliances','เครื่องใช้ไฟฟ้า {n}','家電 {n}'],
+'ap.fromAdm':['Added in Admin Web','เพิ่มจาก Admin Web','管理Webで追加'],'r2.adm':['Admin team','ทีมแอดมิน','管理チーム']
+});
+TAGS.push('line');TAG_TREE[3][1].push('line');
+function viewProps2(){
+  if(adm.room&&R(adm.room))return viewProps();
+  const pf=adm.pf||'all',of=adm.of||'all',q=(adm.pq||'').trim().toLowerCase();
+  const props=S.props.filter(p=>pf==='all'||p===pf);
+  const occ=id=>S.residents.filter(x=>x.room===id&&x.status==='active');
+  const bar=`<div class="pvbar"><select class="in" id="a-pf"><option value="all">${tx('pv.all')}</option>${S.props.map(p=>`<option value="${p}" ${p===pf?'selected':''}>${tx('prop.'+p)}</option>`).join('')}</select>
+    <select class="in" id="a-of">${[['all','pv.occAll'],['occ','pv.occ'],['vac','pv.vac']].map(([k,l])=>`<option value="${k}" ${k===of?'selected':''}>${tx(l)}</option>`).join('')}</select>
+    <input class="in" id="a-pq" type="search" placeholder="${tx('pv.q')}" value="${esc(adm.pq||'')}"><span class="grow"></span><button class="btn pri sm" data-a="pvAddProp">${tx('pv.addProp')}</button></div>`;
+  const newProp=adm.newProp?`<div class="box pvform"><input class="in" id="pv-name" placeholder="${tx('pv.name')}"><select class="in" id="pv-type">${['condo','apt','house'].map(k=>`<option value="${k}">${tx('pv.t.'+k)}</option>`).join('')}</select>
+    <span style="display:flex;gap:6px"><button class="btn pri sm" data-a="pvSaveProp">${tx('se.save')}</button><button class="btn sm" data-a="pvCancel">${tx('btn.cancel')}</button></span>${adm.pvErr&&adm.newProp?`<div class="err">${ex(adm.pvErr)}</div>`:''}</div>`:'';
+  let any=false;
+  const secs=props.map(p=>{
+    const rooms=Object.values(S.rooms).filter(r=>r.prop===p&&(of==='all'||(of==='occ'?occ(r.id).length:!occ(r.id).length))&&(!q||String(r.no).toLowerCase().includes(q)||L(unitK(r.id)).toLowerCase().includes(q)));
+    if(rooms.length)any=true;
+    const all=Object.values(S.rooms).filter(r=>r.prop===p).length;
+    return `<section class="pvsec"><div class="pvh"><span class="ic">${p==='N'||(S.pKind||{})[p]==='house'?'⌂':'▦'}</span><div><b>${tx('prop.'+p)}</b><small>${tx('ptype.'+p)} · ${tx('pv.units',{n:all})}</small></div><span class="grow"></span><button class="btn sm" data-a="pvAddRoom" data-p="${p}">${tx('pv.addRoom')}</button></div>
+      ${adm.addRoom===p?`<div class="pvform"><input class="in" id="pv-no" placeholder="${tx('pv.no')}"><button class="btn pri sm" data-a="pvSaveRoom" data-p="${p}">${tx('se.save')}</button><button class="btn sm" data-a="pvCancel">${tx('btn.cancel')}</button>${adm.pvErr?`<div class="err">${ex(adm.pvErr)}</div>`:''}</div>`:''}
+      <div class="pvgrid">${rooms.map(r=>{const o=occ(r.id),na=S.appliances.filter(a=>a.room===r.id).length,pend=S.residents.some(x=>x.room===r.id&&x.status==='pending');
+        return `<button class="ucard ${o.length?'occ':''}" data-a="selRoom" data-u="${r.id}"><b>${ex(unitK(r.id))}</b>${(()=>{if(o.length)return `<small>${esc(o.map(x=>L(x.data.name)).join(', '))}</small>`;const w=S.residents.filter(x=>x.room===r.id&&(x.status==='sso'||x.status==='pending'));return w.length?`<small class="uwait ${w[0].status}">${tx('rs.'+w[0].status)}: ${esc(L(w[0].data.name))}</small>`:`<small>${tx('pv.vac')}</small>`})()}<span class="ufoot">${ic('plug')}${na}${pend?`<span class="badge soft">!</span>`:''}</span></button>`}).join('')}</div></section>`}).join('');
+  return `<div class="pad pv"><h3 class="h4i">${ic('building')}${tx('nav.props')}</h3>${bar}${newProp}${any?secs:secs+`<p class="muted">${tx('pv.none')}</p>`}</div>`;
+}
+function renderAdminWeb(){
+  const pend=S.requests.filter(r=>r.status==='pending').length+S.residents.filter(r=>r.status==='pending').length;
+  if(!['appr','props'].includes(adm.tab))adm.tab='appr';
+  adm.role='mgr';
+  const nav=(k,icon,l,b)=>`<button data-a="admTab" data-t="${k}" aria-current="${adm.tab===k}" title="${tx(l)}">${ic(icon)}<span>${tx(l)}</span>${b||''}</button>`;
+  const html=`<div class="strip"><span>${tx('pane.admin')}</span></div>
+    <div class="adm-top adm-top2"><nav>${nav('appr','approve','nav.appr',pend?`<span class="badge soft">${pend}</span>`:'')}${nav('props','building','nav.props','')}</nav></div>
+    <div class="adm-main">${adm.tab==='appr'?viewAppr():viewProps2()}</div>`;
+  preserve(document.getElementById('admin'),html);
+  if(adm.tab==='props'&&adm.room)drawQR('qr-box',qrUrl(R(adm.room)),132);
+}
+Object.assign(A,{
+  pvAddProp(){adm.newProp=!adm.newProp;adm.addRoom=null;adm.pvErr=null;renderAdminWeb()},
+  pvAddRoom(d){adm.addRoom=adm.addRoom===d.p?null:d.p;adm.newProp=false;adm.pvErr=null;renderAdminWeb()},
+  pvCancel(){adm.newProp=false;adm.addRoom=null;adm.pvErr=null;renderAdminWeb()},
+  pvSaveProp(){const name=val('pv-name'),kind=val('pv-type');if(!name){adm.pvErr=K('pv.need');return renderAdminWeb()}
+    let n=1;while(S.props.includes('P'+n))n++;const code='P'+n;S.props.push(code);S.pKind=S.pKind||{};S.pKind[code]=kind;
+    D['prop.'+code]=[name,name,name];D['ptype.'+code]=['condo','apt','house'].includes(kind)?D['pv.t.'+kind]:[kind,kind,kind];
+    adm.newProp=false;adm.pvErr=null;adm.pf=code;adm.addRoom=code;render()},
+  pvSaveRoom(d){const no=val('pv-no').replace(/\s+/g,''),p=d.p,id=p+'-'+no;if(!no)return;if(S.rooms[id]){adm.pvErr=K('pv.dup');return renderAdminWeb()}
+    const kind=(S.pKind||{})[p]==='house'||p==='N'?'house':'room';
+    S.rooms[id]={id,prop:p,no,kind,qr:'QR-'+p+Math.random().toString(36).slice(2,6).toUpperCase(),lease:[]};adm.addRoom=null;adm.pvErr=null;render()},
+  roomBack(){adm.room=null;adm.delAp=null;adm.rmRes=null;renderAdminWeb()}
+});
+document.addEventListener('change',e=>{const id=e.target.id;
+  if(id==='a-pf'){adm.pf=e.target.value;renderAdminWeb()}else if(id==='a-of'){adm.of=e.target.value;renderAdminWeb()}else if(id==='a-pq'){adm.pq=e.target.value;renderAdminWeb()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='a-pq'){e.preventDefault();adm.pq=e.target.value;renderAdminWeb()}else if(e.target.id==='pv-no'){e.preventDefault();const b=document.querySelector('[data-a="pvSaveRoom"]');if(b)b.click()}}});
+const _r23=resetAll,_c23=resetClean;
+const v23Fix=()=>{se.role='adm';const g=TK('GN-2611-002');if(g){g.tags=['ac','app'];g.type='app';g.ap=null;g.apText=K('apx',{t:K('ap.AC'),m:''})}};
+resetAll=function(){_r23();v23Fix()};resetClean=function(){_c23();se.role='adm'};
+
+/* ===== v2.4: test scenarios, ex-tenant access attempts, chat routing ===== */
+Object.assign(D,{
+'sc.1':['New tenant registers','ผู้เช่าใหม่ลงทะเบียน','新入居者の登録'],'sc.2':['Ex-tenant tries old QR / login','ผู้เช่าเก่าลองสแกน QR เก่า / log in','元入居者が旧QR・ログインを試す'],
+'sc.3':['Admin removes an ex-tenant','แอดมินลบผู้เช่าเก่า','管理者が元入居者を削除'],'sc.4':['Report via LINE LIFF','แจ้งเคสผ่าน LINE LIFF','LINE LIFFで報告'],
+'sc.5':['Report in chat','แจ้งเคสผ่านแชท','チャットで報告'],'sc.6':['Report by phone','แจ้งเคสผ่านโทรศัพท์','電話で報告'],
+'name.p6':['Kenji Tanaka','เคนจิ ทานากะ','田中 健二'],
+'dn.h':['Access denied','เข้าใช้งานไม่ได้','アクセスできません'],
+'dn.qr':['This QR CODE belongs to {r}, but your LINE account is no longer a resident there (logged out on {d}). Scanning a QR alone never grants access.','QR CODE นี้เป็นของ {r} แต่บัญชี LINE ของคุณไม่ได้เป็นผู้พักอาศัยห้องนี้แล้ว (log out เมื่อ {d}) การสแกน QR อย่างเดียวไม่ให้สิทธิ์เข้าถึง','このQRコードは {r} のものですが、あなたのLINEアカウントは入居者ではありません（{d} にログアウト済み）。QRを読み取るだけではアクセスできません。'],
+'dn.login':['LINE Login confirmed who you are, but this account has no unit any more. Old links and sessions were closed when you were logged out.','ยืนยันตัวตนด้วย LINE แล้ว แต่บัญชีนี้ไม่มีสิทธิ์ในห้องใดแล้ว ลิงก์และการเข้าสู่ระบบเดิมถูกปิดตั้งแต่ตอน log out','LINEログインで本人確認しましたが、このアカウントには住戸の権限がありません。ログアウト時に以前のリンクとセッションは無効になりました。'],
+'dn.tryLogin':['Try LINE Login','ลองเข้าสู่ระบบด้วย LINE','LINEログインを試す'],'dn.scan':['Scan the old QR again','สแกน QR เก่าอีกครั้ง','旧QRをもう一度読み取る'],'dn.reg':['Register again (needs approval)','ลงทะเบียนใหม่ (ต้องรออนุมัติ)','再登録（承認が必要）'],
+'at.h':['Blocked access attempts','ความพยายามเข้าใช้งานที่ถูกปฏิเสธ','拒否されたアクセス試行'],'at.qr':['Scanned an old QR CODE','สแกน QR CODE เก่า','旧QRコードを読み取り'],'at.login':['Tried LINE Login','พยายาม log in ด้วย LINE','LINEログインを試行'],
+'sc5.msg':['Hi, the light outside my front door is off.','สวัสดีครับ ไฟทางเดินหน้าบ้านดับครับ','こんにちは。玄関前の照明が消えています。']
+});
+PAGES.denied=function(){
+  const r=S.residents.filter(x=>x.persona===ph.persona&&x.status==='removed').pop(),room=ph.room||(r&&r.room);
+  return `<div class="state-hero"><div class="state-ic bad">✕</div><h3>${tx('dn.h')}</h3><p class="muted" style="font-size:12.5px">${ph.denyKind==='login'?tx('dn.login'):tx('dn.qr',{r:roomK(room),d:{d:r?r.until:S.clock}})}</p></div>
+    ${ph.denyKind==='login'?`<button class="btn" data-a="denyScan">${tx('dn.scan')}</button>`:`<button class="btn line" data-a="denyLogin">${tx('dn.tryLogin')}</button>`}
+    <button class="btn pri" data-a="reRegister">${tx('dn.reg')}</button>${callBar()}`;
+};
+function logAttempt(kind){S.attempts=S.attempts||[];S.attempts.push({pid:ph.persona,room:ph.room,kind,at:now()})}
+Object.assign(A,{
+  denyLogin(){ph.denyKind='login';logAttempt('login');render()},
+  denyScan(){ph.denyKind='qr';logAttempt('qr');render()},
+  reRegister(){ph.page='register';ph.err=null;ph.otp=null;ph.regUnit=ph.room;renderPhone()}
+});
+/* show blocked attempts at the top of Approvals */
+function renderAdminWeb(){
+  const pend=S.requests.filter(r=>r.status==='pending').length+S.residents.filter(r=>r.status==='pending').length;
+  if(!['appr','props'].includes(adm.tab))adm.tab='appr';
+  adm.role='mgr';
+  const nav=(k,icon,l,b)=>`<button data-a="admTab" data-t="${k}" aria-current="${adm.tab===k}" title="${tx(l)}">${ic(icon)}<span>${tx(l)}</span>${b||''}</button>`;
+  const at=(S.attempts||[]).slice().reverse();
+  const atBox=at.length?`<div class="pad" style="padding-bottom:0"><div class="box atbox">${h4i('ban',t('at.h'))}${at.slice(0,5).map(a=>`<div class="atrow"><b>${esc(pname(a.pid))}</b> <span class="muted">LINE ${esc((P(a.pid)||{}).line||'')}</span><span>${tx(a.kind==='login'?'at.login':'at.qr')} · ${a.room&&R(a.room)?ex(roomK(a.room)):''}</span><small>${fmt(a.at)}</small></div>`).join('')}</div></div>`:'';
+  const html=`<div class="strip"><span>${tx('pane.admin')}</span></div>
+    <div class="adm-top adm-top2"><nav>${nav('appr','approve','nav.appr',pend?`<span class="badge soft">${pend}</span>`:'')}${nav('props','building','nav.props','')}</nav></div>
+    <div class="adm-main">${adm.tab==='appr'?atBox+viewAppr():viewProps2()}</div>`;
+  preserve(document.getElementById('admin'),html);
+  if(adm.tab==='props'&&adm.room)drawQR('qr-box',qrUrl(R(adm.room)),132);
+}
+/* typed messages join a chat-started ticket or one waiting for the resident; otherwise they open a new ticket */
+function fromUser(pid,msg){
+  const at=now(),tid=msg.tk||msg.caseId;
+  let x=tid?TK(tid):null;
+  if(!x)x=S.tickets.filter(t2=>t2.persona===pid&&!CLOSED.includes(t2.status)&&(t2.fromChat||t2.status==='pending')).sort((a,b)=>b.last-a.last)[0];
+  if(!x){const txt=L(msg.text);x={id:nextId('other'),type:'other',ch:'line',room:activeRoom(pid)||(P(pid)||{}).home,persona:pid,title:txt.split(/\n/)[0].slice(0,60),d:txt,status:'open',prio:'low',sent:'neu',tags:[],tech:0,created:at,last:at,unread:true,fromChat:true,notes:[],watch:[],log:[{k:'created',at}]};S.tickets.push(x)}
+  x.last=at;if(!msg.sys)x.unread=true;
+  const m={from:'me',at,...msg,tk:x.id};delete m.caseId;S.chats[pid].push(m);
+  if(!msg.sys&&x.status==='pending'){x.status='follow';x.log.push({k:'status',s:'follow',from:'pending',at,by:'res'})}
+  if(!msg.sys&&!msg.tk&&se.view==='inbox')se.tk=x.id;
+}
+Object.assign(SCEN,{
+  1:()=>{setPersona('p3');openPage('register');ph.regProp='T';ph.regUnit='T-202';adm.tab='appr'},
+  2:()=>{setPersona('p2');ph.liff=true;ph.room='O-1203';ph.page='denied';ph.denyKind='qr';logAttempt('qr');adm.tab='appr'},
+  3:()=>{setPersona('p6');adm.tab='props';adm.pf='T';adm.room='T-201';const r=S.residents.find(x=>x.persona==='p6'&&x.status==='active');adm.rmRes=r?r.id:null},
+  4:()=>{setPersona('p1');ph.rtype='app';openPage('repair','ap1');se.view='inbox'},
+  5:()=>{setPersona('p4');se.view='inbox';setTimeout(()=>{const e=document.getElementById('ph-msg');if(e){e.value=t('sc5.msg');e.focus({preventScroll:true})}},0)},
+  6:()=>{se.view='inbox';se.modal='ticket';se.nt=ntBlank({cust:'p5',eng:'call',tags:['water','urgent'],prio:'high'})}
+});
+function v24Seed(){
+  S.personas.p6={id:'p6',name:K('name.p6'),cls:'p5',line:'Kenji_T',uid:'U77e0…4a2',phone:'080-6602-1188',home:'T-201',first:TS(2024,12,1)};
+  S.residents.push({id:'r5',persona:'p6',room:'T-201',role:'tenant',status:'active',since:TS(2024,12,1),until:null,reqAt:TS(2024,11,28),data:{name:K('name.p6'),phone:'080-6602-1188',lang:'ja'}});
+  S.rooms['T-201'].lease=['080-6602-1188'];S.seq.r=Math.max(S.seq.r||0,5);
+  S.chats.p6=[];S.lineUnread.p6=0;S.seUnread.p6=0;S.ci.p6={name:K('name.p6'),phone:'080-6602-1188',email:'',unit:'T-201',comments:[]};S.pSeq=Math.max(S.pSeq||0,6);
+  S.attempts=[];
+}
+const _r24=resetAll,_c24=resetClean;
+resetAll=function(){_r24();v24Seed()};resetClean=function(){_c24();S.attempts=[]};
+
+/* ===== v2.5: T-numbers, channel tag stored on every ticket, admin log + bell ===== */
+Object.assign(D,{
+'sc.2':['Ex-tenant registers via QR','ผู้เช่าเก่าลงทะเบียนผ่าน QR','元入居者がQRで登録'],
+'nav.log':['Log','Log','ログ'],'al.h':['Activity log','ประวัติการทำงาน','操作ログ'],'al.none':['No activity yet.','ยังไม่มีรายการ','まだ記録はありません。'],'al.user':['User','ผู้ใช้','ユーザー'],
+'al.regOk':['approved registration of','อนุมัติการลงทะเบียนของ','の登録を承認'],'al.regRej':['rejected registration of','ปฏิเสธการลงทะเบียนของ','の登録を却下'],
+'al.apOk':['approved appliance','อนุมัติเครื่องใช้ไฟฟ้า','家電を承認'],'al.apRej':['rejected appliance','ปฏิเสธเครื่องใช้ไฟฟ้า','家電を却下'],'al.apAdd':['added appliance','เพิ่มเครื่องใช้ไฟฟ้า','家電を追加'],'al.apDel':['deleted appliance','ลบเครื่องใช้ไฟฟ้า','家電を削除'],
+'al.rm':['logged out resident','log out ผู้พักอาศัย','入居者をログアウト'],'al.prop':['added project','เพิ่มโครงการ','物件を追加'],'al.room':['added unit','เพิ่มห้อง/บ้าน','住戸を追加'],
+'al.attQr':['scanned an old QR CODE (blocked)','สแกน QR CODE เก่า (ถูกปฏิเสธ)','旧QRコードを読み取り（拒否）'],'al.attLogin':['tried LINE Login (blocked)','พยายาม log in ด้วย LINE (ถูกปฏิเสธ)','LINEログインを試行（拒否）'],
+'bell2.h':['Blocked access attempts','ความพยายามเข้าใช้งานที่ถูกปฏิเสธ','拒否されたアクセス試行'],'bell2.none':['No alerts','ไม่มีการแจ้งเตือน','通知はありません'],'al.all':['All','ทั้งหมด','すべて']
+});
+/* one ticket number pattern: T + 6 digits */
+function nextId(){S.tseq=(S.tseq||121250)+1;return 'T'+S.tseq}
+function renameIds(){
+  const map={};S.tickets.slice().sort((a,b)=>a.created-b.created).forEach(x=>{if(!/^T\d{6}$/.test(x.id))map[x.id]=nextId()});
+  let j=JSON.stringify(S);Object.keys(map).forEach(o=>{j=j.split(o).join(map[o])});S=JSON.parse(j);
+  if(se.tk&&map[se.tk])se.tk=map[se.tk];if(ph.ticket&&map[ph.ticket])ph.ticket=map[ph.ticket];
+}
+/* the channel is stored as a tag, so the list and the tag panel always agree */
+const chTag=x=>x.ch==='call'?'phone':'line';
+function ensureCh(x){x.tags=x.tags||[];const c=chTag(x),o=c==='phone'?'line':'phone';x.tags=x.tags.filter(k=>k!==o);if(!x.tags.includes(c))x.tags.unshift(c)}
+const _rse=renderSE;renderSE=function(){S.tickets.forEach(ensureCh);_rse()};
+/* clear typed text when switching LINE user or SE ticket */
+const _sp=setPersona;setPersona=function(id){_sp(id);const e=document.getElementById('ph-msg');if(e)e.value=''};
+const _sel=A.s2Sel;A.s2Sel=function(d){['se-in','no-in','s2-tagin'].forEach(i=>{const e=document.getElementById(i);if(e)e.value=''});_sel.call(this,d)};
+/* admin activity log */
+const aUser=()=>adm.user||'admin1';
+function alog(act,x,room,who){S.alog=S.alog||[];S.alog.push({who:who||aUser(),act,x,room,at:now()})}
+const apDesc=d=>K('apx',{t:apTK(d),m:`${d.brand} ${d.model}`});
+function wrapA(name,pre,post){const o=A[name];if(!o)return;A[name]=function(d,el){const p=pre?pre(d):null;o.call(this,d,el);post(d,p)}}
+wrapA('approveReg',d=>S.residents.find(x=>x.id===d.id),(d,r)=>{if(r&&r.status==='sso')alog('al.regOk',r.data.name,r.room)});
+['approveReplace','approveCo'].forEach(n=>wrapA(n,d=>S.residents.find(x=>x.id===d.id),(d,r)=>{if(r)alog('al.regOk',r.data.name,r.room)}));
+wrapA('approveAp',d=>S.requests.find(x=>x.id===d.id),(d,r)=>{if(r)alog('al.apOk',apDesc(r.data),r.room)});
+wrapA('rejConfirm',d=>S.residents.find(x=>x.id===d.id)||S.requests.find(x=>x.id===d.id),(d,r)=>{if(!r)return;if(r.data&&r.data.name&&r.persona&&S.residents.includes(r))alog('al.regRej',r.data.name,r.room);else alog('al.apRej',apDesc(r.data),r.room)});
+wrapA('rmConfirm',d=>S.residents.find(x=>x.id===d.id),(d,r)=>{if(r&&r.status==='removed')alog('al.rm',r.data.name,r.room)});
+wrapA('addApAdmin',()=>S.appliances.length,(d,n)=>{if(S.appliances.length>n){const a=S.appliances[S.appliances.length-1];alog('al.apAdd',apDesc(a),a.room)}});
+wrapA('delConfirm',d=>AP(d.id),(d,a)=>{if(a&&!AP(d.id))alog('al.apDel',apDesc(a),a.room)});
+wrapA('pvSaveProp',()=>S.props.length,(d,n)=>{if(S.props.length>n){const p=S.props[S.props.length-1];alog('al.prop',t('prop.'+p),null)}});
+wrapA('pvSaveRoom',()=>Object.keys(S.rooms).length,(d,n)=>{const ks=Object.keys(S.rooms);if(ks.length>n){const id=ks[ks.length-1];alog('al.room',unitK(id),id)}});
+function logAttempt(kind){S.attempts=S.attempts||[];const at=now();S.attempts.push({pid:ph.persona,room:ph.room,kind,at});S.alog=S.alog||[];S.alog.push({who:pname(ph.persona),act:kind==='login'?'al.attLogin':'al.attQr',x:'',room:ph.room,at,warn:true})}
+function viewLog(){
+  const f=adm.lf||'all',rows=(S.alog||[]).slice().reverse().filter(e=>f==='all'||(f==='warn'?e.warn:!e.warn));
+  return `<div class="pad"><h3 class="h4i">${ic('history')}${tx('al.h')}</h3>
+    <div class="daytabs">${[['all','al.all'],['adm','nav.appr'],['warn','bell2.h']].map(([k,l])=>`<button data-a="logF" data-f="${k}" aria-pressed="${f===k}">${tx(l)}</button>`).join('')}</div>
+    <div class="alog">${rows.length?rows.map(e=>`<div class="alrow ${e.warn?'warn':''}"><span class="aldot"></span><div><b>${esc(e.who)}</b> ${tx(e.act)} ${e.x?`<b>${ex(e.x)}</b>`:''}${e.room&&R(e.room)?` · ${ex(roomK(e.room))}`:''}<small>${fmt(e.at)}</small></div></div>`).join(''):`<p class="muted">${tx('al.none')}</p>`}</div></div>`;
+}
+function renderAdminWeb(){
+  const pend=S.requests.filter(r=>r.status==='pending').length+S.residents.filter(r=>r.status==='pending').length;
+  if(!['appr','props','log'].includes(adm.tab))adm.tab='appr';
+  adm.role='mgr';
+  const at=(S.attempts||[]),unseen=at.length-(adm.attSeen||0);
+  const nav=(k,icon,l,b)=>`<button data-a="admTab" data-t="${k}" aria-current="${adm.tab===k}" title="${tx(l)}">${ic(icon)}<span>${tx(l)}</span>${b||''}</button>`;
+  const bell=`<span class="aright"><label class="se-role" style="color:var(--ink-2)">${ic('user')}<select id="a-user">${['admin1','admin2'].map(u=>`<option ${u===aUser()?'selected':''}>${u}</option>`).join('')}</select></label>
+    <button class="bellbtn" data-a="admBell" aria-expanded="${!!adm.bell2}" title="${tx('bell2.h')}" aria-label="${tx('bell2.h')}">${ic('bell')}${unseen>0?`<span class="badge">${unseen}</span>`:''}</button></span>`;
+  const panel=adm.bell2?`<div class="bellbar"><div class="bellpanel"><span class="eyebrow">${tx('bell2.h')}</span>${at.length?at.slice().reverse().slice(0,8).map(a=>`<div class="atrow"><b>${esc(pname(a.pid))}</b> <span class="muted">LINE ${esc((P(a.pid)||{}).line||'')}</span><span>${tx(a.kind==='login'?'at.login':'at.qr')} · ${a.room&&R(a.room)?ex(roomK(a.room)):''}</span><small>${fmt(a.at)}</small></div>`).join(''):`<p class="muted" style="font-size:12px">${tx('bell2.none')}</p>`}</div></div>`:'';
+  const body=adm.tab==='appr'?viewAppr():adm.tab==='log'?viewLog():viewProps2();
+  const html=`<div class="strip"><span>${tx('pane.admin')}</span></div>
+    <div class="adm-top adm-top2"><nav>${nav('appr','approve','nav.appr',pend?`<span class="badge soft">${pend}</span>`:'')}${nav('props','building','nav.props','')}${nav('log','history','nav.log','')}</nav>${bell}</div>${panel}
+    <div class="adm-main">${body}</div>`;
+  preserve(document.getElementById('admin'),html);
+  if(adm.tab==='props'&&adm.room)drawQR('qr-box',qrUrl(R(adm.room)),132);
+}
+Object.assign(A,{
+  admBell(){adm.bell2=!adm.bell2;if(adm.bell2)adm.attSeen=(S.attempts||[]).length;renderAdminWeb()},
+  logF(d){adm.lf=d.f;renderAdminWeb()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='a-user'){adm.user=e.target.value;renderAdminWeb()}});
+const _r25=resetAll,_c25=resetClean;
+resetAll=function(){_r25();renameIds();S.alog=[];S.tickets.forEach(ensureCh)};
+resetClean=function(){_c25();S.tseq=121250;S.alog=[]};
+
+/* ===== v2.6: visit time in Create Ticket, channel tag follows the channel ===== */
+Object.assign(D,{'nt.pickTeam':['Choose a technician team','เลือกทีมช่าง','技術者チームを選択'],'nt.teamFirst':['Choose a team in "Assign to" first','เลือกทีมในช่อง "มอบหมาย" ก่อน','先に「担当」でチームを選択']});
+document.addEventListener('change',e=>{const id=e.target.id,n=se&&se.nt;if(!n)return;
+  if(id==='nt-eng'){const c=e.target.value==='call'?'phone':e.target.value==='line'?'line':null;n.tags=n.tags.filter(k=>k!=='phone'&&k!=='line');if(c)n.tags.unshift(c);renderSE()}
+  else if(id==='nt-tech2'){n.tech=+e.target.value;n.slot='asap';renderSE()}});
+
+/* ===== v2.7: visit time recorded in the activity log and shown in the ticket list ===== */
+Object.assign(D,{'lg.slot':['Scheduled visit','นัดเวลาเข้า','訪問を予約']});
+function shortSlot(sl){const [d,h]=String(sl).split('-').map(Number);return dayLabel(d)+' '+pad(h)+':00'}
+const _st27=submitTicket;submitTicket=function(x,note){if(isTimed(x.slot)&&!x.log.some(l=>l.k==='slot'))x.log.push({k:'slot',x:x.slot,at:x.created,by:'res'});_st27(x,note)};
+const _r27=resetAll;resetAll=function(){_r27();S.tickets.forEach(x=>{if(isTimed(x.slot)&&!x.log.some(l=>l.k==='slot')){const tl=x.log.find(l=>l.k==='tech');x.log.push({k:'slot',x:x.slot,tech:x.tech,at:(tl?tl.at:x.created)+1000,by:'adm'});x.log.sort((a,b)=>a.at-b.at)}})};
+
+/* ===== v2.8: technician accepts and replies, book a slot for an existing ticket, finished jobs free the slot ===== */
+Object.assign(D,{
+'lg.accept':['Accepted the job','รับเคสแล้ว','案件を受付'],'lg.slotFree':['Job finished · slot released','งานเสร็จ · คืนช่วงเวลาในปฏิทิน','完了・枠を解放'],
+'acc.bar':['This job was assigned to your team. Accept it to reply to the resident.','เคสนี้ถูกมอบหมายให้ทีมของคุณ กดรับเคสเพื่อเริ่มตอบลูกบ้าน','この案件はあなたのチームに割り当てられました。受付すると入居者に返信できます。'],'acc.btn':['Accept job','รับเคส','受付する'],'acc.ph':['Accept the job first','กดรับเคสก่อน','先に受付してください'],
+'bk.h':['Book a technician slot','จองคิวช่าง','技術者の枠を予約'],'bk.for':['Book for an existing ticket','จองให้ ticket ที่มีอยู่','既存チケットに予約'],'bk.q':['Search ticket no., name, room…','ค้นหาเลข ticket ชื่อ ห้อง…','チケット番号・氏名・部屋で検索…'],
+'bk.has':['Already booked {s} — will move to this slot','มีนัดอยู่แล้ว {s} — จะย้ายมาเวลานี้','予約済み {s} — この枠に変更'],'bk.save':['Book for this ticket','จองให้ ticket นี้','このチケットに予約'],'bk.new':['+ Create a new ticket','+ สร้าง ticket ใหม่','+ 新規チケット'],
+'bk.pick':['Select a ticket','เลือก ticket','チケットを選択'],'bk.banner':['Booking for {id} — pick a free slot (+)','กำลังจองคิวให้ {id} — กด + ในช่องเวลาว่าง','{id} の予約中 — 空き枠の＋を選択'],'bk.from':['Book technician','จองคิวช่าง','技術者を予約'],
+'m.appt':['[{id}] Technician visit booked: {s} · {t}','[{id}] นัดช่างเข้า {s} · {t}','[{id}] 訪問予約：{s}・{t}']
+});
+function caseLnk(id){const x=TK(id),dn=x&&['done','solved'].includes(x.status);return `<button class="caselnk ${dn?'done':''}" data-a="gotoCase" data-id="${id}" title="${dn?esc(t('st.'+x.status)):''}">${dn?'✓ ':''}${id}</button>`}
+/* finished jobs give their slot back so an urgent job can take it; reopening books it again */
+function slotSync(x){
+  if(!isTimed(x.slot)||!x.grp)return;const closed=['done','solved','spam','deleted'].includes(x.status),key=x.grp+'|'+x.slot;
+  if(closed&&!x.slotFreed){S.book[key]=Math.max(0,booked(x.grp,x.slot)-1);x.slotFreed=true;x.log.push({k:'slotFree',x:x.slot,at:now(),...byMe2()})}
+  else if(!closed&&x.slotFreed&&!isFull(x.grp,x.slot)){bookSlot(x.grp,x.slot);x.slotFreed=false}
+}
+const _ss28=setSt;setSt=function(x,s){_ss28(x,s);slotSync(x)};
+/* technician must accept before replying */
+const needAccept=x=>false;
+const _tv28=threadView;threadView=function(x){
+  let h=_tv28(x);
+  if(needAccept(x)){h=h.replace('<textarea id="se-in"','<textarea id="se-in" disabled data-acc="1"').replace(/placeholder="[^"]*"(\s*><\/textarea>)/,`placeholder="${tx('acc.ph')}"$1`)
+    .replace('<div class="cmp">',`<div class="accbar">${ic('wrench')}<span>${tx('acc.bar')}</span><button class="btn pri sm" data-a="s2Accept">${tx('acc.btn')}</button></div><div class="cmp">`)}
+  if(se.det&&se.role!=='tech'&&!CLOSED.includes(x.status))h=h.replace('<div class="det"><dl class="kv icons">',`<div class="det"><button class="btn sm ibtn" data-a="s2BookFrom" style="margin-bottom:6px">${ic('calendar')}${tx('bk.from')}</button><dl class="kv icons">`);
+  return h;
+};
+const _vs28=viewSched;viewSched=function(){const x=se.bookFor&&TK(se.bookFor);return (x?`<div class="bkbanner">${ic('calendar')}<span>${tx('bk.banner',{id:x.id})}</span><button class="btn sm" data-a="s2BookCancel">${tx('btn.cancel')}</button></div>`:'')+_vs28()};
+function bookModal(){
+  const b=se.bk,team=GRP_TECH[b.g];
+  const list=S.tickets.filter(x=>!['done','solved','spam','deleted'].includes(x.status)&&seeT(x)).sort((a,c)=>(c.id===b.tk)-(a.id===b.tk)||c.last-a.last);
+  return `<div class="mbg"><div class="modal sm" role="dialog" aria-label="${tx('bk.h')}"><div class="mh"><span>${tx('bk.h')}</span><button class="iconbtn" data-a="s2Modal" aria-label="${tx('btn.cancel')}">×</button></div>
+    <div class="mb"><div class="bkinfo">${ic('calendar')}<b>${esc(slotLabel(b.s))}</b><span>· ${tx('tech.'+team)}</span></div>
+      <span class="eyebrow">${tx('bk.for')}</span><input class="in" id="bk-q" placeholder="${tx('bk.q')}" autocomplete="off">
+      <div class="bklist">${list.map(x=>`<button class="bkrow" data-a="bkPick" data-id="${x.id}" aria-pressed="${x.id===b.tk}" data-hay="${esc([x.id,L(x.title),custName(x.persona),x.room&&R(x.room)?L(roomK(x.room)):''].join(' ').toLowerCase())}"><span><b class="mono">${x.id}</b> ${ex(x.title)}<small>${esc(custName(x.persona))}${x.room&&R(x.room)?' · '+ex(unitK(x.room)):''}</small>${isTimed(x.slot)&&!x.slotFreed?`<small class="bkwarn">${tx('bk.has',{s:slotLabel(x.slot)})}</small>`:''}</span>${stPill(x.status)}</button>`).join('')}</div>
+      ${b.err?`<div class="err">${ex(b.err)}</div>`:''}</div>
+    <div class="mf"><button class="btn" data-a="bkNew" style="margin-right:auto">${tx('bk.new')}</button><button class="btn" data-a="s2Modal">${tx('btn.cancel')}</button><button class="btn pri" data-a="bkSave" ${b.tk?'':'disabled'}>${tx('bk.save')}</button></div></div></div>`;
+}
+const _rse28=renderSE;renderSE=function(){const keep={};document.querySelectorAll('#se .mbg input[id],#se .mbg textarea[id]').forEach(i=>{if(i.value)keep[i.id]=i.value});_rse28();if(se.modal==='book'&&se.bk){const el=document.getElementById('se');el.insertAdjacentHTML('beforeend',bookModal());Object.keys(keep).forEach(id=>{const i=document.getElementById(id);if(i&&!i.value)i.value=keep[id]});const q=document.getElementById('bk-q');if(q&&se.bk.q){q.value=se.bk.q;filterBk(se.bk.q)}}};
+function filterBk(v){const q=v.trim().toLowerCase();document.querySelectorAll('.bkrow').forEach(b=>{b.hidden=!!q&&!b.dataset.hay.includes(q)})}
+Object.assign(A,{
+  schedBook(d){se.modal='book';se.bk={g:d.g,s:d.s,tk:se.bookFor||null,q:''};renderSE()},
+  bkPick(d){se.bk.tk=d.id;se.bk.err=null;const q=document.getElementById('bk-q');se.bk.q=q?q.value:'';renderSE()},
+  bkNew(){const b=se.bk;se.modal='ticket';se.nt=ntBlank({tech:GRP_TECH[b.g],slot:b.s,eng:'call'});se.bk=null;renderSE()},
+  bkSave(){
+    const b=se.bk,x=TK(b.tk);if(!x)return;const g=b.g,sl=b.s,at=now(),w=byMe2();
+    if(isFull(g,sl)&&!(x.grp===g&&x.slot===sl)){b.err=K('cap.full');return renderSE()}
+    const from=isTimed(x.slot)?x.slot:null;
+    if(from&&x.grp&&!x.slotFreed)S.book[x.grp+'|'+from]=Math.max(0,booked(x.grp,from)-1);
+    const team=GRP_TECH[g];if(x.tech!==team){x.tech=team;x.log.push({k:'tech',x:team,at,...w})}
+    x.grp=g;x.slot=sl;x.slotFreed=false;bookSlot(g,sl);x.log.push({k:'slot',x:sl,from,tech:team,at,...w});x.last=at;
+    if(onLine(x))toLine(x.persona,{text:K('m.appt',{id:x.id,s:slotLabel(sl),t:K('tech.'+team)}),link:{page:'ticket',arg:x.id},tk:x.id});
+    se.modal=null;se.bk=null;se.bookFor=null;se.view='inbox';se.q='';se.tk=x.id;render();
+  },
+  s2BookFrom(){se.bookFor=se.tk;se.view='cal';adm.schedMode='hour';render()},
+  s2BookCancel(){se.bookFor=null;renderSE()},
+  s2Accept(){const x=tkCur();if(!x)return;const at=now();x.acc=x.acc||{};x.acc[x.tech]=at;x.log.push({k:'accept',at,...byMe2()});x.last=at;
+    if(x.status==='open')setSt(x,'follow');render();const e=document.getElementById('se-in');if(e)e.focus({preventScroll:true})}
+});
+const _send28=A.seSend;A.seSend=function(){const x=tkCur();if(x&&needAccept(x))return;_send28.call(this)};
+const _r28=resetAll;resetAll=function(){_r28();S.tickets.forEach(x=>{if(x.tech&&x.status==='follow')x.acc={[x.tech]:x.created+6e4}})};
+document.addEventListener('input',e=>{if(e.target.id==='bk-q'){if(se.bk)se.bk.q=e.target.value;filterBk(e.target.value)}});
+
+/* ===== v2.9: one-page booking, every booking has a case number, chat tickets hidden from LIFF until booked ===== */
+Object.assign(D,{
+'lg.fwd':['Forwarded the job','ส่งต่องาน','案件を転送'],'lg.slotCancel':['Cancelled the old visit (team changed)','ยกเลิกนัดเดิม (เปลี่ยนทีม)','旧予約を取消（チーム変更）'],
+'bk.tabPick':['Existing ticket','เลือก ticket ที่มีอยู่','既存チケット'],'bk.tabNew':['New case','สร้างเคสใหม่','新規案件'],'bk.saveNew':['Create case & book','สร้างเคสและจองคิว','作成して予約'],
+'bk.cust':['Customer','ลูกค้า','顧客'],'bk.custNew':['+ New customer','+ ลูกค้าใหม่','+ 新規顧客'],'bk.err':['Choose a customer and enter a title.','กรุณาเลือกลูกค้าและใส่หัวข้อ','顧客と件名を入力してください。'],
+'sd.ac':['AC not cooling','แอร์ไม่เย็น','エアコンが冷えない'],'sd.plumb':['Water leak under the sink','น้ำรั่วใต้ซิงก์','シンク下の水漏れ'],'sd.gas':['Water heater not working','เครื่องทำน้ำอุ่นไม่ทำงาน','給湯器が動かない'],
+'sd.elec':['Power socket not working','ปลั๊กไฟใช้งานไม่ได้','コンセントが使えない'],'sd.lock':['Door lock stuck','กุญแจประตูติด','ドアの鍵が固い'],'sd.glass':['Cracked window','กระจกหน้าต่างร้าว','窓ガラスのひび'],'sd.ins':['Annual inspection','ตรวจเช็กประจำปี','年次点検']
+});
+const liffVis=x=>!['spam','deleted'].includes(x.status)&&!(x.fromChat&&!isTimed(x.slot));
+function bookModal(){
+  const b=se.bk,team=GRP_TECH[b.g],mode=b.mode||'pick';
+  const list=S.tickets.filter(x=>!['done','solved','spam','deleted'].includes(x.status)&&seeT(x)).sort((a,c)=>(c.id===b.tk)-(a.id===b.tk)||c.last-a.last);
+  const n=b.n||(b.n={cust:'',eng:'call',prop:'O'});
+  const custs=Object.values(S.personas).map(p=>({id:p.id,name:custName(p.id),unit:custUnit(p.id)})).sort((a,c)=>a.name.localeCompare(c.name));
+  const pick=`<input class="in" id="bk-q" placeholder="${tx('bk.q')}" autocomplete="off">
+      <div class="bklist">${list.map(x=>`<button class="bkrow" data-a="bkPick" data-id="${x.id}" aria-pressed="${x.id===b.tk}" data-hay="${esc([x.id,L(x.title),custName(x.persona),x.room&&R(x.room)?L(roomK(x.room)):''].join(' ').toLowerCase())}"><span><b class="mono">${x.id}</b> ${ex(x.title)}<small>${esc(custName(x.persona))}${x.room&&R(x.room)?' · '+ex(unitK(x.room)):''}</small>${isTimed(x.slot)&&!x.slotFreed?`<small class="bkwarn">${tx('bk.has',{s:slotLabel(x.slot)})}</small>`:''}</span>${stPill(x.status)}</button>`).join('')}</div>`;
+  const rooms=Object.values(S.rooms).filter(r=>r.prop===n.prop);
+  const nw=`<div class="bknew"><label>${tx('bk.cust')}<select class="in" id="bkn-cust"><option value="">${tx('nt.cust')}</option>${custs.map(c=>`<option value="${c.id}" ${c.id===n.cust?'selected':''}>${esc(c.name)}${c.unit?' · '+ex(unitK(c.unit)):''}</option>`).join('')}<option value="__new" ${n.cust==='__new'?'selected':''}>${tx('bk.custNew')}</option></select></label>
+      ${n.cust==='__new'?`<div class="row2"><input class="in" id="bkn-name" placeholder="${tx('nc2.name')}"><input class="in" id="bkn-phone" placeholder="${tx('nc2.phone')}" inputmode="tel"></div>
+        <div class="row2"><select class="in" id="bkn-prop">${S.props.map(p=>`<option value="${p}" ${p===n.prop?'selected':''}>${tx('prop.'+p)}</option>`).join('')}</select><select class="in" id="bkn-unit"><option value="">${tx('nc2.pick')}</option>${rooms.map(r=>`<option value="${r.id}" ${r.id===n.unit?'selected':''}>${ex(unitK(r.id))}</option>`).join('')}</select></div>`:''}
+      <label>${tx('nt.eng')}<select class="in" id="bkn-eng">${ENG3.map(e=>`<option value="${e}" ${e===n.eng?'selected':''}>${tx('eng.'+e)}</option>`).join('')}</select></label>
+      <input class="in" id="bkn-title" placeholder="${tx('nt.title')}"><textarea class="ta" id="bkn-desc" placeholder="${tx('nt.desc')}"></textarea></div>`;
+  return `<div class="mbg"><div class="modal sm" role="dialog" aria-label="${tx('bk.h')}"><div class="mh"><span>${tx('bk.h')}</span><button class="iconbtn" data-a="s2Modal" aria-label="${tx('btn.cancel')}">×</button></div>
+    <div class="mb"><div class="bkinfo">${ic('calendar')}<b>${esc(slotLabel(b.s))}</b><span>· ${tx('tech.'+team)}</span></div>
+      <div class="seg"><button data-a="bkMode" data-m="pick" aria-pressed="${mode==='pick'}">${tx('bk.tabPick')}</button><button data-a="bkMode" data-m="new" aria-pressed="${mode==='new'}">${tx('bk.tabNew')}</button></div>
+      ${mode==='pick'?pick:nw}
+      ${b.err?`<div class="err">${ex(b.err)}</div>`:''}</div>
+    <div class="mf"><button class="btn" data-a="s2Modal">${tx('btn.cancel')}</button>${mode==='pick'?`<button class="btn pri" data-a="bkSave" ${b.tk?'':'disabled'}>${tx('bk.save')}</button>`:`<button class="btn pri" data-a="bkSaveNew">${tx('bk.saveNew')}</button>`}</div></div></div>`;
+}
+Object.assign(A,{
+  bkMode(d){se.bk.mode=d.m;se.bk.err=null;renderSE()},
+  bkSaveNew(){
+    const b=se.bk,n=b.n,g=b.g,sl=b.s,team=GRP_TECH[g],title=val('bkn-title'),desc=val('bkn-desc');
+    let pid=n.cust;
+    if(pid==='__new'){const name=val('bkn-name'),unit=n.unit||val('bkn-unit');if(!name||!unit){b.err=K('nc2.err');return renderSE()}
+      pid='c'+(++S.pSeq);const phone=val('bkn-phone');S.personas[pid]={id:pid,name,cls:'p'+(1+(S.pSeq%5)),line:null,uid:null,phone,home:unit,first:S.clock};S.ci[pid]={name,phone,email:'',unit,comments:[]};S.chats[pid]=[]}
+    if(!pid||!title){b.err=K('bk.err');return renderSE()}
+    if(isFull(g,sl)){b.err=K('cap.full');return renderSE()}
+    const at=now(),w=byMe2(),tags=[n.eng==='call'?'phone':'line',...(TYPE_TAGS[{ac:'app',plumb:'water',gas:'gas',elec:'elec',lock:'key',glass:'glass',ins:'inspection'}[g]]||[])];
+    const x={id:nextId(),type:tagType(tags),ch:n.eng,room:custUnit(pid),persona:pid,title,d:desc,status:'open',prio:'low',sent:'neu',tags,tech:team,grp:g,slot:sl,created:at,last:at,unread:false,fromSe:true,notes:[],watch:[],acc:{[team]:at},
+      log:[{k:'created',at,...w},{k:'tag',add:[...tags],at,...w},{k:'tech',x:team,at,...w},{k:'slot',x:sl,tech:team,at,...w}]};
+    bookSlot(g,sl);S.tickets.push(x);
+    if(onLine(x))toLine(pid,{text:K('m.appt',{id:x.id,s:slotLabel(sl),t:K('tech.'+team)}),link:{page:'ticket',arg:x.id},tk:x.id});
+    se.modal=null;se.bk=null;se.bookFor=null;se.view='inbox';se.q='';se.tk=x.id;render();
+  }
+});
+document.addEventListener('change',e=>{const id=e.target.id;if(!se.bk||!se.bk.n)return;const n=se.bk.n;
+  if(id==='bkn-cust'){n.cust=e.target.value;renderSE()}else if(id==='bkn-eng'){n.eng=e.target.value}
+  else if(id==='bkn-prop'){n.prop=e.target.value;n.unit='';renderSE()}else if(id==='bkn-unit'){n.unit=e.target.value}});
+/* every booked slot belongs to a real case, so the calendar can always show case numbers */
+function seedBookings(){
+  const names=['Aiko Sato','Ken Watanabe','Nida Chaiyo','Somsak Rattana','Yuki Mori','Hiro Kato','Mai Suzuki','Anan Boonma','Emi Ito','Chai Prasert','Taro Yamada','Kanya Sukjai','Riku Abe','Pim Thongdee','Sora Kimura','Lek Srisai','Mio Ogawa','Ton Wongsa'];
+  const rooms=Object.keys(S.rooms).filter(id=>!S.residents.some(r=>r.room===id&&r.status==='active'));
+  const TY={ac:'app',plumb:'water',gas:'gas',elec:'elec',lock:'key',glass:'glass',ins:'inspection'},TG={ac:['ac','app'],plumb:['water'],gas:['gas'],elec:['elec'],lock:['key'],glass:['glass'],ins:['inspection']};
+  let i=0;
+  Object.entries(S.book).sort().forEach(([k,n])=>{const [g,sl]=k.split('|');if(!isTimed(sl)||!GRP_TECH[g])return;
+    const have=S.tickets.filter(x=>x.grp===g&&x.slot===sl&&!x.slotFreed).length;
+    for(let j=have;j<n;j++){
+      const room=rooms[i%rooms.length],nm=names[i%names.length],pid='s'+(i+1),phone=`08${i%10}-${100+(i*37)%900}-${1000+(i*613)%9000}`,ch=i%3===0?'call':'line',at=S.clock-(3+i)*36e5,team=GRP_TECH[g];i++;
+      S.personas[pid]={id:pid,name:nm,cls:'p'+(1+i%5),line:null,uid:null,phone,home:room,first:at};
+      S.ci[pid]={name:nm,phone,email:'',unit:room,comments:[]};S.chats[pid]=[];
+      S.tickets.push({id:nextId(),type:TY[g],ch,room,persona:pid,title:K('sd.'+g),d:K('sd.'+g),status:'follow',prio:'low',sent:'neu',tags:[ch==='call'?'phone':'line',...TG[g]],tech:team,grp:g,slot:sl,created:at,last:at,unread:false,notes:[],watch:[],acc:{[team]:at},
+        log:[{k:'created',at},{k:'tech',x:team,at:at+6e4,by:'adm'},{k:'slot',x:sl,tech:team,at:at+12e4,by:'adm'},{k:'status',s:'follow',from:'open',at:at+18e4,by:'tech',tech:team}]});
+    }});
+}
+const _r29=resetAll;resetAll=function(){_r29();seedBookings()};
+
+/* ===== v2.10: the calendar "+" opens Create Ticket with assign + visit time filled in, and an optional ticket no. ===== */
+Object.assign(D,{'nt.tkno':['Ticket No. (optional)','Ticket No. (ถ้ามี)','チケット番号（任意）'],'nt.tkq':['Search ticket no., name, room to book an existing case','ค้นหาเลข ticket ชื่อ หรือห้อง เพื่อจองให้เคสที่มีอยู่','既存チケットを番号・氏名・部屋で検索'],
+'nt.tkHint':['Leave empty to create a new case.','เว้นว่างไว้ถ้าต้องการสร้างเคสใหม่','新規作成の場合は空欄のまま'],'nt.custQ':['Search customer: name, room, phone','ค้นหาลูกค้า: ชื่อ ห้อง เบอร์โทร','顧客を検索：氏名・部屋・電話'],'nt.needSlot':['Pick a visit time.','กรุณาเลือกเวลานัด','訪問時間を選んでください。']});
+Object.assign(A,{
+  schedBook(d){const tk=se.bookFor&&TK(se.bookFor)?se.bookFor:null;se.modal='ticket';se.nt=ntBlank({tech:GRP_TECH[d.g],slot:d.s,eng:'call',tags:['phone'],fromCal:true,tk});se.bk=null;renderSE()},
+  ntTkPick(d){se.nt.tk=d.id;const x=TK(d.id);if(x&&x.tech)se.nt.tech=se.nt.tech||x.tech;renderSE()},
+  ntTkClear(){se.nt.tk=null;renderSE()},
+  ntBookExisting(){
+    const n=se.nt,x=TK(n.tk);if(!x)return;const g=n.tech?techGroup(n.tech):null,sl=val('nt-slot');
+    if(!g||!isTimed(sl)){n.err=K('nt.needSlot');return renderSE()}
+    if(isFull(g,sl)&&!(x.grp===g&&x.slot===sl)){n.err=K('cap.full');return renderSE()}
+    se.bk={g,s:sl,tk:x.id};A.bkSave();
+  }
+});
+/* combobox: type to search, pick from the list */
+document.addEventListener('focusin',e=>{const id=e.target.id;if(id!=='nt-cq'&&id!=='nt-tkq')return;const dd=e.target.parentElement.querySelector('.custdd');if(!dd)return;dd.hidden=false;dd.querySelectorAll('button').forEach(b=>b.hidden=false);e.target.select()});
+document.addEventListener('focusout',e=>{const id=e.target.id;if(id!=='nt-cq'&&id!=='nt-tkq')return;const dd=e.target.parentElement.querySelector('.custdd');setTimeout(()=>{if(dd&&!dd.contains(document.activeElement))dd.hidden=true},180)});
+document.addEventListener('input',e=>{const id=e.target.id;if(id!=='nt-cq'&&id!=='nt-tkq')return;const q=e.target.value.trim().toLowerCase(),dd=e.target.parentElement.querySelector('.custdd');if(!dd)return;dd.hidden=false;dd.querySelectorAll('[data-hay]').forEach(b=>{b.hidden=!!q&&!b.dataset.hay.includes(q)})});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.combo .custdd'))e.preventDefault()});
+
+/* ===== v2.11: browser-style tabs, trimmed samples, inspection booking, team filter ===== */
+Object.assign(D,{'pane.adminShort':['Admin Web','Admin Web','管理Web'],'cal.all':['All teams','ทุกทีมช่าง','すべてのチーム'],
+'sc5.msg':['Hi, the bathroom light is out.','สวัสดีค่ะ ไฟในห้องน้ำดับค่ะ','こんにちは。浴室の照明が消えています。']});
+Object.assign(ICONS,{lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'});
+/* visit times for every team, including the inspection team's own days */
+function slotOptions(g,sel){
+  const days=g==='ins'?INS_DAYS:DAYS;
+  return `<option value="asap" ${sel==='asap'?'selected':''}>${tx('slot.asap')}</option><option value="call" ${sel==='call'?'selected':''}>${tx('slot.call')}</option>`+
+    days.map(d=>`<optgroup label="${esc(dayLabel(d))}">${HOURS.map(h=>{const s=d+'-'+h,full=g&&isFull(g,s);return `<option value="${s}" ${full?'disabled':''} ${!full&&s===sel?'selected':''}>${esc(dayLabel(d))} ${hourLabel(h)}${g?' — '+(full?t('cap.full'):t('cap.left',{n:capOf(g)-booked(g,s)})):''}</option>`}).join('')}</optgroup>`).join('');
+}
+function renumber(){
+  const ts=S.tickets.slice().sort((a,b)=>a.created-b.created),map={};ts.forEach((x,i)=>map[x.id]='T'+(121251+i));
+  const olds=Object.keys(map).filter(o=>o!==map[o]);let j=JSON.stringify(S);
+  olds.forEach((o,i)=>{j=j.split('"'+o+'"').join('"__TK'+i+'__"').split(o).join('__TK'+i+'__')});
+  olds.forEach((o,i)=>{j=j.split('__TK'+i+'__').join(map[o])});
+  S=JSON.parse(j);S.tseq=121250+ts.length;if(se.tk&&map[se.tk])se.tk=map[se.tk];if(ph.ticket&&map[ph.ticket])ph.ticket=map[ph.ticket];
+}
+function trimSamples(){
+  /* sample LINE users Pakorn and Kenji are gone; Kenji stays only as a resident record (no LINE) for the "remove ex-tenant" test */
+  ['p4'].forEach(id=>{S.tickets=S.tickets.filter(x=>x.persona!==id);S.residents=S.residents.filter(r=>r.persona!==id);S.requests=S.requests.filter(r=>r.persona!==id);
+    delete S.personas[id];delete S.chats[id];delete S.ci[id];delete S.lineUnread[id];delete S.seUnread[id]});
+  if(S.personas.p6){S.personas.p6.line=null;S.personas.p6.uid=null}
+  /* "AC not cooling" samples: keep Mali's case only */
+  const drop=S.tickets.filter(x=>x.grp==='ac'&&/^s\d+$/.test(x.persona));
+  drop.forEach(x=>{delete S.personas[x.persona];delete S.ci[x.persona];delete S.chats[x.persona]});
+  S.tickets=S.tickets.filter(x=>!drop.includes(x));
+  Object.keys(S.book).forEach(k=>{if(!k.startsWith('ac|'))return;const sl=k.slice(3),n=S.tickets.filter(x=>x.grp==='ac'&&x.slot===sl&&!x.slotFreed).length;if(n)S.book[k]=n;else delete S.book[k]});
+  renumber();
+}
+const _r211=resetAll;resetAll=function(){_r211();trimSamples();if(!se.tk||!TK(se.tk))se.tk=null};
+Object.assign(SCEN,{5:()=>{setPersona('p1');se.view='inbox';setTimeout(()=>{const e=document.getElementById('ph-msg');if(e){e.value=t('sc5.msg');e.focus({preventScroll:true})}},0)}});
+/* one browser window, two tabs */
+let ui={tab:'se'};
+function renderTabs(){
+  const b=document.getElementById('btabs');if(!b||!S)return;
+  const pend=S.requests.filter(r=>r.status==='pending').length+S.residents.filter(r=>r.status==='pending').length+Math.max(0,(S.attempts||[]).length-(adm.attSeen||0));
+  const unread=S.tickets.filter(x=>x.unread&&seeT(x)).length;
+  const tab=(k,icon,title,badge)=>`<button class="btab" role="tab" data-a="uiTab" data-t="${k}" aria-selected="${ui.tab===k}">${ic(icon)}<span>${esc(title)}</span>${badge?`<span class="badge">${badge}</span>`:''}<i class="bx" aria-hidden="true">×</i></button>`;
+  b.innerHTML=`<div class="btabrow" role="tablist">${tab('se','chat',t('pane.se'),unread)}${tab('admin','building',t('pane.adminShort'),pend)}<span class="bplus" aria-hidden="true">+</span></div>
+    <div class="burl">${ic('lock')}<span>${ui.tab==='se'?'se.zanroo.com/'+(se.view||'inbox'):'admin.zanrooliving.com/'+(adm.tab||'appr')}</span></div>`;
+  document.getElementById('se').hidden=ui.tab!=='se';document.getElementById('admin').hidden=ui.tab!=='admin';
+}
+const _rd211=render;render=function(){_rd211();renderTabs()};
+const _ra211=renderAdminWeb;renderAdminWeb=function(){_ra211();renderTabs()};
+const _rs211=renderSE;renderSE=function(){_rs211();renderTabs()};
+const _sc211=A.scen;A.scen=function(d){ui.tab=[1,2,3].includes(+d.n)?'admin':'se';_sc211.call(this,d)};
+Object.assign(A,{uiTab(d){ui.tab=d.t;renderTabs()}});
+document.addEventListener('change',e=>{if(e.target.id==='cal-g'){adm.calG=e.target.value;renderSE()}});
+
+/* ===== v2.12: Zolves header, language on top, latest chat case kept current ===== */
+Object.assign(D,{'h.tag':['Solve every resident request with Social Engagement and LINE / Chatbot working together.','แก้ทุกปัญหาของผู้พักอาศัย ด้วย Social Engagement และ LINE / Chatbot ที่ทำงานไปพร้อมกัน','Social Engagement と LINE／チャットボットを連携させ、入居者の困りごとを解決します。'],
+'sc5.msg':['It is still not cooling. Could a technician come tomorrow afternoon?','ตอนนี้แอร์ก็ยังไม่เย็นค่ะ สะดวกให้ช่างเข้าพรุ่งนี้ช่วงบ่ายค่ะ','まだ冷えません。明日の午後に来てもらえますか？']});
+renderShell=function(){
+  document.documentElement.lang=LANG;
+  const LBL={th:'ไทย',en:'EN',ja:'日本語'};
+  document.getElementById('hdr').innerHTML=`<div class="brand"><b class="zolves">Zolves</b><span class="ztag">${tx('h.tag')}</span>
+    <div class="svc">${[1,2,3,4,5,6].map(i=>`<span>${tx('svc.'+i)}</span>`).join('')}</div></div>
+    <div class="lang" role="group" aria-label="${tx('lang')}">${['th','en','ja'].map(l=>`<button data-a="lang" data-l="${l}" aria-pressed="${LANG===l}" lang="${l}">${LBL[l]}</button>`).join('')}</div>`;
+  document.getElementById('strip-line').innerHTML=`<span>${tx('pane.line')}</span>`;
+};
+/* Mali's "living-room AC not cooling" chat is the latest conversation; new messages from her join it */
+function freshChat(){
+  const x=S.tickets.find(t2=>t2.persona==='p1'&&t2.fromChat);if(!x)return;
+  const at=S.clock-15*6e4;x.created=x.last=at;x.unread=true;x.status='open';
+  x.log.forEach(l=>{if(l.at<at)l.at=at});
+  (S.chats.p1||[]).forEach(m=>{if(m.tk===x.id)m.at=at});S.chats.p1.sort((a,b)=>a.at-b.at);
+  se.tk=x.id;
+}
+const _r212=resetAll;resetAll=function(){_r212();freshChat()};
+Object.assign(SCEN,{5:()=>{setPersona('p1');se.view='inbox';const x=S.tickets.find(t2=>t2.persona==='p1'&&t2.fromChat&&!CLOSED.includes(t2.status));if(x)se.tk=x.id;
+  setTimeout(()=>{const e=document.getElementById('ph-msg');if(e){e.value=t('sc5.msg');e.focus({preventScroll:true})}},0)}});
+
+/* ===== v2.13: language on the LINE-users row, fewer sample tickets ===== */
+renderShell=function(){
+  document.documentElement.lang=LANG;
+  document.getElementById('hdr').innerHTML=`<div class="brand"><b class="zolves">Zolves</b><span class="ztag">${tx('h.tag')}</span>
+    <div class="svc">${[1,2,3,4,5,6].map(i=>`<span>${tx('svc.'+i)}</span>`).join('')}</div></div>`;
+  document.getElementById('strip-line').innerHTML=`<span>${tx('pane.line')}</span>`;
+};
+const _lang213=A.lang;A.lang=function(d){_lang213.call(this,d);renderCtrl()};
+/* sample bookings: at most 2 cases per technician team */
+function fewerSamples(){
+  const per={},drop=[];
+  S.tickets.filter(x=>/^s\d+$/.test(x.persona)).sort((a,b)=>String(a.slot).localeCompare(String(b.slot))).forEach(x=>{const g=x.grp||'-';per[g]=(per[g]||0)+1;if(per[g]>2)drop.push(x)});
+  drop.forEach(x=>{delete S.personas[x.persona];delete S.ci[x.persona];delete S.chats[x.persona]});
+  S.tickets=S.tickets.filter(x=>!drop.includes(x));
+  /* the calendar load now comes only from real cases */
+  S.book={};S.tickets.forEach(x=>{if(x.grp&&isTimed(x.slot)&&!x.slotFreed&&!['done','solved','spam','deleted'].includes(x.status))S.book[x.grp+'|'+x.slot]=(S.book[x.grp+'|'+x.slot]||0)+1});
+  /* renumber in the current order so T121251–T121253 keep their numbers */
+  const ts=S.tickets.slice().sort((a,b)=>+a.id.slice(1)-+b.id.slice(1)),map={};ts.forEach((x,i)=>map[x.id]='T'+(121251+i));
+  const olds=Object.keys(map).filter(o=>o!==map[o]);let j=JSON.stringify(S);
+  olds.forEach((o,i)=>{j=j.split(o).join('__TK'+i+'__')});olds.forEach((o,i)=>{j=j.split('__TK'+i+'__').join(map[o])});
+  S=JSON.parse(j);S.tseq=121250+ts.length;if(se.tk&&map[se.tk])se.tk=map[se.tk];
+}
+const _r213=resetAll;resetAll=function(){_r213();fewerSamples()};
 
 resetAll();renderShell();render();
 </script>
